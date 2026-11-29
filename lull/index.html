@@ -1,47 +1,351 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lull: a lava lamp for your mind</title><meta name="description" content="A calming, touchable lava lamp for iPhone, with breathing sessions, sleep sounds, live widgets and lava in the Dynamic Island.">
-<meta property="og:title" content="Lull: a lava lamp for your mind"><meta property="og:description" content="A calming, touchable lava lamp for iPhone, with breathing sessions, sleep sounds, live widgets and lava in the Dynamic Island."><meta property="og:image" content="https://app.liamwinckel.com/assets/lull-icon.png">
-<meta name="theme-color" content="#0c0207"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css"></head><body><div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
-<nav class="wrap"><a class="brand" href="/lull/"><img src="/assets/lull-icon.png" alt="">Lull</a>
-<div class="links"><a href="/lull/#features">Features</a><a href="/lull/support/">Support</a><a href="/lull/privacy/">Privacy</a></div></nav><main class="wrap">
-<div class="hero">
- <div>
-  <img class="icon" src="/assets/lull-icon.png" alt="Lull app icon">
-  <h1>A lava lamp<br>for your <b>mind</b></h1>
-  <p class="lead">Lull is a slow, glowing lava lamp you can touch. Stir it, split the wax, breathe with it, and drift off to sleep. No feeds, no streaks, nothing to keep up with.</p>
-  <div class="cta"><span class="btn">Coming soon to the App Store</span><a class="btn ghost" href="#features">See what's inside</a></div>
- </div>
- <div class="phones"><div class="phone a"><img src="/assets/lull-full.jpg" alt="Lull full-screen lava"></div><div class="phone b"><img src="/assets/lull-lamp.jpg" alt="Lull lamp view"></div></div>
-</div>
+<title>Lull: a lava lamp for your mind</title>
+<meta name="description" content="A calming, touchable lava lamp for iPhone, with breathing sessions, sleep sounds, 60+ looks, live widgets and lava in the Dynamic Island.">
+<meta property="og:title" content="Lull: a lava lamp for your mind">
+<meta property="og:description" content="Touch it. Breathe with it. Drift off.">
+<meta property="og:image" content="https://app.liamwinckel.com/assets/lull-icon.png">
+<meta name="theme-color" content="#0c0207">
+<link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* ---------- the lava behind everything ---------- */
+  body{background:transparent}
+  #lava{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
+  .grain{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,2,5,.55),rgba(8,2,5,.15) 30%,rgba(8,2,5,.15) 70%,rgba(8,2,5,.6))}
+  .glow{display:none}
+  nav{position:fixed;left:0;right:0;top:0;z-index:20;max-width:none;padding:18px 28px;
+    background:linear-gradient(180deg,rgba(10,3,6,.65),transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  main.wrap{max-width:none;padding:0}
+  footer.wrap{position:relative;background:rgba(10,3,6,.7)}
+  .in-wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative}
 
-<section id="features">
- <h2>Made to <span class="grad">slow you down</span></h2>
- <p class="lead">Everything in Lull moves at the pace of real wax: smooth, unhurried, and always a little different.</p>
- <div class="grid">
-  <div class="card"><div class="em">✋</div><h3>Lava you can touch</h3><p>Drag to stir, tap a blob to split it, and watch the wax melt back together, with soft pops and gentle haptics.</p></div>
-  <div class="card"><div class="em">🌬</div><h3>Breathe with the lamp</h3><p>The lava rises as you breathe in and sinks as you breathe out. Guided sessions for unwinding, focus, mornings and quick calm.</p></div>
-  <div class="card"><div class="em">🌙</div><h3>Drift to sleep</h3><p>Soundscapes, slow music and sleep tones, with a timer that dims the lamp and fades the sound out for you.</p></div>
-  <div class="card"><div class="em">🎨</div><h3>60+ looks</h3><p>A library of colourways, from classic orange to ocean, neon and aurora, plus metallic wax and full control of light and glass.</p></div>
-  <div class="card"><div class="em">✎</div><h3>Design your lamp</h3><p>Pick the shape, finish, cap and base, tune the proportions, and save lamps and looks of your own.</p></div>
-  <div class="card"><div class="em">▣</div><h3>Widgets and Dynamic Island</h3><p>Live lava on your Home Screen, full screen or as a little lamp, and lava in the Dynamic Island while Lull plays.</p></div>
- </div>
+  /* ---------- type ---------- */
+  .eyebrow{font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:var(--accent,#ffb98a);font-weight:600}
+  .big{font-weight:250;font-size:clamp(44px,8.5vw,112px);line-height:.98;letter-spacing:-.03em;margin:14px 0 22px}
+  .big b{font-weight:650;background:linear-gradient(90deg,var(--c1,#ffd25a),var(--c2,#ff7a2a) 50%,var(--c3,#ff2f5a));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .body{font-size:clamp(17px,2vw,20px);line-height:1.55;color:rgba(255,240,234,.78);max-width:30em}
+  section{border:none;padding:0;position:relative}
+
+  /* ---------- hero ---------- */
+  .hero2{min-height:110vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:120px 20px 80px}
+  .hero2 .mark{width:108px;height:108px;border-radius:26px;box-shadow:0 20px 70px rgba(255,90,40,.55);margin:0 auto 26px}
+  .wordmark{font-size:clamp(96px,22vw,280px);font-weight:700;letter-spacing:-.06em;line-height:.8;margin:0;
+    background:linear-gradient(180deg,#ffe08a 0%,#ff8a3a 45%,#ff2f5a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 20px 60px rgba(255,80,40,.35))}
+  .hero2 .tag{font-size:clamp(20px,3vw,30px);font-weight:300;margin:22px 0 34px;color:#ffeee6}
+  .cue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .cue i{width:14px;height:14px;border-radius:50%;background:linear-gradient(#ffd25a,#ff2f5a);animation:drip 2.4s cubic-bezier(.5,0,.5,1) infinite}
+  @keyframes drip{0%{transform:translateY(-6px) scale(.8);opacity:0}30%{opacity:1}100%{transform:translateY(26px) scale(1.1);opacity:0}}
+  .float{position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+
+  /* ---------- phones ---------- */
+  .phone2{width:min(300px,70vw);border-radius:46px;padding:9px;background:linear-gradient(140deg,#6b5f66,#251d21 35%,#4a4045 60%,#141012);
+    box-shadow:0 40px 100px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.1)}
+  .phone2 .s{border-radius:38px;overflow:hidden;aspect-ratio:390/844;background:#000;position:relative}
+  .phone2 img{width:100%;height:100%;object-fit:cover;display:block}
+  .phone2 .s::after{content:"";position:absolute;left:50%;top:10px;width:30%;height:26px;border-radius:14px;background:#000;transform:translateX(-50%)}
+  .phone2.cut .s{aspect-ratio:600/1264}
+  .phone2.cut .s::after{display:none}
+
+  /* ---------- split feature rows ---------- */
+  .row{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding-top:120px;padding-bottom:120px}
+  .row.flip .txt{order:2}
+  .row .vis{display:flex;justify-content:center;position:relative}
+  .row .vis .back{position:absolute;transform:translate(40%,12%) rotate(8deg) scale(.86);opacity:.9}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .chips span{padding:8px 14px;border-radius:20px;font-size:13.5px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+
+  /* ---------- the looks ---------- */
+  .looks-intro{min-height:70vh;display:grid;place-items:center;text-align:center;padding:120px 20px 40px}
+  .look{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding-top:80px;padding-bottom:80px}
+  .look .name{font-size:clamp(64px,13vw,170px);font-weight:700;letter-spacing:-.05em;line-height:.85;margin:10px 0 18px;
+    background:linear-gradient(180deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .look .lampbox{display:flex;justify-content:center;align-items:flex-end;gap:28px;position:relative}
+  .lamp{width:min(220px,40vw);overflow:visible;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+  .lamp .halo{filter:blur(28px)}
+  .look .mini{width:min(190px,30vw);border-radius:32px;padding:6px}
+  .look .mini .s{border-radius:27px}
+  .look .mini .s::after{top:7px;height:17px}
+  .swatches{display:flex;gap:10px;margin-top:26px}
+  .swatches i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+  /* blobs inside each lamp rise and fall on their own clocks */
+  .lamp .b{transform-box:fill-box;transform-origin:center;animation:rise var(--d,14s) ease-in-out var(--dl,0s) infinite alternate}
+  @keyframes rise{from{transform:translateY(var(--from,0))}to{transform:translateY(var(--to,-160px))}}
+
+  /* ---------- everywhere ---------- */
+  .every{min-height:100vh;padding:140px 0;text-align:center}
+  .every .pair{display:flex;justify-content:center;gap:40px;margin-top:60px;flex-wrap:wrap}
+  .every .pair figure{margin:0}
+  .every figcaption{margin-top:18px;font-size:15px;color:rgba(255,240,234,.7)}
+
+  /* ---------- pricing ---------- */
+  .pricing2{padding:140px 0 120px;text-align:center}
+  .pricing2 .price{max-width:900px;margin:40px auto 0;text-align:left}
+  .pricing2 .card{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(20,6,12,.45)}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+  [data-speed]{will-change:transform}
+
+  @media (max-width:820px){
+    .row,.look{grid-template-columns:1fr;gap:40px;padding-top:90px;padding-bottom:90px;min-height:auto}
+    .row.flip .txt{order:0}
+    .look .lampbox{order:2}
+    .row .vis .back{display:none}
+    nav .links a:nth-child(1){display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    .lamp .b,.cue i{animation:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="lava" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav><a class="brand" href="/lull/"><img src="/assets/lull-icon.png" alt="">Lull</a>
+<div class="links"><a href="#looks">Looks</a><a href="/lull/support/">Support</a><a href="/lull/privacy/">Privacy</a></div></nav>
+
+<main class="wrap">
+
+<!-- HERO -->
+<section class="hero2" data-pal="#ff6a2a,#ffc24a,#16040a,#4a0c18">
+  <div class="float" data-speed="-0.35" style="width:220px;height:220px;left:6%;top:18%;background:radial-gradient(circle at 35% 30%,#ffd25a,#ff6a2a 60%,transparent 72%)"></div>
+  <div class="float" data-speed="-0.6" style="width:120px;height:120px;right:10%;top:26%;background:radial-gradient(circle at 35% 30%,#ffb35c,#ff2f5a 62%,transparent 74%)"></div>
+  <div class="float" data-speed="-0.15" style="width:80px;height:80px;right:22%;bottom:18%;background:radial-gradient(circle at 35% 30%,#ffd25a,#ff7a2a 60%,transparent 72%)"></div>
+  <div data-speed="0.25">
+    <img class="mark rv" src="/assets/lull-icon.png" alt="Lull app icon">
+    <h1 class="wordmark rv d1">Lull</h1>
+    <p class="tag rv d2">A lava lamp for your mind.</p>
+    <div class="cta rv d3" style="justify-content:center"><span class="btn">Coming soon to the App Store</span><a class="btn ghost" href="#looks">See the looks</a></div>
+  </div>
+  <div class="cue">Scroll to melt<i></i></div>
 </section>
 
-<section id="pricing">
- <h2>Free to enjoy. <span class="grad">Premium</span> to make it yours.</h2>
- <p class="lead">The lamp, sessions, sounds and sleep tools are free. Premium unlocks everything else, with a 7-day free trial.</p>
- <div class="price">
-  <div class="card"><h3>Free</h3><b>$0</b><ul><li>The touchable lava lamp</li><li>Breathing and guided sessions</li><li>Soundscapes, music and sleep timer</li><li>Colour, light and lava controls</li></ul></div>
-  <div class="card best"><h3>Premium yearly</h3><b>$14.99<span class="note"> / year</span></b><ul><li>7 days free to start</li><li>The full library of 60+ looks</li><li>Lamp design lab and saved lamps</li><li>Live lava widgets</li></ul></div>
-  <div class="card"><h3>Premium lifetime</h3><b>$29.99<span class="note"> once</span></b><ul><li>Everything in Premium</li><li>Pay once, keep it forever</li><li>No subscription</li></ul></div>
- </div>
- <p class="note" style="margin-top:16px">Prices in USD; your local App Store price may differ. Subscriptions renew automatically and can be cancelled anytime in your Apple ID settings.</p>
+<!-- TOUCH -->
+<section data-pal="#ff5a2a,#ffb347,#12030a,#3d0a14"><div class="in-wrap row">
+  <div class="txt">
+    <div class="eyebrow rv">Touch</div>
+    <h2 class="big rv d1">Lava you can<br><b>actually touch</b></h2>
+    <p class="body rv d2">Drag to stir the wax. Tap a blob and watch it split, then melt slowly back together, with soft pops and gentle haptics under your finger.</p>
+    <div class="chips rv d3"><span>Stir</span><span>Split</span><span>Shake &amp; tilt</span><span>Haptics</span></div>
+  </div>
+  <div class="vis"><div data-speed="-0.12"><div class="phone2 rv"><div class="s"><img src="/assets/s-touch.jpg" alt="Stirring the lava in Lull" loading="lazy"></div></div></div></div>
+</div></section>
+
+<!-- LOOKS -->
+<section id="looks" class="looks-intro" data-pal="#ff4d6d,#ffb35c,#14030c,#3a0a1e">
+  <div data-speed="0.18">
+    <div class="eyebrow rv">60+ looks</div>
+    <h2 class="big rv d1">Every colour<br>of <b>calm</b></h2>
+    <p class="body rv d2" style="margin:0 auto">Keep scrolling. The lava changes with you.</p>
+  </div>
 </section>
 
-<section>
- <h2>Private by design</h2>
- <p class="lead">Lull has no accounts, no ads and no tracking. Your settings stay on your iPhone. <a href="/lull/privacy/">Read the privacy policy</a>.</p>
-</section></main><footer class="wrap"><span>© 2026 Liam Winckel · Made in Canada</span>
-<span><a href="/lull/">Lull</a> · <a href="/lull/support/">Support</a> · <a href="/lull/privacy/">Privacy</a> · <a href="/lull/terms/">Terms</a> · <a href="mailto:support@liamwinckel.com">support@liamwinckel.com</a></span></footer></body></html>
+<div id="lookList"></div>
+
+<!-- BREATHE -->
+<section data-pal="#ff8a5c,#ffd2a1,#1a0610,#4a1626"><div class="in-wrap row flip">
+  <div class="txt">
+    <div class="eyebrow rv">Breathe</div>
+    <h2 class="big rv d1">Breathe with<br>the <b>lamp</b></h2>
+    <p class="body rv d2">The lava rises as you breathe in and sinks as you breathe out. Guided sessions for unwinding, focus, mornings and a quick moment of calm, saved to Apple Health if you like.</p>
+    <div class="chips rv d3"><span>Unwind</span><span>Focus reset</span><span>Quick calm</span><span>Morning</span></div>
+  </div>
+  <div class="vis"><div data-speed="-0.12"><div class="phone2 rv"><div class="s"><img src="/assets/s-breathe.jpg" alt="A breathing session in Lull" loading="lazy"></div></div></div></div>
+</div></section>
+
+<!-- SLEEP -->
+<section data-pal="#7a6bff,#c9a8ff,#06041a,#1a1240"><div class="in-wrap row">
+  <div class="txt">
+    <div class="eyebrow rv" style="--accent:#c9b8ff">Sleep</div>
+    <h2 class="big rv d1" style="--c1:#e0d0ff;--c2:#a58bff;--c3:#7a6bff">Drift off<br>to <b>sleep</b></h2>
+    <p class="body rv d2">Rain, ocean, underwater and warm drones. Slow generative music and soft sleep tones. A timer dims the lamp and fades everything out, so you don't have to.</p>
+  </div>
+  <div class="vis"><div data-speed="-0.12"><div class="phone2 rv"><div class="s"><img src="/assets/s-sleep.jpg" alt="Sleep sounds in Lull" loading="lazy"></div></div></div></div>
+</div></section>
+
+<!-- DESIGN -->
+<section data-pal="#c86bff,#ff7ad9,#0e0418,#2a0a3a"><div class="in-wrap row flip">
+  <div class="txt">
+    <div class="eyebrow rv" style="--accent:#f0b8ff">Design</div>
+    <h2 class="big rv d1" style="--c1:#ffd0f5;--c2:#ff7ad9;--c3:#a855f7">Design your<br><b>own lamp</b></h2>
+    <p class="body rv d2">Choose the shape, the finish, the cap and the base. Tune the light, the glass and the wax itself, then save the lamps and looks you love.</p>
+  </div>
+  <div class="vis"><div data-speed="-0.1"><div class="phone2 rv"><div class="s"><img src="/assets/s-design.jpg" alt="Designing a lamp in Lull" loading="lazy"></div></div></div>
+    <div class="back" data-speed="-0.14"><div class="phone2 rv d2"><div class="s"><img src="/assets/s-presets.jpg" alt="The looks library in Lull" loading="lazy"></div></div></div></div>
+</div></section>
+
+<!-- EVERYWHERE -->
+<section class="every" data-pal="#ff6a2a,#ffc24a,#120308,#3d0a14"><div class="in-wrap">
+  <div class="eyebrow rv">Everywhere</div>
+  <h2 class="big rv d1">Lava beyond<br>the <b>app</b></h2>
+  <p class="body rv d2" style="margin:0 auto">Live widgets for your Home Screen, full lava or a little lamp. And while Lull plays, the lava lives in your Dynamic Island and on your Lock Screen.</p>
+  <div class="pair">
+    <figure data-speed="-0.08"><div class="rv"><div class="phone2 cut"><div class="s"><img src="/assets/s-widgets.jpg" alt="Lull widgets on the Home Screen" loading="lazy"></div></div><figcaption>Home Screen widgets</figcaption></div></figure>
+    <figure data-speed="-0.2"><div class="rv d2"><div class="phone2 cut"><div class="s"><img src="/assets/s-island.jpg" alt="Lull in the Dynamic Island and Lock Screen" loading="lazy"></div></div><figcaption>Dynamic Island &amp; Lock Screen</figcaption></div></figure>
+  </div>
+</div></section>
+
+<!-- PRICING -->
+<section class="pricing2" id="pricing" data-pal="#ff6a2a,#ffd25a,#14040a,#2e0810"><div class="in-wrap">
+  <div class="eyebrow rv">Pricing</div>
+  <h2 class="big rv d1">Free to enjoy.<br><b>Premium</b> to make it yours.</h2>
+  <div class="price">
+    <div class="card rv"><h3>Free</h3><b>$0</b><ul><li>The touchable lava lamp</li><li>Breathing and guided sessions</li><li>Soundscapes, music and sleep timer</li><li>Colour, light and lava controls</li></ul></div>
+    <div class="card best rv d1"><h3>Premium yearly</h3><b>$14.99<span class="note"> / year</span></b><ul><li>7 days free to start</li><li>The full library of 60+ looks</li><li>Lamp design lab and saved lamps</li><li>Live lava widgets</li></ul></div>
+    <div class="card rv d2"><h3>Premium lifetime</h3><b>$29.99<span class="note"> once</span></b><ul><li>Everything in Premium</li><li>Pay once, keep it forever</li><li>No subscription</li></ul></div>
+  </div>
+  <p class="note rv" style="margin-top:20px">Prices in USD; your local App Store price may differ. Subscriptions renew automatically and can be cancelled anytime in Settings.</p>
+  <p class="body rv" style="margin:60px auto 0">No accounts, no ads, no tracking. <a href="/lull/privacy/">Private by design</a>.</p>
+</div></section>
+
+</main>
+<footer class="wrap"><span>© 2026 Liam Winckel · Made in Canada</span>
+<span><a href="/lull/">Lull</a> · <a href="/lull/support/">Support</a> · <a href="/lull/privacy/">Privacy</a> · <a href="/lull/terms/">Terms</a> · <a href="mailto:support@liamwinckel.com">support@liamwinckel.com</a></span></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- the looks (each one recolours the lava behind the page) ---------- */
+  const LOOKS = [
+    { name: "Classic", line: "Warm orange wax in deep red. The one that started it all.", hot: "#ff6a2a", cool: "#ffc24a", top: "#16040a", bot: "#4a0c18", metal: ["#e9e4dc", "#8d857c"], shot: "full" },
+    { name: "Ocean", line: "Cool blue wax drifting through midnight water.", hot: "#22b8ff", cool: "#8af2ff", top: "#020a1c", bot: "#06264a", metal: ["#dfe7ef", "#7d8a98"], shot: "ocean" },
+    { name: "Neon", line: "Electric pink and violet, straight out of a late-night arcade.", hot: "#ff2bd6", cool: "#8a5cff", top: "#08031a", bot: "#24063f", metal: ["#d8d2ff", "#6c5f99"], shot: "neon" },
+    { name: "Aurora", line: "Northern-lights green melting into lavender.", hot: "#2affb0", cool: "#8a7bff", top: "#021412", bot: "#06303a", metal: ["#dff5ee", "#6f8f88"] },
+    { name: "Mercury", line: "Liquid metal: chrome blobs rolling through smoke.", hot: "#c8ccd4", cool: "#ffffff", top: "#08090c", bot: "#20242c", metal: ["#f2f2f2", "#6e737a"] },
+    { name: "Cosmic", line: "Magenta wax in a violet nebula.", hot: "#ff4fa3", cool: "#ffb36b", top: "#0a0418", bot: "#2a0b3e", metal: ["#e6dcff", "#6d5e8c"], shot: "lampneon" },
+  ];
+  // a classic lamp, drawn in each look's colours, with goo-blob wax rising and falling inside
+  function lamp(L, i) {
+    const id = "l" + i, glass = "M78 118 L122 118 L162 382 Q100 398 38 382 Z";
+    const blobs = [[100, 330, 30, 13, "0px", "-150px", 0], [80, 300, 20, 17, "-10px", "-200px", -5], [118, 350, 24, 11, "0px", "-120px", -3],
+                   [96, 250, 14, 19, "20px", "-90px", -8], [112, 365, 34, 23, "0px", "-40px", 0], [86, 372, 40, 29, "0px", "-12px", -2]];
+    return `<svg class="lamp" viewBox="0 0 200 520" aria-hidden="true">
+      <defs>
+        <linearGradient id="${id}m" x1="0" x2="1"><stop offset="0" stop-color="${L.metal[1]}"/><stop offset=".35" stop-color="${L.metal[0]}"/><stop offset=".55" stop-color="${L.metal[1]}"/><stop offset="1" stop-color="#1a1a1e"/></linearGradient>
+        <linearGradient id="${id}q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.top}"/><stop offset="1" stop-color="${L.bot}"/></linearGradient>
+        <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.cool}"/><stop offset="1" stop-color="${L.hot}"/></linearGradient>
+        <filter id="${id}g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter>
+        <clipPath id="${id}c"><path d="${glass}"/></clipPath>
+      </defs>
+      <ellipse class="halo" cx="100" cy="300" rx="120" ry="160" fill="${L.hot}" opacity=".28"/>
+      <path d="${glass}" fill="url(#${id}q)"/>
+      <g clip-path="url(#${id}c)"><g filter="url(#${id}g)" fill="url(#${id}w)">
+        ${blobs.map(([x, y, r, d, f, t, dl]) => `<circle class="b" cx="${x}" cy="${y}" r="${r}" style="--d:${d}s;--from:${f};--to:${t};--dl:${dl}s"/>`).join("")}
+        <ellipse cx="100" cy="392" rx="70" ry="22"/>
+      </g>
+      <ellipse cx="100" cy="384" rx="62" ry="26" fill="#fff6d8" opacity=".25"/></g>
+      <path d="M70 128 L58 360" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>
+      <path d="M84 30 L116 30 L126 120 L74 120 Z" fill="url(#${id}m)"/>
+      <ellipse cx="100" cy="30" rx="16" ry="4" fill="${L.metal[0]}"/>
+      <path d="M40 384 Q100 400 160 384 L176 506 Q100 522 24 506 Z" fill="url(#${id}m)"/>
+      <ellipse cx="100" cy="384" rx="60" ry="8" fill="${L.metal[1]}" opacity=".6"/>
+    </svg>`;
+  }
+  document.getElementById("lookList").innerHTML = LOOKS.map((L, i) => `
+    <section class="look in-wrap" data-pal="${L.hot},${L.cool},${L.top},${L.bot}" style="--c1:${L.cool};--c2:${L.hot}">
+      <div class="txt" data-speed="0.08">
+        <div class="eyebrow rv" style="--accent:${L.cool}">Look ${String(i + 1).padStart(2, "0")}</div>
+        <div class="name rv d1">${L.name}</div>
+        <p class="body rv d2">${L.line}</p>
+        <div class="swatches rv d3"><i style="background:${L.hot}"></i><i style="background:${L.cool}"></i><i style="background:${L.bot}"></i></div>
+      </div>
+      <div class="lampbox">
+        <div data-speed="-0.1"><div class="rv">${lamp(L, i)}</div></div>
+        ${L.shot ? `<div data-speed="-0.2"><div class="rv d2"><div class="phone2 mini"><div class="s"><img src="/assets/s-${L.shot}.jpg" alt="Lull in ${L.name}" loading="lazy"></div></div></div></div>` : ""}
+      </div>
+    </section>`).join("");
+
+  /* ---------- reveal on scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+  /* ---------- vertical parallax: each layer drifts at its own speed ---------- */
+  const layers = [...document.querySelectorAll("[data-speed]")].map(el => ({ el, k: parseFloat(el.dataset.speed) }));
+  const sections = [...document.querySelectorAll("[data-pal]")];
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  let target = sections[0].dataset.pal.split(",").map(hex), cur = target.map(c => c.slice());
+  function onScroll() {
+    const vh = innerHeight, mid = vh / 2;
+    if (!reduce) for (const { el, k } of layers) {
+      const p = el.parentElement.getBoundingClientRect();           // the parent doesn't move, so no feedback
+      const off = (p.top + p.height / 2 - mid) * k;
+      el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
+    }
+    // the section nearest the middle of the screen sets the lava's colours
+    let best = sections[0], bd = 1e9;
+    for (const s of sections) { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = s; } }
+    target = best.dataset.pal.split(",").map(hex);
+  }
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
+
+  /* ---------- the lava: a metaball shader that rises as you scroll ---------- */
+  const cv = document.getElementById("lava");
+  const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+  if (!gl) { cv.style.background = "radial-gradient(90% 60% at 50% 100%,#4a0c18,#16040a)"; return; }
+  const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  const fs = `precision mediump float;
+  uniform vec2 R;uniform float T,S;uniform vec3 H,C,LT,LB;
+  void main(){
+    vec2 uv=gl_FragCoord.xy/R; float a=R.x/R.y; vec2 q=vec2(uv.x*a,uv.y);
+    float f=0.;
+    for(int i=0;i<9;i++){
+      float fi=float(i);
+      float r=.07+.06*fract(sin(fi*12.9)*43.7);
+      float k=.18+.22*fract(fi*.37);                       // parallax speed: bigger blobs drift slower
+      float y=mod(fi*.29+T*(.012+.006*fract(fi*.61))+S*k,1.9)-.45;
+      float x=(.5+.36*sin(T*.09*(1.+fi*.13)+fi*2.1))*a;
+      y+=.05*sin(T*.21+fi);
+      vec2 d=q-vec2(x,y); f+=r*r/dot(d,d);
+    }
+    vec3 liq=mix(LB,LT,smoothstep(0.,1.,uv.y));
+    liq+=H*.22*smoothstep(.75,0.,length(vec2((uv.x-.5)*a*.7,uv.y+.05)));   // the bulb's glow from below
+    float wax=smoothstep(.97,1.04,f);
+    vec3 wc=mix(H,C,clamp(uv.y*.8+.15*sin(T*.1),0.,1.));
+    wc*=.75+.35*smoothstep(1.,3.5,f);                                   // brighter in the thick of a blob
+    vec3 col=mix(liq+H*.32*smoothstep(.35,1.,f),wc,wax);
+    col+=H*.18*smoothstep(1.05,1.0,f)*wax;                                 // a soft glowing rim
+    gl_FragColor=vec4(col,1.);
+  }`;
+  function sh(t, s) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.style.background = "#16040a"; return; }
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n), uR = U("R"), uT = U("T"), uS = U("S"), uH = U("H"), uC = U("C"), uLT = U("LT"), uLB = U("LB");
+  function size() {
+    const s = Math.min(devicePixelRatio || 1, 1.25) * (innerWidth < 700 ? .6 : .75);   // soft lava doesn't need full resolution
+    cv.width = Math.round(innerWidth * s); cv.height = Math.round(innerHeight * s); gl.viewport(0, 0, cv.width, cv.height);
+  }
+  size(); addEventListener("resize", size);
+  let sm = 0, last = performance.now(), t0 = Math.random() * 100;
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!document.hidden) {
+      sm += (scrollY / innerHeight - sm) * Math.min(1, dt * 4);                      // scroll, smoothed
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) cur[i][j] += (target[i][j] - cur[i][j]) * Math.min(1, dt * 2.2);
+      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, t0 + now / 1000 * (reduce ? .2 : 1)); gl.uniform1f(uS, reduce ? 0 : sm * .55);
+      gl.uniform3fv(uH, cur[0]); gl.uniform3fv(uC, cur[1]); gl.uniform3fv(uLT, cur[2]); gl.uniform3fv(uLB, cur[3]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
