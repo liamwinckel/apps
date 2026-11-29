@@ -4,107 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lull: a lava lamp for your mind</title>
-<meta name="description" content="A calming, touchable lava lamp for iPhone, with breathing sessions, sleep sounds, 60+ looks, live widgets and lava in the Dynamic Island.">
+<meta name="description" content="A calming, touchable lava lamp for iPhone. 67 looks, 67,000+ lamp designs, 22 dials to fine-tune the light and the wax, breathing sessions, sleep sounds, widgets and lava in the Dynamic Island.">
 <meta property="og:title" content="Lull: a lava lamp for your mind">
-<meta property="og:description" content="Touch it. Breathe with it. Drift off.">
+<meta property="og:description" content="Touch it. Breathe with it. Make it entirely yours.">
 <meta property="og:image" content="https://app.liamwinckel.com/assets/lull-icon.png">
 <meta name="theme-color" content="#0c0207">
 <link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-  /* ---------- the lava behind everything ---------- */
   body{background:transparent}
   #lava{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
-  .grain{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.07;
+  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,2,5,.55),rgba(8,2,5,.15) 30%,rgba(8,2,5,.15) 70%,rgba(8,2,5,.6))}
+  .scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,2,5,.6),rgba(8,2,5,.2) 30%,rgba(8,2,5,.2) 70%,rgba(8,2,5,.65))}
   .glow{display:none}
-  nav{position:fixed;left:0;right:0;top:0;z-index:20;max-width:none;padding:18px 28px;
-    background:linear-gradient(180deg,rgba(10,3,6,.65),transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  main.wrap{max-width:none;padding:0}
-  footer.wrap{position:relative;background:rgba(10,3,6,.7)}
-  .in-wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative}
-
-  /* ---------- type ---------- */
-  .eyebrow{font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:var(--accent,#ffb98a);font-weight:600}
-  .big{font-weight:250;font-size:clamp(44px,8.5vw,112px);line-height:.98;letter-spacing:-.03em;margin:14px 0 22px}
-  .big b{font-weight:650;background:linear-gradient(90deg,var(--c1,#ffd25a),var(--c2,#ff7a2a) 50%,var(--c3,#ff2f5a));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .body{font-size:clamp(17px,2vw,20px);line-height:1.55;color:rgba(255,240,234,.78);max-width:30em}
+  nav{position:fixed;left:0;right:0;top:0;z-index:20;max-width:none;padding:16px 26px;background:linear-gradient(180deg,rgba(10,3,6,.82),rgba(10,3,6,0))}
+  main.wrap{max-width:none;padding:0;overflow-x:clip}
+  footer.wrap{position:relative;background:rgba(10,3,6,.85)}
+  .in-wrap{max-width:1120px;margin:0 auto;padding-left:26px;padding-right:26px;position:relative}
   section{border:none;padding:0;position:relative}
+  .eyebrow{font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:var(--accent,#ffb98a);font-weight:600}
+  .big{font-weight:250;font-size:clamp(42px,8vw,108px);line-height:.98;letter-spacing:-.03em;margin:14px 0 22px}
+  .big b{font-weight:650;background:linear-gradient(90deg,#ffd25a,#ff7a2a 50%,#ff2f5a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .body{font-size:clamp(17px,2vw,20px);line-height:1.55;color:rgba(255,240,234,.8);max-width:31em}
+  .center{text-align:center}.center .body{margin-left:auto;margin-right:auto}
 
-  /* ---------- hero ---------- */
-  .hero2{min-height:110vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:120px 20px 80px}
-  .hero2 .mark{width:108px;height:108px;border-radius:26px;box-shadow:0 20px 70px rgba(255,90,40,.55);margin:0 auto 26px}
+  /* hero */
+  .hero2{min-height:108vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 20px 80px}
+  .hero2 .mark{width:104px;height:104px;border-radius:25px;box-shadow:0 20px 70px rgba(255,90,40,.55);margin:0 auto 24px}
   .wordmark{font-size:clamp(96px,22vw,280px);font-weight:700;letter-spacing:-.06em;line-height:.8;margin:0;
-    background:linear-gradient(180deg,#ffe08a 0%,#ff8a3a 45%,#ff2f5a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 20px 60px rgba(255,80,40,.35))}
+    background:linear-gradient(180deg,#ffe08a 0%,#ff8a3a 45%,#ff2f5a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero2 .tag{font-size:clamp(20px,3vw,30px);font-weight:300;margin:22px 0 34px;color:#ffeee6}
-  .cue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;display:flex;flex-direction:column;align-items:center;gap:12px}
   .cue i{width:14px;height:14px;border-radius:50%;background:linear-gradient(#ffd25a,#ff2f5a);animation:drip 2.4s cubic-bezier(.5,0,.5,1) infinite}
   @keyframes drip{0%{transform:translateY(-6px) scale(.8);opacity:0}30%{opacity:1}100%{transform:translateY(26px) scale(1.1);opacity:0}}
-  .float{position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+  .float{position:absolute;border-radius:50%;pointer-events:none}
 
-  /* ---------- phones ---------- */
-  .phone2{width:min(300px,70vw);border-radius:46px;padding:9px;background:linear-gradient(140deg,#6b5f66,#251d21 35%,#4a4045 60%,#141012);
-    box-shadow:0 40px 100px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.1)}
+  /* phones */
+  .phone2{width:min(300px,70vw);border-radius:46px;padding:9px;background:linear-gradient(140deg,#6b5f66,#251d21 35%,#4a4045 60%,#141012);box-shadow:0 40px 100px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1)}
   .phone2 .s{border-radius:38px;overflow:hidden;aspect-ratio:390/844;background:#000;position:relative}
   .phone2 img{width:100%;height:100%;object-fit:cover;display:block}
   .phone2 .s::after{content:"";position:absolute;left:50%;top:10px;width:30%;height:26px;border-radius:14px;background:#000;transform:translateX(-50%)}
-  .phone2.cut .s{aspect-ratio:600/1264}
-  .phone2.cut .s::after{display:none}
-
-  /* ---------- split feature rows ---------- */
-  .row{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding-top:120px;padding-bottom:120px}
+  .phone2.cut .s{aspect-ratio:600/1264}.phone2.cut .s::after{display:none}
+  .row{min-height:96vh;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding-top:110px;padding-bottom:110px}
   .row.flip .txt{order:2}
   .row .vis{display:flex;justify-content:center;position:relative}
-  .row .vis .back{position:absolute;transform:translate(40%,12%) rotate(8deg) scale(.86);opacity:.9}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-  .chips span{padding:8px 14px;border-radius:20px;font-size:13.5px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+  .chips span{padding:8px 14px;border-radius:20px;font-size:13.5px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 
-  /* ---------- the looks ---------- */
-  .looks-intro{min-height:70vh;display:grid;place-items:center;text-align:center;padding:120px 20px 40px}
-  .look{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding-top:80px;padding-bottom:80px}
-  .look .name{font-size:clamp(64px,13vw,170px);font-weight:700;letter-spacing:-.05em;line-height:.85;margin:10px 0 18px;
-    background:linear-gradient(180deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .look .lampbox{display:flex;justify-content:center;align-items:flex-end;gap:28px;position:relative}
-  .lamp{width:min(220px,40vw);overflow:visible;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
-  .lamp .halo{filter:blur(28px)}
-  .look .mini{width:min(190px,30vw);border-radius:32px;padding:6px}
-  .look .mini .s{border-radius:27px}
-  .look .mini .s::after{top:7px;height:17px}
-  .swatches{display:flex;gap:10px;margin-top:26px}
-  .swatches i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
-  /* blobs inside each lamp rise and fall on their own clocks */
-  .lamp .b{transform-box:fill-box;transform-origin:center;animation:rise var(--d,14s) ease-in-out var(--dl,0s) infinite alternate}
-  @keyframes rise{from{transform:translateY(var(--from,0))}to{transform:translateY(var(--to,-160px))}}
+  /* marquee rows (looks + lamps): they slide sideways as you scroll down */
+  .rail{display:flex;gap:16px;width:max-content;will-change:transform;padding:8px 0}
+  .rails{display:grid;gap:14px;margin-top:46px}
+  .look{flex:none;width:150px;height:196px;border-radius:28px;position:relative;overflow:hidden;
+    background:linear-gradient(180deg,var(--t),var(--b));box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.1)}
+  .look::before{content:"";position:absolute;inset:0;filter:blur(1.5px);background:
+     radial-gradient(30% 24% at 36% 64%,var(--h) 0 48%,transparent 66%),
+     radial-gradient(16% 14% at 48% 50%,var(--h) 0 50%,transparent 70%),
+     radial-gradient(21% 16% at 62% 38%,var(--c) 0 46%,transparent 66%),
+     radial-gradient(11% 9% at 56% 17%,var(--c) 0 48%,transparent 68%),
+     radial-gradient(9% 7% at 28% 30%,var(--h) 0 45%,transparent 70%),
+     radial-gradient(80% 26% at 50% 108%,var(--h) 0 50%,transparent 72%)}
+  .look::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 100%,color-mix(in srgb,var(--h) 35%,transparent),transparent 70%)}
+  .look span{position:absolute;left:14px;bottom:12px;right:10px;font-size:13px;font-weight:600;z-index:1;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .lamp{flex:none;width:150px;height:260px;border-radius:28px;overflow:hidden;position:relative;background:#120408;box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.08)}
+  .lamp img{width:100%;height:100%;object-fit:cover;display:block}
+  .lamp span{position:absolute;left:12px;bottom:10px;font-size:12px;font-weight:600;opacity:.9;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 
-  /* ---------- everywhere ---------- */
-  .every{min-height:100vh;padding:140px 0;text-align:center}
-  .every .pair{display:flex;justify-content:center;gap:40px;margin-top:60px;flex-wrap:wrap}
+  /* the numbers */
+  .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;margin:34px auto 0;max-width:900px}
+  .stat{text-align:center}
+  .stat b{display:block;font-size:clamp(36px,6vw,64px);font-weight:250;letter-spacing:-.03em;line-height:1}
+  .stat small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+  .stat.x b{opacity:.4}
+  .total{margin-top:30px;font-size:clamp(22px,3vw,30px);font-weight:300}
+  .total b{font-weight:650;background:linear-gradient(90deg,#ffd25a,#ff7a2a,#ff2f5a);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+
+  /* fine-tune playground: it drives the lava behind the whole page */
+  .lab{min-height:120vh;padding-top:120px;padding-bottom:120px}
+  .labgrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .panel{position:sticky;top:96px;border-radius:30px;padding:26px 24px 20px;background:rgba(16,5,10,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.4)}
+  .panel h3{font-size:13px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 14px;opacity:.7;font-weight:600}
+  .sl{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px;margin:12px 0}
+  .sl label{font-size:14.5px}
+  .sl input{width:100%;-webkit-appearance:none;appearance:none;height:30px;background:transparent;touch-action:pan-y}
+  .sl input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--h1,#ff7a2a),var(--h2,#ffd25a))}
+  .sl input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--h1,#ff7a2a),var(--h2,#ffd25a))}
+  .sl input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;margin-top:-10px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .sl input::-moz-range-thumb{width:26px;height:26px;border:none;border-radius:50%;background:#fff}
+  .pbtns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .pbtns button{border:none;border-radius:20px;padding:10px 16px;font:inherit;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .pbtns button.go{color:#1a0608;background:linear-gradient(90deg,#ffd25a,#ff7a2a)}
+  .nowlook{margin-top:14px;font-size:13px;opacity:.75;display:flex;align-items:center;gap:8px}
+  .nowlook i{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--h1,#ff7a2a),var(--h2,#ffd25a))}
+  .dials{display:grid;gap:18px}
+  .dial h4{margin:0 0 8px;font-size:16px}
+  .dial p{margin:0;font-size:14.5px;color:rgba(255,240,234,.7);line-height:1.7}
+
+  .every{min-height:100vh;padding-top:130px;padding-bottom:130px;text-align:center}
+  .every .pair{display:flex;justify-content:center;gap:40px;margin-top:56px;flex-wrap:wrap}
   .every .pair figure{margin:0}
   .every figcaption{margin-top:18px;font-size:15px;color:rgba(255,240,234,.7)}
-
-  /* ---------- pricing ---------- */
-  .pricing2{padding:140px 0 120px;text-align:center}
+  .pricing2{padding-top:130px;padding-bottom:110px;text-align:center}
   .pricing2 .price{max-width:900px;margin:40px auto 0;text-align:left}
-  .pricing2 .card{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(20,6,12,.45)}
+  .pricing2 .card{background:rgba(20,6,12,.62)}
 
-  /* ---------- reveal ---------- */
-  .rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1)}
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
   .rv.in{opacity:1;transform:none}
   .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
   [data-speed]{will-change:transform}
 
   @media (max-width:820px){
-    .row,.look{grid-template-columns:1fr;gap:40px;padding-top:90px;padding-bottom:90px;min-height:auto}
+    .row,.labgrid{grid-template-columns:1fr;gap:40px;padding-top:80px;padding-bottom:80px;min-height:auto}
     .row.flip .txt{order:0}
-    .look .lampbox{order:2}
-    .row .vis .back{display:none}
+    .panel{position:relative;top:0}
+    .look{width:118px;height:156px;border-radius:22px}
+    .lamp{width:118px;height:206px;border-radius:22px}
+    .grain{display:none}
+    .stat.x{display:none}
+    .stats{gap:14px 28px}
     nav .links a:nth-child(1){display:none}
   }
   @media (prefers-reduced-motion:reduce){
     .rv{opacity:1;transform:none;transition:none}
-    .lamp .b,.cue i{animation:none}
+    .cue i{animation:none}
   }
 </style>
 </head>
@@ -114,96 +136,121 @@
 <div class="grain" aria-hidden="true"></div>
 
 <nav><a class="brand" href="/lull/"><img src="/assets/lull-icon.png" alt="">Lull</a>
-<div class="links"><a href="#looks">Looks</a><a href="/lull/support/">Support</a><a href="/lull/privacy/">Privacy</a></div></nav>
+<div class="links"><a href="#make">Make it yours</a><a href="/lull/support/">Support</a><a href="/lull/privacy/">Privacy</a></div></nav>
 
 <main class="wrap">
 
-<!-- HERO -->
-<section class="hero2" data-pal="#ff6a2a,#ffc24a,#16040a,#4a0c18">
-  <div class="float" data-speed="-0.35" style="width:220px;height:220px;left:6%;top:18%;background:radial-gradient(circle at 35% 30%,#ffd25a,#ff6a2a 60%,transparent 72%)"></div>
-  <div class="float" data-speed="-0.6" style="width:120px;height:120px;right:10%;top:26%;background:radial-gradient(circle at 35% 30%,#ffb35c,#ff2f5a 62%,transparent 74%)"></div>
-  <div class="float" data-speed="-0.15" style="width:80px;height:80px;right:22%;bottom:18%;background:radial-gradient(circle at 35% 30%,#ffd25a,#ff7a2a 60%,transparent 72%)"></div>
+<section class="hero2" data-pal="#ffc24a,#ff4d1a,#4a0a12,#12020a">
+  <div class="float" data-speed="-0.35" style="width:220px;height:220px;left:6%;top:18%;background:radial-gradient(circle at 35% 30%,#ffd25a,#ff6a2a 60%,transparent 71%)"></div>
+  <div class="float" data-speed="-0.6" style="width:120px;height:120px;right:10%;top:26%;background:radial-gradient(circle at 35% 30%,#ffb35c,#ff2f5a 62%,transparent 73%)"></div>
+  <div class="float" data-speed="-0.15" style="width:80px;height:80px;right:22%;bottom:18%;background:radial-gradient(circle at 35% 30%,#ffd25a,#ff7a2a 60%,transparent 71%)"></div>
   <div data-speed="0.25">
     <img class="mark rv" src="/assets/lull-icon.png" alt="Lull app icon">
     <h1 class="wordmark rv d1">Lull</h1>
     <p class="tag rv d2">A lava lamp for your mind.</p>
-    <div class="cta rv d3" style="justify-content:center"><span class="btn">Coming soon to the App Store</span><a class="btn ghost" href="#looks">See the looks</a></div>
+    <div class="cta rv d3" style="justify-content:center"><span class="btn">Coming soon to the App Store</span><a class="btn ghost" href="#make">Make it yours</a></div>
   </div>
   <div class="cue">Scroll to melt<i></i></div>
 </section>
 
-<!-- TOUCH -->
-<section data-pal="#ff5a2a,#ffb347,#12030a,#3d0a14"><div class="in-wrap row">
+<section data-pal="#ffb347,#ff5a2a,#3d0a14,#12030a"><div class="in-wrap row">
   <div class="txt">
     <div class="eyebrow rv">Touch</div>
     <h2 class="big rv d1">Lava you can<br><b>actually touch</b></h2>
-    <p class="body rv d2">Drag to stir the wax. Tap a blob and watch it split, then melt slowly back together, with soft pops and gentle haptics under your finger.</p>
-    <div class="chips rv d3"><span>Stir</span><span>Split</span><span>Shake &amp; tilt</span><span>Haptics</span></div>
+    <p class="body rv d2">Drag to stir the wax. Tap a blob and watch it split, then melt slowly back together, with soft pops and gentle haptics under your finger. Shake or tilt your phone and the whole lamp sloshes.</p>
+    <div class="chips rv d3"><span>Stir</span><span>Split</span><span>Shake &amp; tilt</span><span>Haptics</span><span>Touch sounds</span></div>
   </div>
-  <div class="vis"><div data-speed="-0.12"><div class="phone2 rv"><div class="s"><img src="/assets/s-touch.jpg" alt="Stirring the lava in Lull" loading="lazy"></div></div></div></div>
+  <div class="vis"><div data-speed="-0.1"><div class="phone2 rv"><div class="s"><img src="/assets/s-touch.jpg" alt="Stirring the lava in Lull" loading="lazy" decoding="async"></div></div></div></div>
 </div></section>
 
-<!-- LOOKS -->
-<section id="looks" class="looks-intro" data-pal="#ff4d6d,#ffb35c,#14030c,#3a0a1e">
-  <div data-speed="0.18">
-    <div class="eyebrow rv">60+ looks</div>
-    <h2 class="big rv d1">Every colour<br>of <b>calm</b></h2>
-    <p class="body rv d2" style="margin:0 auto">Keep scrolling. The lava changes with you.</p>
+<!-- MAKE IT YOURS: looks -->
+<section id="make" class="center" style="padding-top:120px;padding-bottom:70px" data-pal="#ff7ad9,#5a6bff,#14082e,#030108">
+  <div class="in-wrap">
+    <div class="eyebrow rv">Make it yours</div>
+    <h2 class="big rv d1"><b>67</b> looks.<br>Endless lamps.</h2>
+    <p class="body rv d2">From retro Groovy and Avocado kitchen to Bioluminescence, Synthwave and Black hole. Every one is a starting point.</p>
   </div>
+  <div class="rails" id="lookRails"></div>
 </section>
 
-<div id="lookList"></div>
+<!-- lamps -->
+<section class="center" style="padding-top:60px;padding-bottom:110px" data-pal="#e9c46a,#d98a1c,#2a1604,#080401">
+  <div class="in-wrap">
+    <div class="eyebrow rv" style="--accent:#f3d58a">Design lab</div>
+    <h2 class="big rv d1">Build the lamp<br><b>of your dreams</b></h2>
+    <p class="body rv d2">Mix any shape with any cap, base and finish, then stretch the glass, grow the cap and curve the silhouette until it's exactly right.</p>
+    <div class="stats rv d3">
+      <div class="stat"><b>24</b><small>Shapes</small></div><div class="stat x"><b>×</b><small>&nbsp;</small></div>
+      <div class="stat"><b>16</b><small>Caps</small></div><div class="stat x"><b>×</b><small>&nbsp;</small></div>
+      <div class="stat"><b>16</b><small>Bases</small></div><div class="stat x"><b>×</b><small>&nbsp;</small></div>
+      <div class="stat"><b>12</b><small>Finishes</small></div>
+    </div>
+    <p class="total rv">= <b id="combo" data-to="73728">0</b> lamps, before you touch the proportions.</p>
+  </div>
+  <div class="rails" id="lampRails"></div>
+</section>
 
-<!-- BREATHE -->
-<section data-pal="#ff8a5c,#ffd2a1,#1a0610,#4a1626"><div class="in-wrap row flip">
+<!-- FINE-TUNE: the playground drives the lava behind the page -->
+<section class="lab" id="lab" data-lab data-pal="#ff4fd8,#2ee6ff,#1a0636,#04010c"><div class="in-wrap labgrid">
+  <div>
+    <div class="eyebrow rv">Fine-tune everything</div>
+    <h2 class="big rv d1">22 dials.<br><b>Go on, play.</b></h2>
+    <p class="body rv d2">These sliders are live: they're driving the lava behind this page right now. In Lull you get the real thing, and much more.</p>
+    <div class="dials" style="margin-top:34px">
+      <div class="dial rv"><h4>Colour</h4><p>Colour drift · Vibrance · Metallic wax · 19 themes · 48 library looks · Shuffle</p></div>
+      <div class="dial rv d1"><h4>Light</h4><p>Depth · Bulb below · Brightness · Shadows · Translucency · Bulb warmth · Halo · Vignette</p></div>
+      <div class="dial rv d2"><h4>Lava &amp; motion</h4><p>Amount · Merging · Stirring · Bubbles · Particles · Flow speed · Wobble · Shake &amp; tilt</p></div>
+      <div class="dial rv d3"><h4>Proportions</h4><p>Glass width · Glass height · Cap size · Curve</p></div>
+    </div>
+  </div>
+  <div class="panel rv" id="panel">
+    <h3>Try it</h3>
+    <div class="sl"><label for="pSpeed">Flow speed</label><input id="pSpeed" type="range" min="0" max="1" step="any" value=".35"></div>
+    <div class="sl"><label for="pAmt">Amount</label><input id="pAmt" type="range" min="0" max="1" step="any" value=".5"></div>
+    <div class="sl"><label for="pSize">Blob size</label><input id="pSize" type="range" min="0" max="1" step="any" value=".5"></div>
+    <div class="sl"><label for="pMerge">Merging</label><input id="pMerge" type="range" min="0" max="1" step="any" value=".5"></div>
+    <div class="sl"><label for="pGlow">Halo</label><input id="pGlow" type="range" min="0" max="1" step="any" value=".5"></div>
+    <div class="sl"><label for="pDrift">Colour drift</label><input id="pDrift" type="range" min="0" max="1" step="any" value=".2"></div>
+    <div class="pbtns"><button class="go" id="pShuffle">Shuffle look</button><button id="pReset">Reset</button></div>
+    <div class="nowlook"><i></i><span id="pName">Synthwave</span></div>
+  </div>
+</div></section>
+
+<section data-pal="#ffd2a1,#ff8a5c,#4a1626,#1a0610"><div class="in-wrap row flip">
   <div class="txt">
     <div class="eyebrow rv">Breathe</div>
     <h2 class="big rv d1">Breathe with<br>the <b>lamp</b></h2>
     <p class="body rv d2">The lava rises as you breathe in and sinks as you breathe out. Guided sessions for unwinding, focus, mornings and a quick moment of calm, saved to Apple Health if you like.</p>
-    <div class="chips rv d3"><span>Unwind</span><span>Focus reset</span><span>Quick calm</span><span>Morning</span></div>
+    <div class="chips rv d3"><span>Unwind</span><span>Drift to sleep</span><span>Focus reset</span><span>Quick calm</span><span>Morning</span><span>Underwater</span></div>
   </div>
-  <div class="vis"><div data-speed="-0.12"><div class="phone2 rv"><div class="s"><img src="/assets/s-breathe.jpg" alt="A breathing session in Lull" loading="lazy"></div></div></div></div>
+  <div class="vis"><div data-speed="-0.1"><div class="phone2 rv"><div class="s"><img src="/assets/s-breathe.jpg" alt="A breathing session in Lull" loading="lazy" decoding="async"></div></div></div></div>
 </div></section>
 
-<!-- SLEEP -->
-<section data-pal="#7a6bff,#c9a8ff,#06041a,#1a1240"><div class="in-wrap row">
+<section data-pal="#d6a8ff,#6a5cff,#17123a,#03020a"><div class="in-wrap row">
   <div class="txt">
     <div class="eyebrow rv" style="--accent:#c9b8ff">Sleep</div>
-    <h2 class="big rv d1" style="--c1:#e0d0ff;--c2:#a58bff;--c3:#7a6bff">Drift off<br>to <b>sleep</b></h2>
+    <h2 class="big rv d1">Drift off<br>to <b>sleep</b></h2>
     <p class="body rv d2">Rain, ocean, underwater and warm drones. Slow generative music and soft sleep tones. A timer dims the lamp and fades everything out, so you don't have to.</p>
   </div>
-  <div class="vis"><div data-speed="-0.12"><div class="phone2 rv"><div class="s"><img src="/assets/s-sleep.jpg" alt="Sleep sounds in Lull" loading="lazy"></div></div></div></div>
+  <div class="vis"><div data-speed="-0.1"><div class="phone2 rv"><div class="s"><img src="/assets/s-sleep.jpg" alt="Sleep sounds in Lull" loading="lazy" decoding="async"></div></div></div></div>
 </div></section>
 
-<!-- DESIGN -->
-<section data-pal="#c86bff,#ff7ad9,#0e0418,#2a0a3a"><div class="in-wrap row flip">
-  <div class="txt">
-    <div class="eyebrow rv" style="--accent:#f0b8ff">Design</div>
-    <h2 class="big rv d1" style="--c1:#ffd0f5;--c2:#ff7ad9;--c3:#a855f7">Design your<br><b>own lamp</b></h2>
-    <p class="body rv d2">Choose the shape, the finish, the cap and the base. Tune the light, the glass and the wax itself, then save the lamps and looks you love.</p>
-  </div>
-  <div class="vis"><div data-speed="-0.1"><div class="phone2 rv"><div class="s"><img src="/assets/s-design.jpg" alt="Designing a lamp in Lull" loading="lazy"></div></div></div>
-    <div class="back" data-speed="-0.14"><div class="phone2 rv d2"><div class="s"><img src="/assets/s-presets.jpg" alt="The looks library in Lull" loading="lazy"></div></div></div></div>
-</div></section>
-
-<!-- EVERYWHERE -->
-<section class="every" data-pal="#ff6a2a,#ffc24a,#120308,#3d0a14"><div class="in-wrap">
+<section class="every" data-pal="#ffc24a,#ff4d1a,#4a0a12,#12020a"><div class="in-wrap">
   <div class="eyebrow rv">Everywhere</div>
   <h2 class="big rv d1">Lava beyond<br>the <b>app</b></h2>
   <p class="body rv d2" style="margin:0 auto">Live widgets for your Home Screen, full lava or a little lamp. And while Lull plays, the lava lives in your Dynamic Island and on your Lock Screen.</p>
   <div class="pair">
-    <figure data-speed="-0.08"><div class="rv"><div class="phone2 cut"><div class="s"><img src="/assets/s-widgets.jpg" alt="Lull widgets on the Home Screen" loading="lazy"></div></div><figcaption>Home Screen widgets</figcaption></div></figure>
-    <figure data-speed="-0.2"><div class="rv d2"><div class="phone2 cut"><div class="s"><img src="/assets/s-island.jpg" alt="Lull in the Dynamic Island and Lock Screen" loading="lazy"></div></div><figcaption>Dynamic Island &amp; Lock Screen</figcaption></div></figure>
+    <figure data-speed="-0.06"><div class="rv"><div class="phone2 cut"><div class="s"><img src="/assets/s-widgets.jpg" alt="Lull widgets on the Home Screen" loading="lazy" decoding="async"></div></div><figcaption>Home Screen widgets</figcaption></div></figure>
+    <figure data-speed="-0.16"><div class="rv d2"><div class="phone2 cut"><div class="s"><img src="/assets/s-island.jpg" alt="Lull in the Dynamic Island and Lock Screen" loading="lazy" decoding="async"></div></div><figcaption>Dynamic Island &amp; Lock Screen</figcaption></div></figure>
   </div>
 </div></section>
 
-<!-- PRICING -->
-<section class="pricing2" id="pricing" data-pal="#ff6a2a,#ffd25a,#14040a,#2e0810"><div class="in-wrap">
+<section class="pricing2" id="pricing" data-pal="#ffd25a,#ff6a2a,#2e0810,#14040a"><div class="in-wrap">
   <div class="eyebrow rv">Pricing</div>
   <h2 class="big rv d1">Free to enjoy.<br><b>Premium</b> to make it yours.</h2>
   <div class="price">
-    <div class="card rv"><h3>Free</h3><b>$0</b><ul><li>The touchable lava lamp</li><li>Breathing and guided sessions</li><li>Soundscapes, music and sleep timer</li><li>Colour, light and lava controls</li></ul></div>
-    <div class="card best rv d1"><h3>Premium yearly</h3><b>$14.99<span class="note"> / year</span></b><ul><li>7 days free to start</li><li>The full library of 60+ looks</li><li>Lamp design lab and saved lamps</li><li>Live lava widgets</li></ul></div>
+    <div class="card rv"><h3>Free</h3><b>$0</b><ul><li>The touchable lava lamp</li><li>Breathing and guided sessions</li><li>Soundscapes, music and sleep timer</li><li>Colour, light and lava dials</li></ul></div>
+    <div class="card best rv d1"><h3>Premium yearly</h3><b>$14.99<span class="note"> / year</span></b><ul><li>7 days free to start</li><li>All 67 looks and shuffle</li><li>The lamp design lab and saved lamps</li><li>Live lava widgets</li></ul></div>
     <div class="card rv d2"><h3>Premium lifetime</h3><b>$29.99<span class="note"> once</span></b><ul><li>Everything in Premium</li><li>Pay once, keep it forever</li><li>No subscription</li></ul></div>
   </div>
   <p class="note rv" style="margin-top:20px">Prices in USD; your local App Store price may differ. Subscriptions renew automatically and can be cancelled anytime in Settings.</p>
@@ -217,129 +264,151 @@
 <script>
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small = innerWidth < 820;
+  // every look in the app: name, wax (hot, cool), liquid (bottom, top)
+  const LOOKS = [["Classic", "#ffc24a", "#ff4d1a", "#4a0a12", "#12020a"], ["Ocean", "#5ff5d8", "#2a6bff", "#06284a", "#010714"], ["Sunset", "#ffb86b", "#ff3d7f", "#3d0d3a", "#0d0314"], ["Midnight", "#d6a8ff", "#6a5cff", "#17123a", "#03020a"], ["Forest", "#d4f55f", "#14b38a", "#0c2e20", "#020a06"], ["Rose", "#ffd1dc", "#ff6f9c", "#3a1424", "#0c0308"], ["Mono", "#f2f2f2", "#8a9099", "#202226", "#050506"], ["Neon", "#ff5fd8", "#7a3cff", "#160838", "#03010c"], ["Gold", "#ffe08a", "#d98a1c", "#2a1604", "#080401"], ["Jelly", "#9ff7c4", "#3fc6ff", "#0a3446", "#01090f"], ["Ember", "#ff9a3d", "#b3130a", "#1e0402", "#050101"], ["Citrus", "#fff36b", "#ff8a1f", "#0d2b3a", "#020a10"], ["Arctic", "#e8fbff", "#7fc8ff", "#0a3150", "#020b14"], ["Cola", "#ff5a40", "#8a0f18", "#2a1408", "#080301"], ["Toxic", "#d4ff3d", "#2fe07a", "#0b2610", "#020803"], ["Cosmic", "#9ad0ff", "#b04dff", "#120a3a", "#02010a"], ["Sorbet", "#ffe0b8", "#ff8f9a", "#4a2236", "#12060d"], ["Mermaid", "#6ff0e0", "#6a5cff", "#0b2848", "#02070f"], ["Smoke", "#d6d0c8", "#5f5852", "#1a1a1d", "#040405"], ["Groovy", "#ffd23f", "#ff6b1a", "#3b0f4a", "#0d0314"], ["Avocado kitchen", "#e6d36a", "#8a9a2b", "#3a2a0c", "#0c0802"], ["Disco", "#ff6ad5", "#6a7bff", "#1a0830", "#050010"], ["Rocket age", "#fff4e0", "#e5322d", "#0b2a55", "#020a18"], ["Shag carpet", "#ffb347", "#a0461e", "#2a140a", "#080302"], ["Blue Hawaii", "#7ff3ff", "#1f8fe0", "#0a1f3a", "#02070f"], ["Jukebox", "#fff1d6", "#e0283a", "#0c3a3a", "#021010"], ["Bioluminescence", "#7fffe8", "#1a8cff", "#02141c", "#000206"], ["Tidepool", "#ff8a6a", "#2fbfb0", "#0b2a33", "#02090c"], ["Stormy sky", "#c9d6e3", "#46566b", "#1a222e", "#05070a"], ["Coral reef", "#ff9a7a", "#ff4f6d", "#0a3a4a", "#02101a"], ["Sunrise", "#ffe6a8", "#ff7a9a", "#3a4a7a", "#0c1430"], ["Nebula", "#ff7ad9", "#5a6bff", "#14082e", "#030108"], ["Supernova", "#fff6d8", "#ff6a1a", "#1a0608", "#040102"], ["Black hole", "#8a5cff", "#1a0a3a", "#050208", "#000000"], ["Aurora", "#7dffb3", "#8a5cff", "#061a26", "#01060a"], ["Moon dust", "#f2f0ea", "#9aa0ab", "#1c1e24", "#050608"], ["Mars", "#ff9a5a", "#a8320f", "#1e0806", "#050101"], ["Starlight", "#fffbea", "#ffd36a", "#0a0c1c", "#010206"], ["Honey", "#ffd36a", "#d98a1c", "#3a2006", "#0c0601"], ["Cherry blossom", "#ffe3ec", "#ff8fb1", "#2a1a2e", "#08050a"], ["Autumn", "#ffb02e", "#b3260e", "#2a1206", "#070301"], ["Lime soda", "#e8ff6a", "#4fd14a", "#0f2a1a", "#020a05"], ["Matcha", "#d9f2b0", "#6aa84f", "#1e2a14", "#060a04"], ["Lavender field", "#e6d6ff", "#9a6ad6", "#241a3a", "#08050f"], ["Synthwave", "#ff4fd8", "#2ee6ff", "#1a0636", "#04010c"], ["Candy shop", "#fff28a", "#ff7ab8", "#3a1a4a", "#0e0414"], ["Electric", "#fffb7a", "#2f6bff", "#050a2a", "#000106"], ["Laser tag", "#6aff4a", "#ff2a5a", "#06060e", "#000000"], ["Miami", "#ff6ab8", "#2ee6c8", "#0a1a3a", "#020512"], ["Midnight", "#6a8cff", "#1e2a6b", "#070a1c", "#010205"], ["Lullaby", "#ffd6e6", "#c9a2ff", "#22182e", "#07050c"], ["Embers", "#ff8a3a", "#8a1a0a", "#160402", "#030000"], ["Rain", "#b8c9dc", "#4a5d7a", "#141a24", "#040507"], ["Candlelight", "#ffd08a", "#c25a14", "#1a0c04", "#040201"], ["Champagne", "#fff2c8", "#e2c27a", "#2a2416", "#080704"], ["Ink", "#2a2a30", "#0a0a0c", "#e8e4dc", "#b8b2a6"], ["Marble", "#ffffff", "#8c8c94", "#121214", "#030304"], ["Emerald", "#7dffc0", "#0f7a4a", "#06180f", "#010503"], ["Sapphire", "#a8c8ff", "#1a3aa8", "#060a20", "#010208"], ["Lava overload", "#ffcf4a", "#ff2a1a", "#2a0404", "#060000"], ["Popcorn", "#fff8e0", "#ffcf6a", "#3a1a08", "#0a0402"], ["Rainbow road", "#ff4a4a", "#4a7bff", "#0c0c1a", "#020205"], ["Gravity well", "#b3a6ff", "#3a2a8a", "#0a0618", "#010003"], ["Ghost", "#ffffff", "#cfd8ff", "#0c0f18", "#020305"], ["Shaken", "#ff6ad5", "#ffcf3a", "#1a0a26", "#050108"], ["Jellyfish", "#ffb3f0", "#8a6aff", "#060a1e", "#000106"], ["Hyperdrive", "#ffffff", "#3a8aff", "#02040e", "#000000"]];
+  const LAMPS = [["classic", "Classic"], ["rocket", "Rocket"], ["brass", "Brass"], ["globe", "Globe"], ["minimal", "Minimal"], ["neon", "Neon"], ["hourglass", "Hourglass"], ["capsule", "Capsule"], ["tower", "Tower"], ["bottle", "Bottle"], ["teardrop", "Teardrop"], ["totem", "Totem"], ["bubbles", "Bubbles"], ["wave", "Wave"], ["diamond", "Diamond"], ["spindle", "Spindle"], ["potion", "Potion"], ["trumpet", "Trumpet"], ["chalice", "Chalice"], ["pillar", "Pillar"], ["ufo", "UFO"], ["lantern", "Lantern"], ["crownjewel", "Crown"], ["atomic", "Atomic"]];
 
-  /* ---------- the looks (each one recolours the lava behind the page) ---------- */
-  const LOOKS = [
-    { name: "Classic", line: "Warm orange wax in deep red. The one that started it all.", hot: "#ff6a2a", cool: "#ffc24a", top: "#16040a", bot: "#4a0c18", metal: ["#e9e4dc", "#8d857c"], shot: "full" },
-    { name: "Ocean", line: "Cool blue wax drifting through midnight water.", hot: "#22b8ff", cool: "#8af2ff", top: "#020a1c", bot: "#06264a", metal: ["#dfe7ef", "#7d8a98"], shot: "ocean" },
-    { name: "Neon", line: "Electric pink and violet, straight out of a late-night arcade.", hot: "#ff2bd6", cool: "#8a5cff", top: "#08031a", bot: "#24063f", metal: ["#d8d2ff", "#6c5f99"], shot: "neon" },
-    { name: "Aurora", line: "Northern-lights green melting into lavender.", hot: "#2affb0", cool: "#8a7bff", top: "#021412", bot: "#06303a", metal: ["#dff5ee", "#6f8f88"] },
-    { name: "Mercury", line: "Liquid metal: chrome blobs rolling through smoke.", hot: "#c8ccd4", cool: "#ffffff", top: "#08090c", bot: "#20242c", metal: ["#f2f2f2", "#6e737a"] },
-    { name: "Cosmic", line: "Magenta wax in a violet nebula.", hot: "#ff4fa3", cool: "#ffb36b", top: "#0a0418", bot: "#2a0b3e", metal: ["#e6dcff", "#6d5e8c"], shot: "lampneon" },
-  ];
-  // a classic lamp, drawn in each look's colours, with goo-blob wax rising and falling inside
-  function lamp(L, i) {
-    const id = "l" + i, glass = "M78 118 L122 118 L162 382 Q100 398 38 382 Z";
-    const blobs = [[100, 330, 30, 13, "0px", "-150px", 0], [80, 300, 20, 17, "-10px", "-200px", -5], [118, 350, 24, 11, "0px", "-120px", -3],
-                   [96, 250, 14, 19, "20px", "-90px", -8], [112, 365, 34, 23, "0px", "-40px", 0], [86, 372, 40, 29, "0px", "-12px", -2]];
-    return `<svg class="lamp" viewBox="0 0 200 520" aria-hidden="true">
-      <defs>
-        <linearGradient id="${id}m" x1="0" x2="1"><stop offset="0" stop-color="${L.metal[1]}"/><stop offset=".35" stop-color="${L.metal[0]}"/><stop offset=".55" stop-color="${L.metal[1]}"/><stop offset="1" stop-color="#1a1a1e"/></linearGradient>
-        <linearGradient id="${id}q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.top}"/><stop offset="1" stop-color="${L.bot}"/></linearGradient>
-        <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.cool}"/><stop offset="1" stop-color="${L.hot}"/></linearGradient>
-        <filter id="${id}g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter>
-        <clipPath id="${id}c"><path d="${glass}"/></clipPath>
-      </defs>
-      <ellipse class="halo" cx="100" cy="300" rx="120" ry="160" fill="${L.hot}" opacity=".28"/>
-      <path d="${glass}" fill="url(#${id}q)"/>
-      <g clip-path="url(#${id}c)"><g filter="url(#${id}g)" fill="url(#${id}w)">
-        ${blobs.map(([x, y, r, d, f, t, dl]) => `<circle class="b" cx="${x}" cy="${y}" r="${r}" style="--d:${d}s;--from:${f};--to:${t};--dl:${dl}s"/>`).join("")}
-        <ellipse cx="100" cy="392" rx="70" ry="22"/>
-      </g>
-      <ellipse cx="100" cy="384" rx="62" ry="26" fill="#fff6d8" opacity=".25"/></g>
-      <path d="M70 128 L58 360" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>
-      <path d="M84 30 L116 30 L126 120 L74 120 Z" fill="url(#${id}m)"/>
-      <ellipse cx="100" cy="30" rx="16" ry="4" fill="${L.metal[0]}"/>
-      <path d="M40 384 Q100 400 160 384 L176 506 Q100 522 24 506 Z" fill="url(#${id}m)"/>
-      <ellipse cx="100" cy="384" rx="60" ry="8" fill="${L.metal[1]}" opacity=".6"/>
-    </svg>`;
+  /* ---------- rails of looks and lamps ---------- */
+  const lookTile = L => `<div class="look" style="--h:${L[1]};--c:${L[2]};--b:${L[3]};--t:${L[4]}"><span>${L[0]}</span></div>`;
+  const lampTile = L => `<div class="lamp"><img src="/assets/lamps/${L[0]}.jpg" alt="${L[1]} lamp" loading="lazy" decoding="async"><span>${L[1]}</span></div>`;
+  function rails(el, items, tile, n) {
+    const per = Math.ceil(items.length / n);
+    el.innerHTML = Array.from({ length: n }, (_, r) => {
+      const part = items.slice(r * per, r * per + per);
+      return `<div class="rail" data-rail="${r % 2 ? 1 : -1}">${(part.concat(part)).map(tile).join("")}</div>`;   // doubled so it never runs out
+    }).join("");
   }
-  document.getElementById("lookList").innerHTML = LOOKS.map((L, i) => `
-    <section class="look in-wrap" data-pal="${L.hot},${L.cool},${L.top},${L.bot}" style="--c1:${L.cool};--c2:${L.hot}">
-      <div class="txt" data-speed="0.08">
-        <div class="eyebrow rv" style="--accent:${L.cool}">Look ${String(i + 1).padStart(2, "0")}</div>
-        <div class="name rv d1">${L.name}</div>
-        <p class="body rv d2">${L.line}</p>
-        <div class="swatches rv d3"><i style="background:${L.hot}"></i><i style="background:${L.cool}"></i><i style="background:${L.bot}"></i></div>
-      </div>
-      <div class="lampbox">
-        <div data-speed="-0.1"><div class="rv">${lamp(L, i)}</div></div>
-        ${L.shot ? `<div data-speed="-0.2"><div class="rv d2"><div class="phone2 mini"><div class="s"><img src="/assets/s-${L.shot}.jpg" alt="Lull in ${L.name}" loading="lazy"></div></div></div></div>` : ""}
-      </div>
-    </section>`).join("");
+  rails(document.getElementById("lookRails"), LOOKS, lookTile, small ? 4 : 3);
+  rails(document.getElementById("lampRails"), LAMPS, lampTile, 2);
 
   /* ---------- reveal on scroll ---------- */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll(".rv").forEach(el => io.observe(el));
 
-  /* ---------- vertical parallax: each layer drifts at its own speed ---------- */
-  const layers = [...document.querySelectorAll("[data-speed]")].map(el => ({ el, k: parseFloat(el.dataset.speed) }));
-  const sections = [...document.querySelectorAll("[data-pal]")];
-  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-  let target = sections[0].dataset.pal.split(",").map(hex), cur = target.map(c => c.slice());
-  function onScroll() {
-    const vh = innerHeight, mid = vh / 2;
-    if (!reduce) for (const { el, k } of layers) {
-      const p = el.parentElement.getBoundingClientRect();           // the parent doesn't move, so no feedback
-      const off = (p.top + p.height / 2 - mid) * k;
-      el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
-    }
-    // the section nearest the middle of the screen sets the lava's colours
-    let best = sections[0], bd = 1e9;
-    for (const s of sections) { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = s; } }
-    target = best.dataset.pal.split(",").map(hex);
-  }
-  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
+  // the lamp count ticks up once it comes into view
+  const combo = document.getElementById("combo");
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting) return; o.disconnect();
+    const to = +combo.dataset.to, t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / 1600), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      combo.textContent = v.toLocaleString("en-US"); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 }).observe(combo);
 
-  /* ---------- the lava: a metaball shader that rises as you scroll ---------- */
+  /* ---------- scroll: measured once, applied every frame (no layout reads while scrolling) ---------- */
+  const layers = [...document.querySelectorAll("[data-speed]")].map(el => ({ el, k: +el.dataset.speed, c: 0 }));
+  const railEls = [...document.querySelectorAll(".rail")].map(el => ({ el, dir: +el.dataset.rail, c: 0, w: 0 }));
+  const sections = [...document.querySelectorAll("[data-pal]")].map(el => ({ el, pal: el.dataset.pal.split(","), lab: el.hasAttribute("data-lab"), c: 0 }));
+  const absCenter = el => { const r = el.getBoundingClientRect(); return r.top + scrollY + r.height / 2; };
+  function measure() {
+    for (const L of layers) L.c = absCenter(L.el.parentElement);
+    for (const R of railEls) { R.c = absCenter(R.el.parentElement); R.w = R.el.scrollWidth / 2; }
+    for (const S of sections) S.c = absCenter(S.el);
+  }
+  measure(); addEventListener("resize", measure); addEventListener("load", measure);
+  setTimeout(measure, 1500);
+
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  // shader order: hot, cool, liquid top, liquid bottom
+  const palOf = p => [hex(p[0]), hex(p[1]), hex(p[3]), hex(p[2])];
+  let labPal = palOf(["#ff4fd8", "#2ee6ff", "#1a0636", "#04010c"]);
+  let target = palOf(sections[0].pal), cur = target.map(c => c.slice()), inLab = false;
+  let lastY = -1;
+  function applyScroll() {
+    const y = scrollY; if (y === lastY) return; lastY = y;
+    const mid = y + innerHeight / 2;
+    if (!reduce) {
+      for (const L of layers) L.el.style.transform = `translate3d(0,${((L.c - mid) * L.k).toFixed(1)}px,0)`;
+      for (const R of railEls) {
+        const raw = (mid - R.c) * .55 * R.dir, x = ((raw % R.w) + R.w) % R.w;   // wraps seamlessly: the row is doubled
+        R.el.style.transform = `translate3d(${(x - R.w).toFixed(1)}px,0,0)`;
+      }
+    }
+    let best = sections[0], bd = 1e9;
+    for (const S of sections) { const d = Math.abs(S.c - mid); if (d < bd) { bd = d; best = S; } }
+    inLab = best.lab; target = inLab ? labPal : palOf(best.pal);
+  }
+
+  /* ---------- the playground ---------- */
+  const P = { speed: .35, amt: .5, size: .5, merge: .5, glow: .5, drift: .2 };
+  const DEF = { ...P };
+  const ids = { speed: "pSpeed", amt: "pAmt", size: "pSize", merge: "pMerge", glow: "pGlow", drift: "pDrift" };
+  for (const k in ids) document.getElementById(ids[k]).addEventListener("input", e => { P[k] = +e.target.value; });
+  const panel = document.getElementById("panel");
+  function setLook(L) {
+    labPal = palOf([L[1], L[2], L[3], L[4]]); if (inLab) target = labPal;
+    document.getElementById("pName").textContent = L[0];
+    panel.style.setProperty("--h1", L[2]); panel.style.setProperty("--h2", L[1]);
+  }
+  setLook(LOOKS.find(l => l[0] === "Synthwave") || LOOKS[0]);
+  document.getElementById("pShuffle").addEventListener("click", () => setLook(LOOKS[Math.floor(Math.random() * LOOKS.length)]));
+  document.getElementById("pReset").addEventListener("click", () => {
+    Object.assign(P, DEF); for (const k in ids) document.getElementById(ids[k]).value = DEF[k];
+  });
+  // the page's own lava settings ease toward the playground's only while you're in it
+  const live = { speed: .35, amt: .5, size: .5, merge: .5, glow: .5, drift: .2 };
+
+  /* ---------- the lava: a metaball shader behind the page ---------- */
   const cv = document.getElementById("lava");
-  const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
-  if (!gl) { cv.style.background = "radial-gradient(90% 60% at 50% 100%,#4a0c18,#16040a)"; return; }
+  const gl = cv.getContext("webgl", { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: "low-power", desynchronized: true });
+  function loopNoGL() { applyScroll(); requestAnimationFrame(loopNoGL); }
+  if (!gl) { cv.style.background = "radial-gradient(90% 60% at 50% 100%,#4a0c18,#16040a)"; requestAnimationFrame(loopNoGL); return; }
   const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const fs = `precision mediump float;
-  uniform vec2 R;uniform float T,S;uniform vec3 H,C,LT,LB;
+  uniform vec2 R;uniform float T,S,N,Z,M,G,D;uniform vec3 H,C,LT,LB;
   void main(){
     vec2 uv=gl_FragCoord.xy/R; float a=R.x/R.y; vec2 q=vec2(uv.x*a,uv.y);
     float f=0.;
-    for(int i=0;i<9;i++){
+    for(int i=0;i<12;i++){
       float fi=float(i);
-      float r=.07+.06*fract(sin(fi*12.9)*43.7);
-      float k=.18+.22*fract(fi*.37);                       // parallax speed: bigger blobs drift slower
+      if(fi>=N) break;
+      float r=(.065+.06*fract(sin(fi*12.9)*43.7))*Z;
+      float k=.18+.22*fract(fi*.37);
       float y=mod(fi*.29+T*(.012+.006*fract(fi*.61))+S*k,1.9)-.45;
       float x=(.5+.36*sin(T*.09*(1.+fi*.13)+fi*2.1))*a;
       y+=.05*sin(T*.21+fi);
       vec2 d=q-vec2(x,y); f+=r*r/dot(d,d);
     }
     vec3 liq=mix(LB,LT,smoothstep(0.,1.,uv.y));
-    liq+=H*.22*smoothstep(.75,0.,length(vec2((uv.x-.5)*a*.7,uv.y+.05)));   // the bulb's glow from below
-    float wax=smoothstep(.97,1.04,f);
-    vec3 wc=mix(H,C,clamp(uv.y*.8+.15*sin(T*.1),0.,1.));
-    wc*=.75+.35*smoothstep(1.,3.5,f);                                   // brighter in the thick of a blob
-    vec3 col=mix(liq+H*.32*smoothstep(.35,1.,f),wc,wax);
-    col+=H*.18*smoothstep(1.05,1.0,f)*wax;                                 // a soft glowing rim
+    liq+=H*.2*smoothstep(.75,0.,length(vec2((uv.x-.5)*a*.7,uv.y+.05)));
+    float e=mix(.25,.03,M);                                  // merging: how softly blobs reach for each other
+    float wax=smoothstep(1.-e,1.+e*.5,f);
+    float dr=D*sin(T*.15+uv.y*3.);
+    vec3 wc=mix(H,C,clamp(uv.y*.8+.2*sin(T*.1)+dr,0.,1.));
+    wc*=.78+.32*smoothstep(1.,3.5,f);
+    vec3 col=mix(liq+H*G*.6*smoothstep(.3,1.,f),wc,wax);
     gl_FragColor=vec4(col,1.);
   }`;
   function sh(t, s) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.style.background = "#16040a"; return; }
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.style.background = "#16040a"; requestAnimationFrame(loopNoGL); return; }
   gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = n => gl.getUniformLocation(pr, n), uR = U("R"), uT = U("T"), uS = U("S"), uH = U("H"), uC = U("C"), uLT = U("LT"), uLB = U("LB");
+  const U = n => gl.getUniformLocation(pr, n);
+  const u = { R: U("R"), T: U("T"), S: U("S"), N: U("N"), Z: U("Z"), M: U("M"), G: U("G"), D: U("D"), H: U("H"), C: U("C"), LT: U("LT"), LB: U("LB") };
   function size() {
-    const s = Math.min(devicePixelRatio || 1, 1.25) * (innerWidth < 700 ? .6 : .75);   // soft lava doesn't need full resolution
-    cv.width = Math.round(innerWidth * s); cv.height = Math.round(innerHeight * s); gl.viewport(0, 0, cv.width, cv.height);
+    // soft lava doesn't need full resolution; the browser scales it up smoothly
+    const s = small ? .38 : .55;
+    cv.width = Math.max(2, Math.round(innerWidth * s)); cv.height = Math.max(2, Math.round(innerHeight * s)); gl.viewport(0, 0, cv.width, cv.height);
   }
   size(); addEventListener("resize", size);
-  let sm = 0, last = performance.now(), t0 = Math.random() * 100;
+  let sm = scrollY / innerHeight, last = performance.now(), clock = Math.random() * 100;
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
+    applyScroll();
     if (!document.hidden) {
-      sm += (scrollY / innerHeight - sm) * Math.min(1, dt * 4);                      // scroll, smoothed
-      for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) cur[i][j] += (target[i][j] - cur[i][j]) * Math.min(1, dt * 2.2);
-      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, t0 + now / 1000 * (reduce ? .2 : 1)); gl.uniform1f(uS, reduce ? 0 : sm * .55);
-      gl.uniform3fv(uH, cur[0]); gl.uniform3fv(uC, cur[1]); gl.uniform3fv(uLT, cur[2]); gl.uniform3fv(uLB, cur[3]);
+      const src = inLab ? P : { speed: .35, amt: .5, size: .5, merge: .5, glow: .5, drift: .2 };
+      for (const k in live) live[k] += (src[k] - live[k]) * Math.min(1, dt * 3);
+      clock += dt * (reduce ? .2 : (.25 + live.speed * 2.2));
+      sm += (scrollY / innerHeight - sm) * Math.min(1, dt * 5);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) cur[i][j] += (target[i][j] - cur[i][j]) * Math.min(1, dt * 1.8);
+      gl.uniform2f(u.R, cv.width, cv.height); gl.uniform1f(u.T, clock); gl.uniform1f(u.S, reduce ? 0 : sm * .5);
+      gl.uniform1f(u.N, 4 + live.amt * 8); gl.uniform1f(u.Z, .6 + live.size * 1.0); gl.uniform1f(u.M, live.merge);
+      gl.uniform1f(u.G, live.glow * .7); gl.uniform1f(u.D, live.drift * .6);
+      gl.uniform3fv(u.H, cur[0]); gl.uniform3fv(u.C, cur[1]); gl.uniform3fv(u.LT, cur[2]); gl.uniform3fv(u.LB, cur[3]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     requestAnimationFrame(frame);
