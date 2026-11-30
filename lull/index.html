@@ -100,6 +100,44 @@
   .dial h4{margin:0 0 8px;font-size:16px}
   .dial p{margin:0;font-size:14.5px;color:rgba(255,240,234,.7);line-height:1.7}
 
+
+  /* live lava clips from the app */
+  .sim{flex:none;width:176px;aspect-ratio:220/476;border-radius:30px;overflow:hidden;position:relative;background:#0c0207;
+    box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.1)}
+  .sim video{width:100%;height:100%;object-fit:cover;display:block}
+  .sim .lab2{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+  .sim b{display:block;font-size:14px;font-weight:650}
+  .sim em{font-style:normal;display:inline-block;margin:6px 4px 0 0;padding:3px 8px;border-radius:10px;font-size:10.5px;font-weight:600;letter-spacing:.02em;background:rgba(255,255,255,.16)}
+  .names{margin-top:34px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .names .rail{gap:22px}
+  .names span{flex:none;display:flex;align-items:center;gap:8px;font-size:15px;color:rgba(255,240,234,.75);white-space:nowrap}
+  .names i{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--h),var(--c))}
+  /* sleep: the menu closes, then the screen slowly dims to 5% */
+  .sleepdemo .s video,.home video{width:100%;height:100%;object-fit:cover;display:block}
+  .sleepdemo .menu{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .sleepdemo .dim{position:absolute;inset:0;background:#000;opacity:0}
+  .bright{position:absolute;left:50%;top:13%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:16px;
+    background:rgba(40,40,46,.7);font-size:12px;font-weight:600;opacity:0;z-index:2}
+  .bright i{display:block;width:70px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+  .bright i::after{content:"";display:block;height:100%;width:100%;background:#fff;border-radius:3px;transform-origin:left}
+  .sleepdemo.play .menu{animation:menuClose 16s ease-in-out infinite}
+  .sleepdemo.play .dim{animation:dimDown 16s ease-in-out infinite}
+  .sleepdemo.play .bright{animation:brightShow 16s ease-in-out infinite}
+  .sleepdemo.play .bright i::after{animation:brightBar 16s ease-in-out infinite}
+  @keyframes menuClose{0%,14%{transform:none;opacity:1}24%,94%{transform:translateY(55%);opacity:0}100%{transform:none;opacity:1}}
+  @keyframes dimDown{0%,26%{opacity:0}82%,92%{opacity:.95}100%{opacity:0}}
+  @keyframes brightShow{0%,24%{opacity:0}30%,80%{opacity:1}88%,100%{opacity:0}}
+  @keyframes brightBar{0%,26%{transform:scaleX(1)}82%,92%{transform:scaleX(.05)}100%{transform:scaleX(1)}}
+  /* home screen with live widgets */
+  .home .s{background:radial-gradient(120% 70% at 30% 0%,#3a2a5a,#120a1e 60%,#07040c)}
+  .hs{position:absolute;inset:0;padding:15% 7% 0}
+  .hs .st{position:absolute;top:3.2%;left:11%;right:9%;display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+  .hs .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .wg{border-radius:20px;overflow:hidden;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+  .wg.m{grid-column:1/3;aspect-ratio:2.1/1}.wg.sm{aspect-ratio:1/1}
+  .apps{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:space-between}
+  .apps i,.dock i{display:block;aspect-ratio:1;border-radius:13px;background:rgba(255,255,255,.14)}
+  .dock{position:absolute;left:5%;right:5%;bottom:3%;padding:10px;border-radius:26px;background:rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .every{min-height:100vh;padding-top:130px;padding-bottom:130px;text-align:center}
   .every .pair{display:flex;justify-content:center;gap:40px;margin-top:56px;flex-wrap:wrap}
   .every .pair figure{margin:0}
@@ -117,7 +155,7 @@
     .row,.labgrid{grid-template-columns:1fr;gap:40px;padding-top:80px;padding-bottom:80px;min-height:auto}
     .row.flip .txt{order:0}
     .panel{position:relative;top:0}
-    .look{width:118px;height:156px;border-radius:22px}
+    .sim{width:138px;border-radius:24px}
     .lamp{width:118px;height:206px;border-radius:22px}
     .grain{display:none}
     .stat.x{display:none}
@@ -143,8 +181,7 @@
 <section class="hero2" data-pal="#ffc24a,#ff4d1a,#4a0a12,#12020a">
   <div class="float" data-speed="-0.35" style="width:220px;height:220px;left:6%;top:18%;background:radial-gradient(circle at 35% 30%,#ffd25a,#ff6a2a 60%,transparent 71%)"></div>
   <div class="float" data-speed="-0.6" style="width:120px;height:120px;right:10%;top:26%;background:radial-gradient(circle at 35% 30%,#ffb35c,#ff2f5a 62%,transparent 73%)"></div>
-  <div class="float" data-speed="-0.15" style="width:80px;height:80px;right:22%;bottom:18%;background:radial-gradient(circle at 35% 30%,#ffd25a,#ff7a2a 60%,transparent 71%)"></div>
-  <div data-speed="0.25">
+  <div data-speed="0.25" style="position:relative;z-index:1">
     <img class="mark rv" src="/assets/lull-icon.png" alt="Lull app icon">
     <h1 class="wordmark rv d1">Lull</h1>
     <p class="tag rv d2">A lava lamp for your mind.</p>
@@ -163,14 +200,15 @@
   <div class="vis"><div data-speed="-0.1"><div class="phone2 rv"><div class="s"><img src="/assets/s-touch.jpg" alt="Stirring the lava in Lull" loading="lazy" decoding="async"></div></div></div></div>
 </div></section>
 
-<!-- MAKE IT YOURS: looks -->
+<!-- MAKE IT YOURS: real lava from the app, each with different dials -->
 <section id="make" class="center" style="padding-top:120px;padding-bottom:70px" data-pal="#ff7ad9,#5a6bff,#14082e,#030108">
   <div class="in-wrap">
     <div class="eyebrow rv">Make it yours</div>
-    <h2 class="big rv d1"><b>67</b> looks.<br>Endless lamps.</h2>
-    <p class="body rv d2">From retro Groovy and Avocado kitchen to Bioluminescence, Synthwave and Black hole. Every one is a starting point.</p>
+    <h2 class="big rv d1"><b>67</b> looks.<br>Then make it weird.</h2>
+    <p class="body rv d2">Every clip below is the real Lull lamp, running live. Same app, different dials: liquid metal, bubbles, glow, colour drift, inverted wax and more.</p>
   </div>
-  <div class="rails" id="lookRails"></div>
+  <div class="rails" id="simRails"></div>
+  <div class="names" id="names"></div>
 </section>
 
 <!-- lamps -->
@@ -223,7 +261,7 @@
     <p class="body rv d2">The lava rises as you breathe in and sinks as you breathe out. Guided sessions for unwinding, focus, mornings and a quick moment of calm, saved to Apple Health if you like.</p>
     <div class="chips rv d3"><span>Unwind</span><span>Drift to sleep</span><span>Focus reset</span><span>Quick calm</span><span>Morning</span><span>Underwater</span></div>
   </div>
-  <div class="vis"><div data-speed="-0.1"><div class="phone2 rv"><div class="s"><img src="/assets/s-breathe.jpg" alt="A breathing session in Lull" loading="lazy" decoding="async"></div></div></div></div>
+  <div class="vis"><div data-speed="-0.1"><div class="phone2 rv"><div class="s"><img src="/assets/s-breathe2.jpg" alt="A breathing session in Lull" loading="lazy" decoding="async"></div></div></div></div>
 </div></section>
 
 <section data-pal="#d6a8ff,#6a5cff,#17123a,#03020a"><div class="in-wrap row">
@@ -232,7 +270,8 @@
     <h2 class="big rv d1">Drift off<br>to <b>sleep</b></h2>
     <p class="body rv d2">Rain, ocean, underwater and warm drones. Slow generative music and soft sleep tones. A timer dims the lamp and fades everything out, so you don't have to.</p>
   </div>
-  <div class="vis"><div data-speed="-0.1"><div class="phone2 rv"><div class="s"><img src="/assets/s-sleep.jpg" alt="Sleep sounds in Lull" loading="lazy" decoding="async"></div></div></div></div>
+  <div class="vis"><div data-speed="-0.1"><div class="phone2 rv sleepdemo"><div class="s"><video data-src="/assets/sims/sleep-midnight.mp4" poster="/assets/sims/sleep-midnight.jpg" muted loop playsinline preload="none"></video>
+      <img class="menu" src="/assets/s-sleep.jpg" alt="Lull's sleep menu" loading="lazy" decoding="async"><div class="dim"></div><div class="bright">☀︎<i></i></div></div></div></div></div>
 </div></section>
 
 <section class="every" data-pal="#ffc24a,#ff4d1a,#4a0a12,#12020a"><div class="in-wrap">
@@ -240,7 +279,15 @@
   <h2 class="big rv d1">Lava beyond<br>the <b>app</b></h2>
   <p class="body rv d2" style="margin:0 auto">Live widgets for your Home Screen, full lava or a little lamp. And while Lull plays, the lava lives in your Dynamic Island and on your Lock Screen.</p>
   <div class="pair">
-    <figure data-speed="-0.06"><div class="rv"><div class="phone2 cut"><div class="s"><img src="/assets/s-widgets.jpg" alt="Lull widgets on the Home Screen" loading="lazy" decoding="async"></div></div><figcaption>Home Screen widgets</figcaption></div></figure>
+    <figure data-speed="-0.06"><div class="rv"><div class="phone2 home"><div class="s"><div class="hs">
+      <div class="st"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="grid">
+        <div class="wg m"><video data-src="/assets/sims/classic.mp4" poster="/assets/sims/classic.jpg" muted loop playsinline preload="none" style="object-position:50% 55%"></video></div>
+        <div class="wg sm"><video data-src="/assets/sims/lamp-classic.mp4" poster="/assets/sims/lamp-classic.jpg" muted loop playsinline preload="none" style="object-position:50% 45%"></video></div>
+        <div class="apps"><i></i><i></i><i></i><i></i></div>
+        <div class="wg m"><video data-src="/assets/sims/synthwave-glow.mp4" poster="/assets/sims/synthwave-glow.jpg" muted loop playsinline preload="none" style="object-position:50% 40%"></video></div>
+      </div>
+      <div class="dock"><i></i><i></i><i></i><i></i></div></div></div></div><figcaption>Home Screen widgets</figcaption></div></figure>
     <figure data-speed="-0.16"><div class="rv d2"><div class="phone2 cut"><div class="s"><img src="/assets/s-island.jpg" alt="Lull in the Dynamic Island and Lock Screen" loading="lazy" decoding="async"></div></div><figcaption>Dynamic Island &amp; Lock Screen</figcaption></div></figure>
   </div>
 </div></section>
@@ -279,8 +326,25 @@
       return `<div class="rail" data-rail="${r % 2 ? 1 : -1}">${(part.concat(part)).map(tile).join("")}</div>`;   // doubled so it never runs out
     }).join("");
   }
-  rails(document.getElementById("lookRails"), LOOKS, lookTile, small ? 4 : 3);
+  const SIMS = [["classic","Classic",["Default"]],["mercury","Mono",["Metallic 100%"]],["ocean-bubbles","Ocean",["Bubbles max","Particles"]],
+    ["synthwave-glow","Synthwave",["Halo max","Vignette"]],["cosmic-drift","Cosmic",["Colour drift"]],["ink","Ink",["Inverted wax"]],
+    ["embers","Ember",["Deep shadows","Low light"]],["gold-metal","Gold",["Metallic","Warm bulb"]],["biolum","Bioluminescence",["Glow","Translucent"]],
+    ["blossom","Cherry blossom",["Translucent","Bright"]],["toxic-max","Toxic",["Lava max","Merging"]],["blackhole","Black hole",["Vignette","Dim"]]];
+  const simTile = S => `<div class="sim"><video data-src="/assets/sims/${S[0]}.mp4" poster="/assets/sims/${S[0]}.jpg" muted loop playsinline preload="none"></video>
+    <div class="lab2"><b>${S[1]}</b>${S[2].map(t => `<em>${t}</em>`).join("")}</div></div>`;
+  rails(document.getElementById("simRails"), SIMS, simTile, 2);
+  document.getElementById("names").innerHTML = `<div class="rail" data-rail="-1">${LOOKS.concat(LOOKS).map(L => `<span style="--h:${L[1]};--c:${L[2]}"><i></i>${L[0]}</span>`).join("")}</div>`;
   rails(document.getElementById("lampRails"), LAMPS, lampTile, 2);
+
+  /* ---------- clips: load when near, play only while visible ---------- */
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); }
+    else if (!v.paused) v.pause();
+  }), { rootMargin: "200px 0px" });
+  document.querySelectorAll("video[data-src]").forEach(v => vio.observe(v));
+  const sio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("play", e.isIntersecting)), { threshold: .35 });
+  document.querySelectorAll(".sleepdemo").forEach(el => sio.observe(el));
 
   /* ---------- reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
