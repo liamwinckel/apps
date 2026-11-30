@@ -13,10 +13,10 @@
 <link rel="stylesheet" href="/assets/site.css">
 <style>
   body{background:transparent}
-  #lava{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
+  #lava{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;display:block;transform:translateZ(0)}
   .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,2,5,.6),rgba(8,2,5,.2) 30%,rgba(8,2,5,.2) 70%,rgba(8,2,5,.65))}
+  .scrim{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,2,5,.6),rgba(8,2,5,.2) 30%,rgba(8,2,5,.2) 70%,rgba(8,2,5,.65))}
   .glow{display:none}
   nav{position:fixed;left:0;right:0;top:0;z-index:20;max-width:none;padding:16px 26px;background:linear-gradient(180deg,rgba(10,3,6,.82),rgba(10,3,6,0))}
   main.wrap{max-width:none;padding:0;overflow-x:clip}
@@ -108,6 +108,11 @@
   .sim .lab2{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.55))}
   .sim b{display:block;font-size:14px;font-weight:650}
   .sim em{font-style:normal;display:inline-block;margin:6px 4px 0 0;padding:3px 8px;border-radius:10px;font-size:10.5px;font-weight:600;letter-spacing:.02em;background:rgba(255,255,255,.16)}
+  .simgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px;margin-top:40px}
+  .simgrid .sim{width:auto;border-radius:20px}
+  .simgrid .sim .lab2{padding:24px 8px 8px}
+  .simgrid .sim b{font-size:12px}
+  .simgrid .sim em{font-size:9px;padding:2px 6px;margin:4px 3px 0 0}
   .names{margin-top:34px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
   .names .rail{gap:22px}
   .names span{flex:none;display:flex;align-items:center;gap:8px;font-size:15px;color:rgba(255,240,234,.75);white-space:nowrap}
@@ -140,8 +145,10 @@
   .dock{position:absolute;left:5%;right:5%;bottom:3%;padding:10px;border-radius:26px;background:rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 
   /* phones: compositor-only motion (smooth while scrolling) */
+  .touch .names{-webkit-mask-image:none;mask-image:none}
   .touch .float{animation:bob 9s ease-in-out infinite alternate}
   .touch .float:nth-of-type(2){animation-duration:7s;animation-delay:-3s}
+  .touch [data-speed]{will-change:auto}
   @keyframes bob{from{transform:translate3d(0,-14px,0)}to{transform:translate3d(10px,16px,0)}}
   .touch .rail{animation:marq var(--dur,70s) linear infinite}
   .touch .rail[data-rail="1"]{animation-direction:reverse}
@@ -345,7 +352,9 @@
     ["blossom","Cherry blossom",["Translucent","Bright"]],["toxic-max","Toxic",["Lava max","Merging"]],["blackhole","Black hole",["Vignette","Dim"]]];
   const simTile = S => `<div class="sim"><video data-src="/assets/sims/${S[0]}.mp4" poster="/assets/sims/${S[0]}.jpg" muted loop playsinline preload="none"></video>
     <div class="lab2"><b>${S[1]}</b>${S[2].map(t => `<em>${t}</em>`).join("")}</div></div>`;
-  rails(document.getElementById("simRails"), SIMS, simTile, 2);
+  // phones: a still grid (moving rows of video make the phone decode and re-composite constantly)
+  if (touch) { const g = document.getElementById("simRails"); g.className = "simgrid"; g.innerHTML = SIMS.map(simTile).join(""); }
+  else rails(document.getElementById("simRails"), SIMS, simTile, 2);
   document.getElementById("names").innerHTML = `<div class="rail" data-rail="-1">${LOOKS.concat(LOOKS).map(L => `<span style="--h:${L[1]};--c:${L[2]}"><i></i>${L[0]}</span>`).join("")}</div>`;
   rails(document.getElementById("lampRails"), LAMPS, lampTile, 2);
   document.querySelectorAll("#simRails .rail").forEach(r => r.style.setProperty("--dur", "60s"));
@@ -357,7 +366,11 @@
     const v = e.target;
     if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); }
     else if (!v.paused) v.pause();
-  }), { rootMargin: "200px 0px" });
+  }), { threshold: .35 });
+  document.querySelectorAll("video[data-src]").forEach(v => { v.preload = "none"; });
+  // fetch each clip a little before it's needed, but only decode while it's actually on screen
+  const pre = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.src) { e.target.src = e.target.dataset.src; e.target.preload = "auto"; pre.unobserve(e.target); } }), { rootMargin: "300px 0px" });
+  document.querySelectorAll("video[data-src]").forEach(v => pre.observe(v));
   document.querySelectorAll("video[data-src]").forEach(v => vio.observe(v));
   const sio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("play", e.isIntersecting)), { threshold: .35 });
   document.querySelectorAll(".sleepdemo").forEach(el => sio.observe(el));
@@ -386,7 +399,8 @@
     for (const R of railEls) { R.c = absCenter(R.el.parentElement); R.w = R.el.scrollWidth / 2; }
     for (const S of sections) S.c = absCenter(S.el);
   }
-  measure(); addEventListener("resize", measure); addEventListener("load", measure);
+  const realResize = fn => { let w = innerWidth; addEventListener("resize", () => { if (!touch || innerWidth !== w) { w = innerWidth; fn(); } }); };
+  measure(); realResize(measure); addEventListener("load", measure);
   setTimeout(measure, 1500);
 
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -431,7 +445,7 @@
 
   /* ---------- the lava: a metaball shader behind the page ---------- */
   const cv = document.getElementById("lava");
-  const gl = cv.getContext("webgl", { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: "low-power", desynchronized: true });
+  const gl = cv.getContext("webgl", { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: "low-power" });
   function loopNoGL() { applyScroll(); requestAnimationFrame(loopNoGL); }
   if (!gl) { cv.style.background = "radial-gradient(90% 60% at 50% 100%,#4a0c18,#16040a)"; requestAnimationFrame(loopNoGL); return; }
   const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
@@ -471,14 +485,22 @@
   const u = { R: U("R"), T: U("T"), S: U("S"), N: U("N"), Z: U("Z"), M: U("M"), G: U("G"), D: U("D"), H: U("H"), C: U("C"), LT: U("LT"), LB: U("LB") };
   function size() {
     // soft lava doesn't need full resolution; the browser scales it up smoothly
-    const s = small ? .38 : .55;
-    cv.width = Math.max(2, Math.round(innerWidth * s)); cv.height = Math.max(2, Math.round(innerHeight * s)); gl.viewport(0, 0, cv.width, cv.height);
+    const s = touch ? .3 : small ? .38 : .55;
+    const h = touch ? Math.max(innerHeight, screen.height || 0) : innerHeight;
+    cv.width = Math.max(2, Math.round(innerWidth * s)); cv.height = Math.max(2, Math.round(h * s)); gl.viewport(0, 0, cv.width, cv.height);
   }
-  size(); addEventListener("resize", size);
+  size(); realResize(size);
   let sm = scrollY / innerHeight, last = performance.now(), clock = Math.random() * 100;
+  let scrollT = 0, lastDraw = 0;
+  addEventListener("scroll", () => { scrollT = performance.now(); }, { passive: true });
   function frame(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    requestAnimationFrame(frame);
     applyScroll();
+    // phones: the lava only needs ~30 fps (it's slow and soft); while scrolling, give the frames to the scroll
+    const gap = touch ? (now - scrollT < 160 ? 66 : 32) : 0;
+    if (now - lastDraw < gap) return;
+    lastDraw = now;
+    const dt = Math.min(.08, (now - last) / 1000); last = now;
     if (!document.hidden) {
       const src = inLab ? P : { speed: .35, amt: .5, size: .5, merge: .5, glow: .5, drift: .2 };
       for (const k in live) live[k] += (src[k] - live[k]) * Math.min(1, dt * 3);
@@ -486,12 +508,11 @@
       sm += (scrollY / innerHeight - sm) * Math.min(1, dt * 5);
       for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) cur[i][j] += (target[i][j] - cur[i][j]) * Math.min(1, dt * 1.8);
       gl.uniform2f(u.R, cv.width, cv.height); gl.uniform1f(u.T, clock); gl.uniform1f(u.S, reduce ? 0 : sm * .5);
-      gl.uniform1f(u.N, 4 + live.amt * 8); gl.uniform1f(u.Z, .6 + live.size * 1.0); gl.uniform1f(u.M, live.merge);
+      gl.uniform1f(u.N, Math.min(touch ? 8 : 12, 4 + live.amt * 8)); gl.uniform1f(u.Z, .6 + live.size * 1.0); gl.uniform1f(u.M, live.merge);
       gl.uniform1f(u.G, live.glow * .7); gl.uniform1f(u.D, live.drift * .6);
       gl.uniform3fv(u.H, cur[0]); gl.uniform3fv(u.C, cur[1]); gl.uniform3fv(u.LT, cur[2]); gl.uniform3fv(u.LB, cur[3]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
-    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })();
