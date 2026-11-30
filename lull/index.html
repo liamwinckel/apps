@@ -524,7 +524,7 @@
   uniform vec2 R;uniform float T,S,N,Z,M,G,D,Y;uniform vec3 H,C,LT,LB;
   void main(){
     vec2 uv=gl_FragCoord.xy/R; float a=R.x/R.y; vec2 q=vec2(uv.x*a,uv.y);
-    float f=0.; vec2 g=vec2(0.); float K=mix(4.,1.08,M);
+    float f=0.,fs=0.; vec2 g=vec2(0.); float K=mix(3.2,1.,M);
     for(int i=0;i<12;i++){
       float fi=float(i);
       float w=clamp(N-fi,0.,1.);                              // blobs grow in and melt away instead of popping
@@ -532,18 +532,25 @@
       float r=(.065+.06*fract(sin(fi*12.9)*43.7))*Z*sqrt(w*(2.-w));
       float k=.18+.22*fract(fi*.37);
       float y=mod(fi*.29+T*(.012+.006*fract(fi*.61))+S*k,Y)-(Y-1.)*.5;
-      float x=(.5+.36*sin(T*.09*(1.+fi*.13)+fi*2.1))*a;
+      float x=(.5+mix(.36,.13,M)*sin(T*.09*(1.+fi*.13)+fi*2.1))*a;   // merging also draws the blobs into one column, so they really meet
       y+=.05*sin(T*.21+fi);
-      vec2 d=q-vec2(x,y); float dd=max(dot(d,d),1e-5); float t=pow(r*r/dd,K); f+=t; g-=2.*K*t*d/dd;
+      vec2 d=q-vec2(x,y); float dd=max(dot(d,d),1e-5); float s1=r*r/dd; float t=pow(s1,K); f+=t; g-=2.*K*t*d/dd; fs+=s1;
     }
     vec3 liq=mix(LB,LT,smoothstep(0.,1.,uv.y));
     liq+=H*.2*smoothstep(.75,0.,length(vec2((uv.x-.5)*a*.7,uv.y+.05)));
     float th=1.;                                             // merging is the falloff K: blobs keep their size, but a softer field bridges them together
     float aa=min(length(g)*1.2/R.y,.05);                              // a crisp edge about one pixel wide, however the blobs are shaped
     float wax=smoothstep(th-aa,th+aa,f);
-    float dr=D*sin(T*.15+uv.y*3.);
-    vec3 wc=mix(H,C,clamp(uv.y*.8+.2*sin(T*.1)+dr,0.,1.));
-    vec3 col=mix(liq+H*G*.6*smoothstep(.3*th,th,f),wc,wax);
+    vec3 wc=mix(H,C,clamp(uv.y*.8+.2*sin(T*.1),0.,1.));
+    // colour drift: the wax turns slowly through the hues, in a soft wave across the lamp
+    float ang=D*(T*.45+uv.y*2.2+sin(uv.x*a*2.+T*.2)*.8);
+    float cs=cos(ang),sn=sin(ang);
+    vec3 yiq=mat3(.299,.596,.211,.587,-.274,-.523,.114,-.322,.312)*wc;
+    yiq.yz=mat2(cs,sn,-sn,cs)*yiq.yz;
+    wc=max(mat3(1.,1.,1.,.956,-.272,-1.106,.621,-.647,1.703)*yiq,0.);
+    // halo: a soft glow of the wax's own colour spreading into the liquid
+    float hl=G*.85*pow(clamp(fs/th,0.,1.),2.2);
+    vec3 col=mix(liq+wc*hl*.9,wc*(1.+G*.35),wax);
     gl_FragColor=vec4(col,1.);
   }`;
   function sh(t, s) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
@@ -584,7 +591,7 @@
       for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) cur[i][j] += (target[i][j] - cur[i][j]) * Math.min(1, dt * 1.8);
       gl.uniform2f(u.R, cv.width, cv.height); gl.uniform1f(u.T, clock); gl.uniform1f(u.S, reduce ? 0 : sm * .5);
       gl.uniform1f(u.N, 4 + live.amt * 8); gl.uniform1f(u.Z, .6 + live.size * 1.0); gl.uniform1f(u.M, live.merge);
-      gl.uniform1f(u.G, live.glow * .45); gl.uniform1f(u.Y, touch ? 1.35 : 1.9); gl.uniform1f(u.D, live.drift * .6);
+      gl.uniform1f(u.G, live.glow); gl.uniform1f(u.Y, touch ? 1.35 : 1.9); gl.uniform1f(u.D, live.drift);
       gl.uniform3fv(u.H, cur[0]); gl.uniform3fv(u.C, cur[1]); gl.uniform3fv(u.LT, cur[2]); gl.uniform3fv(u.LB, cur[3]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
