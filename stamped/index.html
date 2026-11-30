@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="classic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stamped: a passport for everywhere you've been</title>
+<meta name="description" content="Stamped turns every trip into a one-of-a-kind ink stamp in your own passport book. Scratch map, year in review, lifetime stats. Coming soon to iPhone.">
+<meta property="og:title" content="Stamped: a passport for everywhere you've been">
+<meta property="og:description" content="Every place you visit becomes a one-of-a-kind stamp, with its own colours, landmark and date.">
+<meta property="og:image" content="https://app.liamwinckel.com/assets/stamped/icon.png">
+<meta name="theme-color" content="#0f2a5c">
+<link rel="icon" href="/assets/stamped/icon.png"><link rel="apple-touch-icon" href="/assets/stamped/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--ease:cubic-bezier(.2,.85,.2,1);--mono:"DM Mono",ui-monospace,monospace;--serif:"DM Serif Display",Georgia,serif;--stampf:"Special Elite","Courier New",monospace}
+html[data-theme=classic]{--bg:#0f2a5c;--bg2:#0a1f47;--paper:#f2f5fb;--paper-ink:#0f2a5c;--text:#f2f5fb;--dim:#afc0de;--gold:#e9b949;--stamp:#b8322b;--line:rgba(233,185,73,.22)}
+html[data-theme=vintage]{--bg:#3b2a20;--bg2:#2e2018;--paper:#f3ead8;--paper-ink:#3b2a20;--text:#f7eedd;--dim:#d9c7a8;--gold:#e2b86b;--stamp:#a8352a;--line:rgba(226,184,107,.24)}
+html[data-theme=night]{--bg:#0a1428;--bg2:#060d1c;--paper:#12203d;--paper-ink:#f2f5fb;--text:#f2f5fb;--dim:#9fb0cf;--gold:#e9a92b;--stamp:#e0574a;--line:rgba(233,169,43,.22)}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;scroll-behavior:smooth;transition:background .6s var(--ease),color .6s}
+body{margin:0;font:16px/1.6 Inter,-apple-system,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* guilloche security pattern */
+.guilloche{position:absolute;left:0;right:0;top:0;height:1300px;overflow:hidden;z-index:-1;pointer-events:none;opacity:.5}
+.guilloche svg{width:100%;height:100%}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px}
+nav .brand img{width:34px;height:34px;border-radius:9px}
+nav .links{display:flex;gap:22px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+nav .links a:hover{color:var(--gold)}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
+h1{font-size:clamp(52px,9vw,122px);line-height:.95;margin:16px 0 24px}
+h1 em,h2 em{color:var(--gold)}
+h2{font-size:clamp(38px,5.6vw,68px);line-height:1;margin:12px 0 18px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--dim);max-width:30em;margin:0}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:40px 0 100px;min-height:86vh}
+.mrz{font-family:var(--mono);font-size:clamp(11px,1.2vw,14px);letter-spacing:.18em;color:var(--dim);opacity:.6;margin-top:46px;line-height:1.7;word-break:break-all}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:30px;font-weight:600;background:var(--gold);color:#0a1428;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* the page with stamps */
+.book{position:relative;aspect-ratio:4/5;max-width:470px;width:100%;justify-self:center;border-radius:14px 26px 26px 14px;background:var(--paper);
+  box-shadow:0 50px 100px rgba(0,0,0,.45),inset 18px 0 30px -18px rgba(0,0,0,.25);overflow:hidden;transition:background .6s}
+.book::before{content:"";position:absolute;inset:0;opacity:.5;
+  background:repeating-linear-gradient(172deg,transparent 0 34px,color-mix(in srgb,var(--paper-ink) 9%,transparent) 34px 35px)}
+.book .pg{position:absolute;right:20px;bottom:14px;font-family:var(--mono);font-size:13px;color:var(--paper-ink);opacity:.5}
+.stamp{position:absolute;color:var(--stamp);opacity:0;transform:scale(2.2) rotate(var(--r));filter:url(#ink);transition:color .6s}
+.stamp.hit{animation:thud .42s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes thud{0%{opacity:0;transform:scale(2.2) rotate(var(--r))}60%{opacity:.95}100%{opacity:.9;transform:scale(1) rotate(var(--r))}}
+.stamp svg{width:100%;height:auto;overflow:visible}
+.stamp text{font-family:var(--stampf);fill:currentColor}
+.book.thump{animation:shake .25s}
+@keyframes shake{30%{transform:translateY(3px) rotate(.3deg)}}
+
+/* themes */
+.themes{padding:100px 0;border-top:1px dashed var(--line)}
+.themes-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.chip{appearance:none;border:0;cursor:pointer;font:600 15px Inter,system-ui,sans-serif;padding:12px 18px;border-radius:30px;background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;align-items:center;gap:10px;transition:all .3s}
+.chip i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.chip[aria-pressed=true]{background:var(--gold);color:#0a1428;box-shadow:none}
+.phone{width:min(320px,100%);margin:0 auto;border-radius:52px;padding:11px;background:linear-gradient(160deg,#2b3550,#070b16);box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1)}
+.screen{position:relative;border-radius:42px;overflow:hidden;aspect-ratio:390/844}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease)}
+.screen img.on{opacity:1}
+
+/* visa pages: features */
+.visas{padding:100px 0;border-top:1px dashed var(--line)}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.visa{position:relative;padding:26px 24px 24px;border-radius:18px;background:color-mix(in srgb,var(--text) 5%,transparent);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.visa .no{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--gold);margin-bottom:28px;display:flex;justify-content:space-between}
+.visa h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 6px;line-height:1.1}
+.visa p{margin:0;color:var(--dim);font-size:15px}
+.visa::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;border:2px dashed var(--line)}
+
+/* screens strip */
+.strip{padding:100px 0;border-top:1px dashed var(--line);text-align:center}
+.trio{display:flex;justify-content:center;gap:24px;margin-top:50px}
+.trio .phone{width:270px;margin:0}
+.trio .phone:nth-child(1){transform:rotate(-5deg) translateY(30px)}
+.trio .phone:nth-child(3){transform:rotate(5deg) translateY(30px)}
+.trio .screen img{opacity:1;position:static}
+
+.end{padding:120px 0;text-align:center;border-top:1px dashed var(--line)}
+.end .seal{width:150px;margin:0 auto 26px;color:var(--gold);transform:rotate(-8deg)}
+.end .lead{margin:0 auto 30px}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer a:hover{color:var(--gold)}
+
+@media (max-width:860px){
+  .hero,.themes-grid{grid-template-columns:1fr;gap:40px}
+  .hero{min-height:0;padding-top:10px}
+  .vgrid{grid-template-columns:1fr}
+  .trio .phone{width:31%}.trio{gap:10px}
+  nav .links a:not(:last-child){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.stamp{opacity:.9;transform:rotate(var(--r))}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.45" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="1" seed="8" result="w"/><feDisplacementMap in="c" in2="w" scale="2.5"/></filter>
+</svg>
+<div class="guilloche" aria-hidden="true"><svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice"><g id="gl" fill="none" stroke="var(--gold)" stroke-opacity=".09" stroke-width="1"></g></svg></div>
+
+<div class="wrap">
+<nav><a class="brand" href="/stamped/"><img src="/assets/stamped/icon.png" alt="">Stamped</a>
+<div class="links"><a href="#themes">Themes</a><a href="#inside">Inside</a><a href="/">All apps</a></div></nav>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Passport · No. 001</div>
+    <h1>Everywhere you've been, <em>stamped.</em></h1>
+    <p class="lead">A passport book for your phone. Every place you visit becomes a one-of-a-kind ink stamp, with its own colours, landmark and date.</p>
+    <div class="row" style="margin-top:32px"><a class="btn" href="#notify">Get notified</a><a class="btn ghost" href="#themes">Pick a cover</a></div>
+    <div class="mrz" aria-hidden="true">P&lt;CANSTAMPED&lt;&lt;EVERYWHERE&lt;YOU&lt;VE&lt;BEEN&lt;&lt;&lt;&lt;<br>0000001&lt;&lt;2CAN2611301&lt;&lt;&lt;COMING&lt;SOON&lt;&lt;&lt;&lt;</div>
+  </div>
+  <div class="book" id="book">
+    <div class="stamp" style="--r:-7deg;left:6%;top:7%;width:48%" data-d="300"><svg viewBox="0 0 220 140"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M10 10h200v40a20 20 0 0 0 0 40v40H10V90a20 20 0 0 0 0-40z"/><path stroke-width="2" d="M22 22h176v24M22 118h176V94M22 22v24M22 118V94"/></g><text x="110" y="52" text-anchor="middle" font-size="27" letter-spacing="3">LISBON</text><text x="110" y="74" text-anchor="middle" font-size="13" letter-spacing="4">PORTUGAL</text><text x="110" y="108" text-anchor="middle" font-size="17" letter-spacing="2">15 MAR 2026</text></svg></div>
+    <div class="stamp" style="--r:9deg;right:6%;top:24%;width:40%" data-d="900"><svg viewBox="0 0 180 180"><g fill="none" stroke="currentColor"><circle cx="90" cy="90" r="82" stroke-width="5"/><circle cx="90" cy="90" r="68" stroke-width="2" stroke-dasharray="3 7"/></g><text x="90" y="72" text-anchor="middle" font-size="24" letter-spacing="2">TOKYO</text><text x="90" y="92" text-anchor="middle" font-size="12" letter-spacing="3">JAPAN</text><path d="M60 118h60M70 118v-12h40v12M80 106V96h20v10" fill="none" stroke="currentColor" stroke-width="3"/><text x="90" y="138" text-anchor="middle" font-size="12" letter-spacing="1">02 OCT 2025</text></svg></div>
+    <div class="stamp" style="--r:-3deg;left:9%;top:52%;width:46%" data-d="1500"><svg viewBox="0 0 210 130"><rect x="6" y="6" width="198" height="118" rx="60" fill="none" stroke="currentColor" stroke-width="5"/><text x="105" y="56" text-anchor="middle" font-size="25" letter-spacing="2">MONTREAL</text><text x="105" y="76" text-anchor="middle" font-size="12" letter-spacing="4">CANADA</text><text x="105" y="104" text-anchor="middle" font-size="15" letter-spacing="2">14 JUN 2024</text></svg></div>
+    <div class="stamp" style="--r:14deg;right:9%;top:66%;width:34%" data-d="2100"><svg viewBox="0 0 160 160"><path d="M80 6l18 18h26v26l18 18-18 18v26h-26l-18 18-18-18H36v-26L18 68l18-18V24h26z" fill="none" stroke="currentColor" stroke-width="4"/><text x="80" y="76" text-anchor="middle" font-size="22" letter-spacing="2">ROME</text><text x="80" y="96" text-anchor="middle" font-size="11" letter-spacing="3">ITALY</text><text x="80" y="114" text-anchor="middle" font-size="10">MAY 2025</text></svg></div>
+    <span class="pg">1</span>
+  </div>
+</header>
+
+<section class="themes" id="themes"><div class="themes-grid">
+  <div class="reveal">
+    <div class="eyebrow">Three covers</div>
+    <h2>Pick the passport that feels like <em>yours.</em></h2>
+    <p class="lead">Classic navy and gold, a sepia postal look, or a golden-hour night mode. Try them: this whole page changes with you.</p>
+    <div class="chips" role="group" aria-label="Theme">
+      <button class="chip" data-t="classic" aria-pressed="true"><i style="background:#0f2a5c"></i>Classic Passport</button>
+      <button class="chip" data-t="vintage" aria-pressed="false"><i style="background:#5a3e2b"></i>Vintage Post</button>
+      <button class="chip" data-t="night" aria-pressed="false"><i style="background:#0a1428"></i>Golden Hour Night</button>
+    </div>
+  </div>
+  <div class="reveal"><div class="phone"><div class="screen">
+    <img src="/assets/stamped/classic.jpg" data-t="classic" class="on" alt="Stamped passport page in the Classic theme">
+    <img src="/assets/stamped/vintage.jpg" data-t="vintage" alt="Stamped in the Vintage Post theme" loading="lazy">
+    <img src="/assets/stamped/night.jpg" data-t="night" alt="Stamped in the Golden Hour Night theme" loading="lazy">
+  </div></div></div>
+</div></section>
+
+<section class="visas" id="inside">
+  <div class="reveal" style="max-width:640px">
+    <div class="eyebrow">What's inside</div>
+    <h2>A whole travel life, <em>in one book.</em></h2>
+  </div>
+  <div class="vgrid">
+    <div class="visa reveal"><div class="no"><span>VISA 01</span><span>✦</span></div><h3>One-of-a-kind stamps</h3><p>Every trip gets its own ink stamp, with country colours, landmarks and skylines.</p></div>
+    <div class="visa reveal"><div class="no"><span>VISA 02</span><span>✦</span></div><h3>Scratch map</h3><p>Watch your world fill in, with routes between the places you've been and a bucket list waiting in faint outline.</p></div>
+    <div class="visa reveal"><div class="no"><span>VISA 03</span><span>✦</span></div><h3>Year in review</h3><p>Flip back through any year of travel, trip by trip.</p></div>
+    <div class="visa reveal"><div class="no"><span>VISA 04</span><span>✦</span></div><h3>Lifetime stats</h3><p>Countries, continents, the farthest you've been from home, and how many times around the Earth you've gone.</p></div>
+    <div class="visa reveal"><div class="no"><span>VISA 05</span><span>✦</span></div><h3>Photo memories</h3><p>Keep your photos with the trips they belong to.</p></div>
+    <div class="visa reveal"><div class="no"><span>VISA 06</span><span>✦</span></div><h3>Yours alone</h3><p>No account, no servers. It works offline and backs up to your iCloud Drive.</p></div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="reveal"><div class="eyebrow">Book · Map · Stats</div><h2>Swipe through <em>your world.</em></h2></div>
+  <div class="trio reveal">
+    <div class="phone"><div class="screen"><img src="/assets/stamped/map.jpg" alt="Scratch map of visited countries" loading="lazy"></div></div>
+    <div class="phone"><div class="screen"><img src="/assets/stamped/classic.jpg" alt="" loading="lazy"></div></div>
+    <div class="phone"><div class="screen"><img src="/assets/stamped/stats.jpg" alt="Lifetime travel stats" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="end" id="notify">
+  <div class="reveal">
+    <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="92" stroke-width="5"/><circle cx="100" cy="100" r="76" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/></g><path d="M66 124h68M76 124v-20h48v20M88 104V86h24v18M94 86v-8h12v8" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><text x="100" y="62" text-anchor="middle" font-family="DM Mono,monospace" font-size="15" letter-spacing="4" fill="currentColor">DEPARTING</text><text x="100" y="152" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" letter-spacing="3" fill="currentColor">SOON</text></svg>
+    <div class="eyebrow">Coming soon</div>
+    <h2>Your first page <em>is waiting.</em></h2>
+    <p class="lead">Stamped is in development for iPhone. Want a heads-up when it's ready to board?</p>
+    <a class="btn" href="mailto:support@liamwinckel.com?subject=Tell%20me%20when%20Stamped%20launches">Email me at launch</a>
+  </div>
+</section>
+
+<footer><span>© 2026 Liam Winckel · Made in Canada</span><span><a href="/">All apps</a> · <a href="/lull/">Lull</a> · <a href="/bars/">Bars</a> · <a href="mailto:support@liamwinckel.com">support@liamwinckel.com</a></span></footer>
+</div>
+
+<script>
+// guilloche rosette
+(()=>{const g=document.getElementById('gl');let h='';for(let k=0;k<26;k++){let d='';for(let i=0;i<=360;i++){const t=i*Math.PI/180,r=300+40*Math.sin(7*t+k*.24)+18*Math.cos(13*t);d+=(i?'L':'M')+(900+r*Math.cos(t+k*.012)).toFixed(1)+' '+(380+r*.8*Math.sin(t+k*.012)).toFixed(1)}h+=`<path d="${d}Z"/>`}g.innerHTML=h})();
+// stamps thud in
+const book=document.getElementById('book');
+document.querySelectorAll('.stamp').forEach(s=>setTimeout(()=>{s.classList.add('hit');setTimeout(()=>{book.classList.remove('thump');void book.offsetWidth;book.classList.add('thump')},250)},+s.dataset.d));
+// theme switch
+const root=document.documentElement,meta=document.querySelector('meta[name=theme-color]'),tc={classic:'#0f2a5c',vintage:'#3b2a20',night:'#0a1428'};
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{const t=c.dataset.t;root.dataset.theme=t;meta.content=tc[t];
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));
+  document.querySelectorAll('.screen img[data-t]').forEach(i=>i.classList.toggle('on',i.dataset.t===t))}));
+// reveals
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

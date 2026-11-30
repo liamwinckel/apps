@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bars: raise the bar</title>
+<meta name="description" content="Bars is a workout log for iPhone. Log your lifts, close your five daily bars, and watch every session stack up. Coming soon.">
+<meta property="og:title" content="Bars: raise the bar">
+<meta property="og:description" content="Log your lifts, close your five daily bars, and watch every session stack up.">
+<meta property="og:image" content="https://app.liamwinckel.com/assets/bars/icon.png">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/assets/bars/icon.png"><link rel="apple-touch-icon" href="/assets/bars/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd60a;--y2:#ffe066;--bg:#060607;--card:#161618;--card2:#1f1f22;--text:#fff;--dim:#8e8e96;--ease:cubic-bezier(.2,.9,.2,1)}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font:16px/1.5 Inter,-apple-system,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav: a pill */
+nav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:30;display:flex;align-items:center;gap:6px;padding:6px;border-radius:40px;
+  background:rgba(22,22,24,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+nav a{padding:9px 16px;border-radius:30px;font-size:14px;font-weight:600;color:#d4d4d8;white-space:nowrap}
+nav a:hover{background:var(--card2);color:#fff}
+nav .logo{display:flex;align-items:center;gap:8px;color:#fff;padding-left:8px}
+nav .logo img{width:26px;height:26px;border-radius:7px}
+nav .cta{background:var(--y);color:#121212}
+nav .cta:hover{background:var(--y2);color:#121212}
+
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:40px;font-weight:800;font-size:17px;transition:transform .2s var(--ease),background .2s}
+.pill:active{transform:scale(.96)}
+.pill.y{background:var(--y);color:#121212}.pill.y:hover{background:var(--y2)}
+.pill.d{background:var(--card2);color:#fff}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 20px 60px;position:relative;overflow:hidden}
+.logo-big{display:grid;gap:clamp(10px,1.6vw,16px);width:clamp(170px,24vw,250px);margin:0 auto 44px;justify-items:start}
+.logo-big i{display:block;height:clamp(24px,3.4vw,36px);border-radius:40px;background:var(--y);transform:translateX(-120vw);animation:slide 1s var(--ease) forwards}
+.logo-big i:nth-child(1){width:68%;animation-delay:.05s}
+.logo-big i:nth-child(2){width:90%;animation-delay:.15s}
+.logo-big i:nth-child(3){width:64%;background:#fff;animation-delay:.25s}
+.logo-big i:nth-child(4){width:94%;animation-delay:.35s}
+.logo-big i:nth-child(5){width:72%;animation-delay:.45s}
+@keyframes slide{to{transform:none}}
+.hero h1{font-size:clamp(58px,12vw,168px);font-weight:900;letter-spacing:-.055em;line-height:.86;margin:0}
+.hero h1 span{color:var(--y)}
+.hero p{font-size:clamp(18px,2.2vw,22px);color:#c4c4cc;max-width:27em;margin:26px auto 34px}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.fade{opacity:0;transform:translateY(16px);animation:up .9s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.soon{margin-top:18px;font-size:13px;color:var(--dim);letter-spacing:.04em}
+
+section{padding:110px 0}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--y)}
+h2{font-size:clamp(40px,6vw,76px);font-weight:900;letter-spacing:-.045em;line-height:.95;margin:12px 0 18px}
+.lead{font-size:clamp(17px,2vw,20px);color:#b4b4bc;max-width:30em;margin:0}
+
+/* five bars */
+.five{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.bars{display:grid;gap:14px}
+.bar{position:relative;height:74px;border-radius:40px;background:var(--card);overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-weight:800;font-size:21px}
+.bar small{font-weight:500;font-size:15px;color:var(--dim);position:relative;z-index:1;transition:color .4s}
+.bar b{position:relative;z-index:1;transition:color .4s}
+.bar::before{content:"";position:absolute;inset:0;background:var(--y);border-radius:40px;transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease)}
+.bar:nth-child(1){width:72%}.bar:nth-child(2){width:100%}.bar:nth-child(3){width:70%}.bar:nth-child(4){width:94%}.bar:nth-child(5){width:78%}
+.in .bar::before{transform:none}
+.in .bar b,.in .bar small{color:#121212}
+.in .bar:nth-child(1)::before,.in .bar:nth-child(1) *{transition-delay:.1s}
+.in .bar:nth-child(2)::before,.in .bar:nth-child(2) *{transition-delay:.35s}
+.in .bar:nth-child(3)::before,.in .bar:nth-child(3) *{transition-delay:.6s}
+.in .bar:nth-child(4)::before,.in .bar:nth-child(4) *{transition-delay:.85s}
+.in .bar:nth-child(5)::before,.in .bar:nth-child(5) *{transition-delay:1.1s}
+.closed{margin-top:18px;color:var(--dim);font-size:15px;text-align:center}
+.closed b{color:#fff}
+
+/* session */
+.session{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.phone{width:min(330px,100%);margin:0 auto;border-radius:52px;padding:11px;background:linear-gradient(160deg,#2a2a2e,#0d0d0f);box-shadow:0 40px 90px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone img{border-radius:42px;aspect-ratio:390/844;object-fit:cover}
+.feats{display:grid;gap:12px;margin-top:30px}
+.feat{display:flex;gap:16px;align-items:flex-start;padding:18px 22px;border-radius:30px;background:var(--card)}
+.feat .ic{flex:none;width:40px;height:40px;border-radius:20px;background:rgba(255,214,10,.14);display:grid;place-items:center;color:var(--y)}
+.feat h3{margin:0 0 2px;font-size:17px;font-weight:800}
+.feat p{margin:0;color:var(--dim);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips span{padding:8px 14px;border-radius:20px;background:var(--card2);font-weight:600;font-size:14px;color:#d4d4d8;opacity:0;transform:scale(.6);transition:all .5s var(--ease)}
+.in .chips span{opacity:1;transform:none}
+
+/* duo */
+.duo{display:flex;justify-content:center;gap:28px;margin-top:56px}
+.duo .phone{width:300px;margin:0}
+.duo .phone:first-child{transform:rotate(-4deg) translateY(30px)}
+.duo .phone:last-child{transform:rotate(4deg)}
+
+/* signup */
+.end{text-align:center;padding:120px 20px 100px;position:relative;overflow:hidden}
+.end h2{font-size:clamp(48px,9vw,120px)}
+.end .bg{position:absolute;inset:0;z-index:-1;display:grid;align-content:center;gap:24px;opacity:.07}
+.end .bg i{height:90px;border-radius:60px;background:var(--y)}
+.end .bg i:nth-child(odd){margin-right:20%}.end .bg i:nth-child(even){margin-left:14%}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+footer{border-top:1px solid #1c1c1f;padding:30px 0 50px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer a:hover{color:#fff}
+
+@media (max-width:860px){
+  .five,.session{grid-template-columns:1fr;gap:40px}
+  .bar{height:64px;font-size:18px;padding:0 22px}
+  .duo .phone{width:46%}
+  nav a:not(.logo):not(.cta){display:none}
+  section{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.logo-big i,.fade,.reveal,.chips span{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/bars/"><img src="/assets/bars/icon.png" alt="">Bars</a>
+  <a href="#bars">Daily bars</a><a href="#session">Sessions</a><a href="/">All apps</a>
+  <a class="cta" href="#notify">Get notified</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="logo-big" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <h1 class="fade" style="animation-delay:.5s">Raise<br>the <span>bar.</span></h1>
+    <p class="fade" style="animation-delay:.7s">A workout log for iPhone. Log your lifts, close your five daily bars, and get a plan that adapts to you.</p>
+    <div class="row fade" style="animation-delay:.85s"><a class="pill y" href="#notify">Get notified</a><a class="pill d" href="#bars">See how it works</a></div>
+    <div class="soon fade" style="animation-delay:1s">In development · coming to the App Store</div>
+  </div>
+</header>
+
+<section id="bars"><div class="wrap five">
+  <div class="reveal">
+    <div class="eyebrow">Every day</div>
+    <h2>Five bars.<br>Close them all.</h2>
+    <p class="lead">Each day gives you five bars to fill. Show up, lift, move, get some cardio in, and beat what you did last time. Watch them go yellow as the day goes on.</p>
+  </div>
+  <div class="reveal" id="fivebars">
+    <div class="bars">
+      <div class="bar"><b>Show Up</b><small>Log anything</small></div>
+      <div class="bar"><b>Lift</b><small>15 / 15 sets</small></div>
+      <div class="bar"><b>Move</b><small>45 / 45 min</small></div>
+      <div class="bar"><b>Cardio</b><small>20 / 20 min</small></div>
+      <div class="bar"><b>Beat It</b><small>Beat last time</small></div>
+    </div>
+    <div class="closed"><b id="count">0</b> of 5 closed</div>
+  </div>
+</div></section>
+
+<section id="session"><div class="wrap session">
+  <div class="reveal"><div class="phone"><img src="/assets/bars/session.jpg" alt="A Push session in Bars: four lifts and twelve sets laid out as pills" loading="lazy"></div></div>
+  <div class="reveal">
+    <div class="eyebrow">Every session</div>
+    <h2>Every set,<br>a pill.</h2>
+    <p class="lead">Your whole workout is laid out before you start: every lift, every set, every rep. Then you knock them out one by one.</p>
+    <div class="feats">
+      <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6-6 6 6M6 15l6 6 6-6"/></svg></div><div><h3>Scroll-wheel pickers</h3><p>Spin to your weight and reps. No fiddly keyboards mid-set.</p></div></div>
+      <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div><div><h3>Rest timer that finds you</h3><p>Leave the app between sets. It'll tap you when rest is over.</p></div></div>
+      <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><h3>Progress you can see</h3><p>Every finished workout is drawn as its own stack of bars, so your history looks like progress.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="reveal" style="text-align:center">
+    <div class="eyebrow">Built around you</div>
+    <h2>A plan that adapts.</h2>
+    <p class="lead" style="margin:0 auto">Tell Bars about you and pick a goal. It builds your week and keeps you on track.</p>
+    <div class="chips" style="justify-content:center;margin-top:26px">
+      <span style="transition-delay:.05s">Push</span><span style="transition-delay:.1s">Routines</span><span style="transition-delay:.15s">Weekly volume</span><span style="transition-delay:.2s">Sets per muscle</span><span style="transition-delay:.25s">Weekly targets</span><span style="transition-delay:.3s">Cardio</span><span style="transition-delay:.35s">iCloud backup</span>
+    </div>
+  </div>
+  <div class="duo reveal">
+    <div class="phone"><img src="/assets/bars/home.jpg" alt="Bars home screen with today's five bars" loading="lazy"></div>
+    <div class="phone"><img src="/assets/bars/session.jpg" alt="" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="end" id="notify">
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="reveal">
+    <div class="eyebrow">Coming soon</div>
+    <h2>Ready when<br>you are.</h2>
+    <p class="lead" style="margin:0 auto 32px">Bars is in development for iPhone. Want to know the day it lands?</p>
+    <a class="pill y" href="mailto:support@liamwinckel.com?subject=Tell%20me%20when%20Bars%20launches">Email me at launch</a>
+  </div>
+</section>
+
+<div class="wrap"><footer><span>© 2026 Liam Winckel · Made in Canada</span><span><a href="/">All apps</a> · <a href="/lull/">Lull</a> · <a href="/stamped/">Stamped</a> · <a href="mailto:support@liamwinckel.com">support@liamwinckel.com</a></span></footer></div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  if(e.target.id==='fivebars'){let n=0;const c=document.getElementById('count');const t=setInterval(()=>{c.textContent=++n;if(n>=5)clearInterval(t)},250);setTimeout(()=>{},0)}}),{threshold:.25});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
