@@ -99,6 +99,24 @@ nav .links a:hover{color:var(--text)}
 .more small{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
 .more h3{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin:10px 0 8px;line-height:1}
 .more p{margin:0;color:var(--dim)}
+.viz{align-self:center;justify-self:center;width:min(360px,90%);position:relative;z-index:2;margin-bottom:56px}
+.barsviz{display:grid;gap:12px}
+.barsviz .vh{text-align:center;color:#8e8e96;font-weight:700;font-size:13px;margin-bottom:4px}
+.vb{position:relative;height:54px;border-radius:99px;background:#161618;overflow:hidden;display:flex;align-items:center;padding:0 22px;font-weight:800;font-size:17px}
+.vb i{position:absolute;inset:0;background:#ffd60a;border-radius:99px;transform:scaleX(0);transform-origin:left;animation:vfill 7s cubic-bezier(.2,.9,.2,1) infinite}
+.vb b{position:relative;color:#fff;animation:vtxt 7s infinite}
+.vb:nth-child(2){width:72%}.vb:nth-child(3){width:100%}.vb:nth-child(4){width:70%}.vb:nth-child(5){width:94%}.vb:nth-child(6){width:78%}
+.vb:nth-child(3) i{background:#fff}
+.vb:nth-child(2) i,.vb:nth-child(2) b{animation-delay:.2s}.vb:nth-child(3) i,.vb:nth-child(3) b{animation-delay:.6s}.vb:nth-child(4) i,.vb:nth-child(4) b{animation-delay:1s}.vb:nth-child(5) i,.vb:nth-child(5) b{animation-delay:1.4s}.vb:nth-child(6) i,.vb:nth-child(6) b{animation-delay:1.8s}
+@keyframes vfill{0%,8%{transform:scaleX(0)}22%,82%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+@keyframes vtxt{0%,12%{color:#fff}18%,84%{color:#121212}90%,100%{color:#fff}}
+.sp{position:relative;aspect-ratio:5/6;border-radius:8px 22px 22px 8px;background:#f3f6fb;box-shadow:0 30px 60px rgba(0,0,0,.4),inset 14px 0 22px -16px rgba(0,0,0,.35);overflow:hidden}
+.sp::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(176deg,transparent 0 26px,#dce5f3 26px 27px)}
+.sp .pno{position:absolute;right:16px;bottom:10px;font-family:"DM Mono",monospace;font-size:12px;color:#5b6b85}
+.sp .st{position:absolute;width:52%;aspect-ratio:1;translate:-50% -50%;opacity:0;transform:scale(1.8) rotate(var(--r))}
+.sp .st svg{width:100%;height:100%;overflow:visible}
+.stamped.in .sp .st{animation:hubthud .4s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes hubthud{to{opacity:1;transform:scale(1) rotate(var(--r))}}
 .coda{padding:70px 0 40px;text-align:center;color:var(--dim)}
 .coda a{color:var(--text);border-bottom:1px solid var(--line)}
 footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:14px;color:var(--dim);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
@@ -111,10 +129,12 @@ footer a:hover{color:var(--text)}
   .bars .stack{right:-120px;top:30%}
   .bars .stack{display:none}
   .more{grid-template-columns:1fr}
+  .viz{width:min(320px,86%);margin-bottom:30px}
   .stamped .ink{left:auto;right:16px;top:30px;width:110px}
   .go{margin:14px 0 0;display:flex}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.panel{opacity:1;transform:none}.bars .stack i{transform:none}.stamped .ink{opacity:.9;transform:rotate(-14deg)}}
+html{overflow-x:clip}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -146,18 +166,17 @@ footer a:hover{color:var(--text)}
 </a>
 
 <a class="panel bars" href="/bars/">
-  <div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="copy">
     <img class="icon" src="/assets/bars/icon.png" alt="">
     <h2>Bars</h2>
     <p class="tag">Log your lifts, close your five daily bars, and watch every session stack up.</p>
     <span class="status"><i></i>In development</span><span class="go">Explore Bars <b>→</b></span>
   </div>
-  <div class="shot"><img src="/assets/bars/home.jpg" alt="Bars on iPhone" loading="lazy"></div>
+  <div class="viz barsviz" aria-hidden="true"><div class="vh">Today's bars</div>
+    <div class="vb"><i></i><b>Show Up</b></div><div class="vb"><i></i><b>Lift</b></div><div class="vb"><i></i><b>Move</b></div><div class="vb"><i></i><b>Cardio</b></div><div class="vb"><i></i><b>Beat It</b></div></div>
 </a>
 
 <a class="panel stamped" href="/stamped/">
-  <svg class="ink" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#e9b949" stroke-width="5"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="74" stroke-dasharray="2 9" stroke-linecap="round"/></g><text x="100" y="92" text-anchor="middle" font-family="DM Mono,monospace" font-size="22" fill="#e9b949" letter-spacing="3">ARRIVED</text><text x="100" y="124" text-anchor="middle" font-family="DM Mono,monospace" font-size="15" fill="#e9b949" letter-spacing="2">30 NOV 2026</text></svg>
   <div class="copy">
     <img class="icon" src="/assets/stamped/icon.png" alt="">
     <div class="eyebrow">Passport · No. 001</div>
@@ -165,7 +184,7 @@ footer a:hover{color:var(--text)}
     <p class="tag">A passport for everywhere you've been. Every trip becomes a one-of-a-kind ink stamp.</p>
     <span class="status"><i></i>In development</span><span class="go">Explore Stamped <b>→</b></span>
   </div>
-  <div class="shot"><img src="/assets/stamped/classic.jpg" alt="Stamped on iPhone" loading="lazy"></div>
+  <div class="viz stampviz" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><defs id="hubInk"></defs></svg><div class="sp"><span class="pno">1</span></div></div>
 </a>
 
 <div class="more">
@@ -179,6 +198,10 @@ footer a:hover{color:var(--text)}
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
 document.querySelectorAll('.panel').forEach(p=>io.observe(p));
+// real stamps from Stamped's own stamp maker
+fetch('/assets/stamped/stamps.json').then(r=>r.json()).then(d=>{document.getElementById('hubInk').innerHTML=d.filters;
+  const pick=[[0,30,26,-8,.7],[16,70,38,7,1.1],[1,36,72,4,1.5],[11,72,78,-6,1.9]];
+  document.querySelector('.sp').insertAdjacentHTML('beforeend',pick.map(([i,x,y,r,dl])=>`<div class="st" style="left:${x}%;top:${y}%;--r:${r}deg;animation-delay:${dl}s">${d.stamps[i].classic}</div>`).join(''));}).catch(()=>{});
 </script>
 </body>
 </html>
