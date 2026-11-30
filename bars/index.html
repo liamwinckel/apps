@@ -14,118 +14,94 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--y:#ffd60a;--y2:#ffe066;--bg:#060607;--c1:#141416;--c2:#1f1f22;--c3:#2a2a2e;--text:#fff;--dim:#8e8e96;--soft:#c4c4cc;
-  --spring:cubic-bezier(.3,1.45,.5,1);--out:cubic-bezier(.2,.9,.2,1);--W:min(250px,46vw)}
+  --spring:cubic-bezier(.3,1.45,.5,1);--out:cubic-bezier(.2,.9,.2,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%}
-body{margin:0;font:16px/1.5 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip}
+html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;font:16px/1.5 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.eyebrow{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--y)}
-h2{font-size:clamp(42px,6.4vw,84px);font-weight:900;letter-spacing:-.05em;line-height:.92;margin:12px 0 18px}
-h2 span{color:var(--y)}
-.lead{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:30em;margin:0}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--y)}
+h1,h2{font-weight:900;letter-spacing:-.055em;margin:0}
+h2{font-size:clamp(40px,6.2vw,80px);line-height:.92;margin:12px 0 18px}
+h1 span,h2 span{color:var(--y)}
+.lead{font-size:clamp(16px,1.9vw,19px);color:var(--soft);max-width:29em;margin:0;line-height:1.55}
 .center{text-align:center}.center .lead{margin:0 auto}
 section{position:relative}
-
-/* ============ 1. fly-through ============ */
-#fly{height:560vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.drift{position:absolute;inset:0;pointer-events:none}
-.drift i{position:absolute;height:var(--h);width:var(--w);border-radius:99px;background:var(--y);opacity:var(--o);will-change:transform}
-.logo{position:absolute;left:50%;top:50%;width:var(--W);display:grid;gap:calc(var(--W)*.075);will-change:transform,opacity;transform-origin:50% 60.7%;transform:translate(-50%,-50%) translateY(-25vh) scale(.85)}
-.logo i{display:block;height:calc(var(--W)*.15);border-radius:99px;background:var(--y);transform:translateX(-140vw);animation:slidein 1.1s var(--out) forwards}
-.logo i:nth-child(1){width:68%;animation-delay:.05s}.logo i:nth-child(2){width:90%;animation-delay:.14s}
-.logo i:nth-child(3){width:64%;background:#fff;animation-delay:.23s}.logo i:nth-child(4){width:94%;animation-delay:.32s}
-.logo i:nth-child(5){width:72%;animation-delay:.41s}
-@keyframes slidein{to{transform:none}}
-.intro{position:absolute;left:0;right:0;top:41%;text-align:center;padding:0 20px;will-change:transform,opacity;transform:translateY(20px)}
-.intro h1{font-size:clamp(60px,12vw,170px);font-weight:900;letter-spacing:-.06em;line-height:.85;margin:0;opacity:0;animation:fadeup 1s var(--out) .55s forwards}
-.intro h1 span{color:var(--y)}
-.intro p{font-size:clamp(17px,2.1vw,21px);color:var(--soft);max-width:26em;margin:22px auto 0;opacity:0;animation:fadeup 1s var(--out) .75s forwards}
-@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hint{position:absolute;bottom:110px;left:50%;translate:-50% 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:grid;justify-items:center;gap:10px}
-.hint i{width:4px;height:34px;border-radius:4px;background:linear-gradient(var(--y),transparent);animation:hint 1.6s ease-in-out infinite;transform-origin:top}
-@keyframes hint{0%{transform:scaleY(.2)}50%{transform:scaleY(1)}100%{transform:scaleY(.2)}}
-.daily{position:absolute;left:50%;top:50%;width:min(560px,88vw);translate:-50% -56%;display:grid;gap:12px;opacity:0;will-change:transform,opacity}
-.daily h3{margin:0 0 10px;text-align:center;font-size:15px;font-weight:700;color:var(--dim);letter-spacing:.02em}
-.db{position:relative;height:clamp(56px,7.6vh,72px);border-radius:99px;background:var(--c1);overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,3vw,28px);font-weight:800;font-size:clamp(17px,2.2vw,21px)}
-.db .f{position:absolute;inset:0;background:var(--y);border-radius:99px;transform:scaleX(0);transform-origin:left;will-change:transform}
-.db b,.db small{position:relative;z-index:1;transition:color .25s}
-.db small{font-weight:600;font-size:clamp(13px,1.6vw,15px);color:var(--dim);font-variant-numeric:tabular-nums}
-.db.lo b{color:#121212}.db.vo small{color:#121212}
-.db:nth-child(2){width:72%}.db:nth-child(3){width:100%}.db:nth-child(4){width:70%}.db:nth-child(5){width:94%}.db:nth-child(6){width:78%}
-.db.done{animation:pop .5s var(--spring)}
-@keyframes pop{40%{transform:scale(1.04)}}
-.dcap{margin-top:18px;text-align:center;min-height:52px}
-.dcap .n{font-size:15px;color:var(--dim)}.dcap .n b{color:#fff;font-variant-numeric:tabular-nums}
-.dcap .t{font-size:clamp(16px,2vw,19px);color:var(--soft);margin-top:4px}
-.daily.all .db{box-shadow:0 0 0 2px var(--y),0 0 40px rgba(255,214,10,.3)}
+.glow{position:absolute;left:50%;top:55%;width:120vmax;height:120vmax;translate:-50% -50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,214,10,.16),rgba(255,214,10,.05) 45%,transparent 70%);opacity:0;will-change:opacity}
 
-/* ============ 2. B navigation ============ */
-.navsec{padding:140px 0 120px}
-.navgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:60px}
-.bstage{position:relative;height:520px;border-radius:44px;background:radial-gradient(120% 90% at 20% 100%,#17170f,#0b0b0c 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
-.bstage .dimmer{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .4s}
-.bstage.open .dimmer{opacity:1}
-.ghost{position:absolute;left:34px;right:34px;top:34px;display:grid;gap:12px}
-.ghost i{height:54px;border-radius:99px;background:var(--c1)}
-.ghost i:nth-child(1){width:60%}.ghost i:nth-child(3){width:75%}.ghost i:nth-child(4){width:50%}
-.dock{position:absolute;left:26px;right:26px;bottom:26px;display:flex;gap:12px;align-items:center}
-.bbtn{position:relative;flex:none;width:76px;height:76px;border-radius:50%;background:var(--c2);display:grid;place-items:center;transition:transform .2s}
-.bbtn:active{transform:scale(.92)}
-.bbtn .mini{display:grid;gap:4px;width:34px}
-.bbtn .mini i{height:5px;border-radius:9px;background:var(--y);transition:transform .45s var(--spring),opacity .3s;transition-delay:calc(var(--k)*25ms)}
-.bbtn .mini i:nth-child(1){width:68%}.bbtn .mini i:nth-child(2){width:90%}.bbtn .mini i:nth-child(3){width:64%;background:#fff}.bbtn .mini i:nth-child(4){width:94%}.bbtn .mini i:nth-child(5){width:72%}
-.open .bbtn .mini i{transform:translateY(-8px) scaleX(.2);opacity:0}
-.bbtn .x{position:absolute;width:24px;height:24px;opacity:0;transform:rotate(-90deg) scale(.4);transition:all .4s var(--spring)}
-.open .bbtn .x{opacity:1;transform:none;transition-delay:.12s}
-.upnext{flex:1;height:76px;border-radius:99px;background:var(--c1);display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 26px}
-.upnext b{display:block;font-size:17px}.upnext small{color:var(--dim);font-size:14px}
-.upnext .play{width:58px;height:58px;border-radius:50%;background:var(--y);display:grid;place-items:center;flex:none}
-.menu{position:absolute;left:26px;bottom:118px;display:grid;gap:12px;justify-items:start;pointer-events:none}
-.open .menu{pointer-events:auto}
-.mi{height:58px;display:flex;align-items:center;gap:12px;padding:0 26px 0 20px;border-radius:99px;background:var(--y);color:#121212;font-weight:800;font-size:18px;
-  transform-origin:38px 50%;transform:translateY(calc(var(--k)*14px + 90px)) scale(.16,.12);opacity:0;
-  transition:transform .55s var(--spring),opacity .2s,box-shadow .25s;transition-delay:calc((4 - var(--k))*40ms)}
-.mi span,.mi svg{opacity:0;transition:opacity .25s}
-.mi.home{background:#fff}
-.mi .dot{width:8px;height:8px;border-radius:50%;background:#121212;margin-left:14px}
-.open .mi{transform:none;opacity:1;transition-delay:calc(var(--k)*45ms)}
-.open .mi span,.open .mi svg{opacity:1;transition-delay:calc(var(--k)*45ms + .18s)}
-.menu .mi:nth-child(1){min-width:200px}.menu .mi:nth-child(2){min-width:258px}.menu .mi:nth-child(3){min-width:190px}.menu .mi:nth-child(4){min-width:280px}.menu .mi:nth-child(5){min-width:220px}
-.mi.sel{box-shadow:0 0 0 4px rgba(255,214,10,.28),0 12px 40px rgba(255,214,10,.3)}
-.mi.home.sel{box-shadow:0 0 0 4px rgba(255,255,255,.25),0 12px 40px rgba(255,255,255,.2)}
-.finger{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.28);box-shadow:0 0 0 2px rgba(255,255,255,.5);pointer-events:none;opacity:0;transition:left .55s var(--out),top .55s var(--out),opacity .3s,transform .15s;z-index:5}
-.finger.tap{transform:scale(.75)}
-.detail .card{border-radius:36px;background:var(--c1);padding:34px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);min-height:300px}
-.detail h3{margin:0;font-size:clamp(30px,3.6vw,44px);font-weight:900;letter-spacing:-.04em;display:flex;align-items:center;gap:14px}
-.detail h3 i{width:46px;height:46px;border-radius:50%;background:var(--y);display:grid;place-items:center;flex:none}
-.detail p{color:var(--soft);margin:12px 0 20px;font-size:17px}
+/* ---------- morphing bars (shared by the hero and the B menu) ---------- */
+.mb{position:absolute;left:0;top:0;border-radius:99px;overflow:hidden;will-change:transform,width,height;contain:layout paint}
+.mb .fill{position:absolute;inset:0;background:var(--y);border-radius:99px;transform:scaleX(0);transform-origin:left;will-change:transform}
+.mb .lab{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,2.6vw,26px);font-weight:800;font-size:clamp(16px,2vw,20px);white-space:nowrap;opacity:0}
+.mb .lab small{font-weight:600;font-size:.76em;font-variant-numeric:tabular-nums}
+.mb .lab.lt{color:#fff}.mb .lab.lt small{color:var(--dim)}
+.mb .lab.dk{color:#121212;clip-path:inset(0 100% 0 0)}
+
+/* ============ 1 · hero → today's bars ============ */
+#fly{height:430vh}
+.intro{position:absolute;left:0;right:0;text-align:center;padding:0 20px;will-change:transform,opacity}
+.intro h1{font-size:clamp(58px,11vw,156px);line-height:.86}
+.intro p{font-size:clamp(16px,2vw,20px);color:var(--soft);max-width:25em;margin:20px auto 0}
+.load{opacity:0;animation:fadeup 1s var(--out) forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.dhead,.dfoot{position:absolute;left:0;right:0;text-align:center;opacity:0;will-change:opacity,transform}
+.dhead{font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.dfoot .n{font-size:15px;color:var(--dim)}.dfoot .n b{color:#fff;font-variant-numeric:tabular-nums}
+.dfoot .t{font-size:clamp(16px,2vw,19px);color:var(--soft);margin-top:4px;min-height:1.6em}
+.cue{position:absolute;left:50%;bottom:112px;translate:-50% 0;width:26px;height:42px;border-radius:20px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:9px;border-radius:4px;background:var(--y);translate:-50% 0;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:0}30%{opacity:1}80%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+
+/* ============ 2 · the B ============ */
+#nav{height:420vh}
+.navhead{position:absolute;left:0;right:0;top:max(70px,9vh);text-align:center;padding:0 20px;will-change:opacity,transform}
+.navhead h2{font-size:clamp(36px,5.4vw,70px);margin:10px 0 0}
+.bring{position:absolute;left:0;top:0;border-radius:50%;background:var(--c2);will-change:transform,opacity;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.nb{background:var(--y);transition:background-color .35s,box-shadow .35s}.nb.w{background:#fff}
+.nb.dim{background:var(--c2)}.nb.dim .mi-ico{color:#d4d4d8}.nb.dim .mi-ico svg{stroke:var(--y)}.nb.dim.w .mi-ico svg{stroke:#fff}.nb.dim .dot{background:#d4d4d8}
+.nb.sel{box-shadow:0 0 0 4px rgba(255,214,10,.22),0 16px 44px rgba(255,214,10,.28)}.nb.sel.w{box-shadow:0 0 0 4px rgba(255,255,255,.2),0 16px 44px rgba(255,255,255,.16)}
+.mi-ico{transition:color .35s;position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:0 24px 0 20px;font-weight:800;font-size:clamp(16px,1.9vw,19px);color:#121212;opacity:0;white-space:nowrap}
+.mi-ico .dot{width:8px;height:8px;border-radius:50%;background:#121212;margin-left:10px}
+.detail{position:absolute;opacity:0;will-change:opacity,transform}
+.card{border-radius:34px;background:var(--c1);padding:32px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.card h3{margin:0;font-size:clamp(28px,3.4vw,42px);font-weight:900;letter-spacing:-.04em;display:flex;align-items:center;gap:14px}
+.card h3 i{width:46px;height:46px;border-radius:50%;background:var(--y);display:grid;place-items:center;flex:none}
+.card h3 i.w{background:#fff}
+.card p{color:var(--soft);margin:12px 0 20px;font-size:17px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{padding:9px 15px;border-radius:99px;background:var(--c2);font-weight:600;font-size:14.5px;color:#e4e4e7;animation:chip .5s var(--spring) both}
-@keyframes chip{from{opacity:0;transform:scale(.5)}}
-.swap{animation:swap .45s var(--out)}
-@keyframes swap{from{opacity:0;transform:translateY(14px)}}
-.navhint{margin-top:16px;color:var(--dim);font-size:14px;text-align:center}
+@keyframes chip{from{opacity:0;transform:scale(.6)}}
+.swap{animation:swap .4s var(--out)}
+@keyframes swap{from{opacity:0;transform:translateY(12px)}}
+.steps{display:flex;gap:6px;margin-top:18px}
+.steps i{height:4px;flex:1;border-radius:4px;background:var(--c3);overflow:hidden;position:relative}
+.steps i b{position:absolute;inset:0;background:var(--y);transform:scaleX(0);transform-origin:left}
 
-/* ============ 3. log a set ============ */
-.logsec{padding:120px 0}
-.loggrid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;margin-top:56px;align-items:stretch}
-.setcard{position:relative;border-radius:44px;background:#0d0d0f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);padding:30px 30px 28px;overflow:hidden}
-.sethead{text-align:center}
-.sethead b{display:block;font-size:22px;letter-spacing:-.02em}
+/* ============ 3 · log a set ============ */
+.logsec{padding:120px 0 130px}
+.setcard{position:relative;max-width:560px;margin:56px auto 0;border-radius:44px;background:#0d0d0f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 40px 100px rgba(0,0,0,.6);padding:28px 28px 26px;overflow:hidden}
+.sethead{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sethead b{display:block;font-size:21px;letter-spacing:-.02em}
 .sethead small{color:var(--dim);font-size:14px}
-.setpill{display:inline-flex;gap:6px;margin-top:12px;padding:8px 16px;border-radius:99px;background:var(--c1);font-weight:700;font-size:14px}
+.setpill{display:inline-flex;gap:6px;margin-top:8px;padding:6px 14px;border-radius:99px;background:var(--c1);font-weight:700;font-size:13px}
 .setpill em{font-style:normal;color:var(--y)}
-.lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--dim);margin:22px 2px 12px}
+.mstack{display:grid;gap:5px;width:82px;flex:none}
+.mstack i{height:11px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--c3);transition:background .3s,box-shadow .3s,transform .5s var(--spring)}
+.mstack i:nth-child(1){width:68%}.mstack i:nth-child(2){width:90%}.mstack i:nth-child(3){width:64%}.mstack i:nth-child(4){width:94%}.mstack i:nth-child(5){width:72%}
+.mstack i.on{background:var(--y);box-shadow:none;animation:pop .5s var(--spring)}
+.mstack i.on.w{background:#fff}
+@keyframes pop{40%{transform:scale(1.15)}}
+.lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--dim);margin:22px 2px 10px}
 .lbl span:last-child{letter-spacing:0;font-weight:600;color:var(--soft);font-size:13px}
 .wheel{position:relative;height:84px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
 .wheel .track{position:absolute;left:50%;top:5px;display:flex;gap:12px;will-change:transform}
 .wheel .n{flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:23px;background:var(--c1);color:var(--soft);transition:background .2s,color .2s,transform .3s var(--spring)}
 .wheel .n.on{background:var(--y);color:#121212;transform:scale(1.08)}
 .rep{height:74px}.rep .n{width:62px;height:62px;font-size:21px}
-.barbell{position:relative;height:104px;margin:4px 0 0}
+.barbell{position:relative;height:100px}
 .barbell .rod{position:absolute;left:4%;right:4%;top:50%;height:10px;translate:0 -50%;border-radius:9px;background:linear-gradient(#55555c,#2e2e33)}
 .barbell .sl{position:absolute;top:50%;height:22px;width:18%;translate:0 -50%;border-radius:9px;background:linear-gradient(#77777f,#3a3a40)}
 .barbell .sl.l{left:4%}.barbell .sl.r{right:4%}
@@ -141,32 +117,31 @@ section{position:relative}
 .logbtn.press{transform:scale(.95)}
 .logbtn .a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}
 .logbtn .t{padding:0 24px;border-left:2px solid rgba(0,0,0,.15);font-variant-numeric:tabular-nums;display:flex;gap:8px;align-items:center}
-.rest{position:absolute;inset:0;background:rgba(6,6,7,.95);display:grid;place-items:center;align-content:center;gap:16px;opacity:0;pointer-events:none;transition:opacity .35s}
-.rest.on{opacity:1}
-.rest .ring{position:relative;width:min(240px,60vw);aspect-ratio:1}
-.rest .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.rest .num{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:clamp(46px,7vw,62px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-align:center;line-height:1}
-.rest .num small{display:block;font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--dim);margin-bottom:6px}
-.rest .away{color:var(--dim);font-size:14px;display:flex;gap:8px;align-items:center;padding:0 20px;text-align:center}
-.toast{position:absolute;left:16px;right:16px;top:16px;z-index:4;border-radius:26px;background:rgba(44,44,48,.98);padding:14px 16px;display:flex;gap:12px;align-items:center;transform:translateY(-130%);transition:transform .55s var(--spring);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.over{position:absolute;inset:0;background:rgba(6,6,7,.96);display:grid;place-items:center;align-content:center;gap:16px;opacity:0;pointer-events:none;transition:opacity .35s;text-align:center;padding:30px}
+.over.on{opacity:1}
+.ring{position:relative;width:min(230px,58vw);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:clamp(46px,7vw,60px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.ring .num small{display:block;font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--dim);margin-bottom:6px}
+.away{color:var(--dim);font-size:14px;display:flex;gap:8px;align-items:center;justify-content:center}
+.toast{position:absolute;left:14px;right:14px;top:14px;z-index:4;border-radius:26px;background:rgba(44,44,48,.98);padding:13px 15px;display:flex;gap:12px;align-items:center;transform:translateY(-130%);transition:transform .55s var(--spring);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .toast.on{transform:none}
 .toast img{width:40px;height:40px;border-radius:10px}
 .toast b{display:block;font-size:15px}.toast small{color:var(--soft);font-size:14px}
 .toast .ago{margin-left:auto;align-self:flex-start;color:var(--dim);font-size:12px}
-.stackcard{border-radius:44px;background:#0d0d0f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);padding:30px;display:flex;flex-direction:column}
-.stackcard h4{margin:0;font-size:22px;letter-spacing:-.02em}
-.stackcard .sub{color:var(--dim);font-size:14px}
-.sstack{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;margin:22px 0 10px;min-height:200px}
-.ss{height:42px;border-radius:99px;background:var(--y);display:flex;align-items:center;padding:0 18px;color:#121212;font-weight:800;font-size:15px;animation:drop .6s var(--spring) both;white-space:nowrap}
-.ss.w{background:#fff}
-@keyframes drop{from{opacity:0;transform:translateY(-140px)}}
-.sdone{font-size:14px;color:var(--soft);min-height:42px}
-.sdone b{color:var(--y)}
-.vol{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.07);padding-top:14px;font-size:13px;color:var(--dim)}
-.vol b{display:block;color:#fff;font-size:20px;font-variant-numeric:tabular-nums}
+.done .bigstack{display:grid;gap:12px;width:min(220px,50vw);margin:0 auto 10px}
+.done .bigstack i{height:34px;border-radius:99px;background:var(--y);transform:translateX(-140%);opacity:0}
+.done .bigstack i:nth-child(1){width:68%}.done .bigstack i:nth-child(2){width:90%}.done .bigstack i:nth-child(3){width:64%;background:#fff}.done .bigstack i:nth-child(4){width:94%}.done .bigstack i:nth-child(5){width:72%}
+.done.on .bigstack i{animation:slidein .7s var(--out) forwards}
+.done.on .bigstack i:nth-child(2){animation-delay:.08s}.done.on .bigstack i:nth-child(3){animation-delay:.16s}.done.on .bigstack i:nth-child(4){animation-delay:.24s}.done.on .bigstack i:nth-child(5){animation-delay:.32s}
+@keyframes slidein{to{transform:none;opacity:1}}
+.done h4{margin:8px 0 0;font-size:26px;font-weight:900;letter-spacing:-.03em}
+.done p{margin:4px 0 0;color:var(--soft)}
+.done .vol{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.done .vol span{padding:8px 14px;border-radius:99px;background:var(--c1);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
 
-/* ============ 4. everything (rows) ============ */
-.allsec{padding:130px 0;overflow:hidden}
+/* ============ 4 · everything ============ */
+.allsec{padding:120px 0;overflow:hidden}
 .rows{display:grid;gap:14px;margin-top:56px}
 .row{display:flex;gap:14px;width:max-content;will-change:transform}
 .row span{flex:none;height:64px;padding:0 28px;border-radius:99px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(16px,2vw,20px);background:var(--c1);color:#e4e4e7}
@@ -174,115 +149,98 @@ section{position:relative}
 .row span small{font-weight:600;color:var(--dim);font-size:.8em}
 .row span.y small,.row span.wt small{color:rgba(0,0,0,.55)}
 
-/* ============ 5. year in bars ============ */
-.yearsec{padding:130px 0 140px}
-.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(6px,1.2vw,14px);height:min(380px,50vh);margin:60px auto 0;max-width:900px}
+/* ============ 5 · year ============ */
+.yearsec{padding:120px 0 150px}
+.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(6px,1.2vw,14px);height:min(360px,46vh);margin:56px auto 0;max-width:860px}
 .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;height:100%}
-.col i{width:100%;max-width:56px;border-radius:99px;background:var(--y);height:var(--v);transform:scaleY(0);transform-origin:bottom;will-change:transform}
+.col i{width:100%;max-width:54px;border-radius:99px;background:var(--y);height:var(--v);transform:scaleY(0);transform-origin:bottom;will-change:transform}
 .col:nth-child(12) i{background:#fff}
 .col small{font-size:12px;font-weight:700;color:var(--dim)}
-.ystats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:40px}
-.ystats div{padding:14px 24px;border-radius:99px;background:var(--c1);text-align:center;min-width:120px}
-.ystats b{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ystats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:36px}
+.ystats div{padding:12px 22px;border-radius:99px;background:var(--c1);text-align:center;min-width:112px}
+.ystats b{display:block;font-size:22px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .ystats small{color:var(--dim);font-size:13px}
-.illus{text-align:center;color:#55555c;font-size:12px;margin-top:16px}
+.illus{text-align:center;color:#55555c;font-size:12px;margin-top:14px}
 
-/* ============ 6. end ============ */
-#end{height:230vh}
-.endlogo{position:absolute;left:50%;top:50%;width:var(--W);display:grid;gap:calc(var(--W)*.075);transform:translate(-50%,-128%)}
-.endlogo i{display:block;height:calc(var(--W)*.15);border-radius:99px;background:var(--y);will-change:transform}
+/* ============ 6 · end ============ */
+#end{height:220vh}
+.endlogo{position:absolute;left:50%;top:50%;width:min(230px,46vw);display:grid;gap:calc(min(230px,46vw)*.075);transform:translate(-50%,-128%)}
+.endlogo i{display:block;height:calc(min(230px,46vw)*.15);border-radius:99px;background:var(--y);will-change:transform}
 .endlogo i:nth-child(1){width:68%}.endlogo i:nth-child(2){width:90%}.endlogo i:nth-child(3){width:64%;background:#fff}.endlogo i:nth-child(4){width:94%}.endlogo i:nth-child(5){width:72%}
 .endcopy{position:absolute;left:0;right:0;top:47%;text-align:center;padding:0 20px;will-change:opacity,transform;opacity:0}
-.endcopy h2{font-size:clamp(46px,8vw,110px)}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:60px;padding:0 32px;border-radius:99px;font-weight:800;font-size:17px;background:var(--y);color:#121212;transition:transform .2s}
+.endcopy h2{font-size:clamp(46px,8vw,104px)}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 32px;border-radius:99px;font-weight:800;font-size:17px;background:var(--y);color:#121212;transition:transform .2s}
 .pill:active{transform:scale(.95)}
 footer{border-top:1px solid #1c1c1f;padding:30px 0 130px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 footer a:hover{color:#fff}
 
-/* ============ the page's dock: the app's own bottom bar ============ */
-.pdock{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;width:min(560px,calc(100% - 28px));z-index:50;display:flex;gap:10px;align-items:center}
-.pdock .bbtn{width:64px;height:64px;background:#1f1f22;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-.pdock .bbtn .mini{width:30px}
-.pdock .upnext{height:64px;background:#141416;box-shadow:0 10px 30px rgba(0,0,0,.6);padding-left:22px}
-.pdock .upnext b{font-size:15px}.pdock .upnext small{font-size:13px}
-.pdock .upnext .play{width:48px;height:48px}
-.pmenu{position:absolute;left:0;bottom:78px;display:grid;gap:10px;justify-items:start;pointer-events:none}
-.pdock.open .pmenu{pointer-events:auto}
-.pmenu .mi{height:52px;font-size:16px}
-.pmenu .mi:nth-child(1){width:190px}.pmenu .mi:nth-child(2){width:230px}.pmenu .mi:nth-child(3){width:170px}.pmenu .mi:nth-child(4){width:250px}.pmenu .mi:nth-child(5){width:200px}
+/* ============ dock: the app's own bottom bar ============ */
+.pdock{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;width:min(520px,calc(100% - 28px));z-index:50;display:flex;gap:10px;align-items:center}
+.bbtn{position:relative;flex:none;width:62px;height:62px;border-radius:50%;background:#1f1f22;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .2s}
+.bbtn:active{transform:scale(.92)}
+.bbtn .mini{display:grid;gap:4px;width:28px}
+.bbtn .mini i{height:4.5px;border-radius:9px;background:var(--y);transition:transform .45s var(--spring),opacity .3s;transition-delay:calc(var(--k)*25ms)}
+.bbtn .mini i:nth-child(1){width:68%}.bbtn .mini i:nth-child(2){width:90%}.bbtn .mini i:nth-child(3){width:64%;background:#fff}.bbtn .mini i:nth-child(4){width:94%}.bbtn .mini i:nth-child(5){width:72%}
+.open .bbtn .mini i{transform:translateY(-8px) scaleX(.2);opacity:0}
+.bbtn .x{position:absolute;width:22px;height:22px;opacity:0;transform:rotate(-90deg) scale(.4);transition:all .4s var(--spring)}
+.open .bbtn .x{opacity:1;transform:none;transition-delay:.12s}
+.upnext{flex:1;height:62px;border-radius:99px;background:#141416;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 22px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.upnext b{display:block;font-size:15px}.upnext small{color:var(--dim);font-size:13px}
+.upnext .play{width:46px;height:46px;border-radius:50%;background:var(--y);display:grid;place-items:center;flex:none}
+.pmenu{position:absolute;left:0;bottom:76px;display:grid;gap:10px;justify-items:start;pointer-events:none}
+.open .pmenu{pointer-events:auto}
+.pm{height:52px;display:flex;align-items:center;padding:0 24px;border-radius:99px;background:var(--y);color:#121212;font-weight:800;font-size:16px;
+  transform-origin:31px 50%;transform:translateY(calc(var(--k)*12px + 70px)) scale(.14,.1);opacity:0;transition:transform .55s var(--spring),opacity .2s;transition-delay:calc((4 - var(--k))*35ms)}
+.pm span{opacity:0;transition:opacity .2s}
+.pm.w{background:#fff}
+.open .pm{transform:none;opacity:1;transition-delay:calc(var(--k)*45ms)}
+.open .pm span{opacity:1;transition-delay:calc(var(--k)*45ms + .18s)}
+.pm:nth-child(1){width:180px}.pm:nth-child(2){width:220px}.pm:nth-child(3){width:165px}.pm:nth-child(4){width:240px}.pm:nth-child(5){width:195px}
 .scrim{position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .35s}
 .scrim.on{opacity:1;pointer-events:auto}
-.toplink{position:fixed;top:max(16px,env(safe-area-inset-top));left:18px;z-index:40;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:99px;background:#141416;font-weight:700;font-size:14px}
+.toplink{position:fixed;top:max(16px,env(safe-area-inset-top));left:16px;z-index:40;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:#141416;font-weight:700;font-size:14px}
 .toplink img{width:26px;height:26px;border-radius:7px}
 
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--out),transform .9s var(--out)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--out),transform .9s var(--out)}
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:860px){
-  .navgrid,.loggrid{grid-template-columns:1fr;gap:24px}
-  .bstage{height:470px;border-radius:36px}
-  .mi{height:52px;font-size:16px}
-  .menu .mi:nth-child(1){min-width:170px}.menu .mi:nth-child(2){min-width:215px}.menu .mi:nth-child(3){min-width:160px}.menu .mi:nth-child(4){min-width:235px}.menu .mi:nth-child(5){min-width:185px}
-  .menu{bottom:110px;left:22px}.dock{left:22px;right:22px;bottom:22px}
-  .bbtn{width:70px;height:70px}.upnext{height:70px}.upnext .play{width:52px;height:52px}
-  .detail .card{padding:26px;min-height:0}
-  .setcard{padding:24px 18px;border-radius:36px}.stackcard{border-radius:36px}
-  .wheel .n{width:64px;height:64px;font-size:20px}.wheel{height:74px}
-  .sstack{min-height:170px}
-  .navsec,.logsec,.allsec,.yearsec{padding:90px 0}
+  .card{padding:20px 20px 18px;border-radius:28px}
+  .mi-ico{font-size:15px;padding:0 18px 0 16px;gap:10px}.mi-ico svg{width:18px;height:18px}
+  .steps{margin-top:12px}.card p{font-size:15px;margin:8px 0 14px}.card h3{font-size:26px}.card h3 i{width:38px;height:38px}
+  .chips span{font-size:13px;padding:7px 12px}
+  .setcard{padding:22px 16px;border-radius:34px}
+  .wheel .n{width:62px;height:62px;font-size:20px}.wheel{height:72px}.rep .n{width:54px;height:54px;font-size:19px}.rep{height:64px}
+  .logsec,.allsec,.yearsec{padding:90px 0}
   .row span{height:54px;padding:0 22px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
-html{overflow-x:clip}
 </style>
 </head>
 <body>
 
 <a class="toplink" href="/"><img src="/assets/bars/icon.png" alt="">All apps</a>
 
-<!-- 1 · fly through the logo into today's bars -->
-<section id="fly">
-  <div class="stage">
-    <div class="drift" id="drift" aria-hidden="true"></div>
-    <div class="logo" id="flyLogo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="intro" id="flyIntro">
-      <h1>Raise<br>the <span>bar.</span></h1>
-      <p>A workout log for iPhone. Log your lifts, close your five daily bars, and get a plan that adapts to you.</p>
-    </div>
-    
-    <div class="daily" id="daily">
-      <h3>Today's bars</h3>
-      <div class="db"><span class="f"></span><b>Show Up</b><small>Log anything</small></div>
-      <div class="db"><span class="f"></span><b>Lift</b><small>0/15 sets</small></div>
-      <div class="db"><span class="f"></span><b>Move</b><small>0/45 min</small></div>
-      <div class="db"><span class="f"></span><b>Cardio</b><small>0/20 min</small></div>
-      <div class="db"><span class="f"></span><b>Beat It</b><small>Beat last time</small></div>
-      <div class="dcap"><div class="n"><b id="closed">0</b> of 5 closed</div><div class="t" id="dtext">Five bars a day. Fill them all.</div></div>
-    </div>
+<!-- 1 · the logo becomes today's bars -->
+<section id="fly"><div class="stage" id="flyStage">
+  <div class="glow" id="flyGlow"></div>
+  <div class="intro" id="intro">
+    <h1 class="load" style="animation-delay:.45s">Raise the <span>bar.</span></h1>
+    <p class="load" style="animation-delay:.65s">A workout log for iPhone. Log your lifts, close your five daily bars, and get a plan that adapts to you.</p>
   </div>
-</section>
+  <div class="dhead" id="dhead">Today's bars</div>
+  <div class="dfoot" id="dfoot"><div class="n"><b id="closed">0</b> of 5 closed</div><div class="t" id="dtext"></div></div>
+  <div class="cue" id="cue"></div>
+</div></section>
 
 <!-- 2 · the B -->
-<section class="navsec" id="nav"><div class="wrap">
-  <div class="center reveal">
+<section id="nav"><div class="stage" id="navStage">
+  <div class="navhead" id="navhead">
     <div class="eyebrow">The B button</div>
-    <h2>The logo is<br>the <span>menu.</span></h2>
-    <p class="lead">Tap the B and its five bars spring open into the whole app. Tap one to go there.</p>
+    <h2>The logo is the <span>menu.</span></h2>
   </div>
-  <div class="navgrid">
-    <div class="bstage reveal" id="bstage">
-      <div class="ghost" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="dimmer"></div>
-      <div class="menu" id="menu"></div>
-      <div class="dock">
-        <button class="bbtn" id="bbtn" aria-label="Open the B menu"><div class="mini"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i></div>
-          <svg class="x" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <div class="upnext"><div><b>Lift</b><small>Push is up next</small></div><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#121212"><path d="M8 5v14l11-7z"/></svg></span></div>
-      </div>
-      <div class="finger" id="finger"></div>
-    </div>
-    <div class="detail reveal"><div id="detail"></div><div class="navhint">Try it: tap the B, then any bar.</div></div>
-  </div>
+  <div class="bring" id="bring"></div>
+  <div class="detail" id="detail"><div class="card" id="dcard"></div><div class="steps" id="steps"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
 </div></section>
 
 <!-- 3 · log a set -->
@@ -290,36 +248,35 @@ html{overflow-x:clip}
   <div class="center reveal">
     <div class="eyebrow">Every set</div>
     <h2>Spin. Log.<br><span>Rest.</span> Repeat.</h2>
-    <p class="lead">Scroll wheels for weight and reps, plates worked out for you, and a rest timer that taps you when it's time, even outside the app.</p>
+    <p class="lead">Scroll wheels for weight and reps, plates worked out for you, and a rest timer that taps you when it's time, even outside the app. Five sets later, your session is drawn as its own stack.</p>
   </div>
-  <div class="loggrid">
-    <div class="setcard reveal" id="setcard">
-      <div class="toast" id="toast"><img src="/assets/bars/icon.png" alt=""><div><b>Rest's over</b><small id="toastTxt">Bench Press · set 2 of 3</small></div><span class="ago">now</span></div>
-      <div class="sethead"><b>Barbell Bench Press</b><small>Exercise 1 of 4</small><br><span class="setpill">Set <em id="setN">1</em> of 3</span></div>
-      <div class="lbl"><span>WEIGHT · LBS</span><span id="perside">45 lb bar · 0 per side</span></div>
-      <div class="wheel" id="wW"><div class="track"></div></div>
-      <div class="barbell"><div class="rod"></div><div class="sl l"></div><div class="sl r"></div><div class="plates l" id="pl"></div><div class="plates r" id="pr"></div></div>
-      <div class="lbl"><span>REPS</span><span></span></div>
-      <div class="wheel rep" id="wR"><div class="track"></div></div>
-      <div class="lbl"><span>REPS IN THE TANK</span><span></span></div>
-      <div class="rir" id="rir"><span>0</span><span>1</span><span>2</span><span>3+</span></div>
-      <div class="logbtn" id="logbtn"><span class="a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>LOG SET <span id="logN">1</span></span><span class="t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>2:00</span></div>
-      <div class="rest" id="rest">
-        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#1f1f22" stroke-width="10"/><circle id="rarc" cx="60" cy="60" r="52" fill="none" stroke="#ffd60a" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="num"><div><small>REST</small><span id="rnum">2:00</span></div></div></div>
-        <div class="away"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Go do something else. Bars will ping you.</div>
-      </div>
+  <div class="setcard reveal" id="setcard">
+    <div class="toast" id="toast"><img src="/assets/bars/icon.png" alt=""><div><b>Rest's over</b><small id="toastTxt"></small></div><span class="ago">now</span></div>
+    <div class="sethead">
+      <div><b>Barbell Bench Press</b><small>Exercise 1 of 4</small><br><span class="setpill">Set <em id="setN">1</em> of 5</span></div>
+      <div class="mstack" id="mstack" aria-label="Session stack"><i></i><i></i><i class="w"></i><i></i><i></i></div>
     </div>
-    <div class="stackcard reveal">
-      <h4>Your session, stacked</h4>
-      <div class="sub">Every set you log drops onto the stack.</div>
-      <div class="sstack" id="sstack"></div>
-      <div class="sdone" id="sdone"></div>
-      <div class="vol"><div>Sets<b id="vSets">0</b></div><div>Volume<b id="vVol">0 lb</b></div><div>Best<b id="vBest">–</b></div></div>
+    <div class="lbl"><span>WEIGHT · LBS</span><span id="perside"></span></div>
+    <div class="wheel" id="wW"><div class="track"></div></div>
+    <div class="barbell"><div class="rod"></div><div class="sl l"></div><div class="sl r"></div><div class="plates l" id="pl"></div><div class="plates r" id="pr"></div></div>
+    <div class="lbl"><span>REPS</span><span></span></div>
+    <div class="wheel rep" id="wR"><div class="track"></div></div>
+    <div class="lbl"><span>REPS IN THE TANK</span><span></span></div>
+    <div class="rir" id="rir"><span>0</span><span>1</span><span>2</span><span>3+</span></div>
+    <div class="logbtn" id="logbtn"><span class="a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>LOG SET <span id="logN">1</span></span><span class="t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>2:00</span></div>
+    <div class="over" id="rest">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#1f1f22" stroke-width="10"/><circle id="rarc" cx="60" cy="60" r="52" fill="none" stroke="#ffd60a" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="num"><div><small>REST</small><span id="rnum">2:00</span></div></div></div>
+      <div class="away"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Go do something else. Bars will ping you.</div>
+    </div>
+    <div class="over done" id="done">
+      <div class="bigstack"><i></i><i></i><i></i><i></i><i></i></div>
+      <h4>Session done.</h4><p>Drawn as its own stack of bars.</p>
+      <div class="vol"><span id="vSets">5 sets</span><span id="vVol"></span><span id="vBest"></span></div>
     </div>
   </div>
 </div></section>
 
-<!-- 4 · everything else -->
+<!-- 4 · everything -->
 <section class="allsec" id="all">
   <div class="wrap center reveal">
     <div class="eyebrow">And then some</div>
@@ -329,7 +286,7 @@ html{overflow-x:clip}
   <div class="rows" id="rows"></div>
 </section>
 
-<!-- 5 · year in bars -->
+<!-- 5 · year -->
 <section class="yearsec" id="year"><div class="wrap">
   <div class="center reveal">
     <div class="eyebrow">Progress</div>
@@ -341,22 +298,19 @@ html{overflow-x:clip}
   <div class="illus">Illustration with sample data</div>
 </div></section>
 
-<!-- 6 · the bars come home -->
-<section id="end">
-  <div class="stage">
-    <div class="endlogo" id="endLogo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="endcopy" id="endCopy">
-      <div class="eyebrow">Coming soon to iPhone</div>
-      <h2>Ready when<br>you <span>are.</span></h2>
-      <p class="lead" style="margin:0 auto 30px">Bars is in development. Want to know the day it lands?</p>
-      <a class="pill" href="mailto:support@liamwinckel.com?subject=Tell%20me%20when%20Bars%20launches">Email me at launch</a>
-    </div>
+<!-- 6 · home -->
+<section id="end"><div class="stage">
+  <div class="endlogo" id="endLogo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="endcopy" id="endCopy">
+    <div class="eyebrow">Coming soon to iPhone</div>
+    <h2>Ready when<br>you <span>are.</span></h2>
+    <p class="lead" style="margin:0 auto 30px">Bars is in development. Want to know the day it lands?</p>
+    <a class="pill" href="mailto:support@liamwinckel.com?subject=Tell%20me%20when%20Bars%20launches">Email me at launch</a>
   </div>
-</section>
+</div></section>
 
 <div class="wrap"><footer><span>© 2026 Liam Winckel · Made in Canada</span><span><a href="/">All apps</a> · <a href="/lull/">Lull</a> · <a href="/stamped/">Stamped</a> · <a href="mailto:support@liamwinckel.com">support@liamwinckel.com</a></span></footer></div>
 
-<!-- the app's bottom bar, as the page's navigation -->
 <div class="scrim" id="scrim"></div>
 <div class="pdock" id="pdock">
   <div class="pmenu" id="pmenu"></div>
@@ -370,10 +324,14 @@ html{overflow-x:clip}
 const $ = s => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
+const lerp = (a, b, t) => a + (b - a) * t;
 const eo = t => 1 - Math.pow(1 - t, 3);
 const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LOGO = [.68, .90, .64, .94, .72];
+const Y = [255, 214, 10], WHITE = [255, 255, 255], TRACK = [20, 20, 22];
+const mix = (a, b, t) => `rgb(${Math.round(lerp(a[0], b[0], t))},${Math.round(lerp(a[1], b[1], t))},${Math.round(lerp(a[2], b[2], t))})`;
 const ICON = {
   Progress: '<path d="M4 20V11M10 20V5M16 20v-8M2 20h20"/>',
   Goals: '<circle cx="12" cy="13" r="7"/><path d="M9 3l3 4 3-4"/><circle cx="12" cy="13" r="2.5"/>',
@@ -381,63 +339,100 @@ const ICON = {
   Tools: '<path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
   Library: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'
 };
-const ico = (n, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const ico = n => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
 
-/* ---------- scroll-scrubbed scenes: one rAF per scroll, transforms and opacity only ---------- */
+/* ---------- smoothed scroll scenes ----------
+   Each pinned scene eases toward the scroll position instead of jumping to it,
+   so motion stays fluid even when the browser delivers scroll positions in coarse steps. */
 const scenes = [];
-let ticking = false;
-function run() {
-  ticking = false; const vh = innerHeight;
+let raf = 0, lastT = 0;
+function measure(s) { const r = s.el.getBoundingClientRect(), vh = innerHeight;
+  s.near = r.bottom > -vh * .3 && r.top < vh * 1.3;
+  s.target = s.pin ? clamp(-r.top / (r.height - vh)) : clamp((vh - r.top) / (vh + r.height)); }
+function tick(now) {
+  const dt = Math.min(.05, (now - (lastT || now)) / 1000); lastT = now;
+  const k = reduce ? 1 : 1 - Math.exp(-dt * 14);
+  let moving = false;
   for (const s of scenes) {
-    const r = s.el.getBoundingClientRect();
-    if (r.bottom < -vh * .2 || r.top > vh * 1.2) continue;
-    s.fn(s.pin ? clamp(-r.top / (r.height - vh)) : clamp((vh - r.top) / (vh + r.height)));
+    measure(s); if (!s.near) continue;
+    if (s.cur == null || Math.abs(s.target - s.cur) > .3) s.cur = s.target; else s.cur += (s.target - s.cur) * k;
+    if (Math.abs(s.target - s.cur) > .0004) moving = true; else s.cur = s.target;
+    s.fn(s.cur);
   }
+  raf = moving ? requestAnimationFrame(tick) : 0;
+  if (!moving) lastT = 0;
 }
-addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
-addEventListener("resize", () => requestAnimationFrame(run));
+const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+addEventListener("scroll", kick, { passive: true });
+addEventListener("resize", () => { layout(); for (const s of scenes) s.cur = null; kick(); });
 
-/* 1 · fly-through */
-const drift = $("#drift");
-const dp = [[8, 14, 120, 18, .09, .5], [78, 22, 180, 22, .07, .9], [14, 70, 160, 20, .06, 1.3], [70, 76, 110, 16, .1, .7], [44, 8, 90, 12, .05, 1.6], [88, 50, 140, 18, .06, 1.1], [30, 88, 200, 24, .05, .6], [2, 40, 80, 12, .08, 1.4]];
-drift.innerHTML = dp.map(d => `<i style="left:${d[0]}%;top:${d[1]}%;--w:${d[2]}px;--h:${d[3]}px;--o:${d[4]}"></i>`).join("");
-const drifts = [...drift.children];
-const logo = $("#flyLogo"), intro = $("#flyIntro"), daily = $("#daily"), hint = null;
-const dbs = [...daily.querySelectorAll(".db")], dtext = $("#dtext"), closedEl = $("#closed");
-const caps = ["Five bars a day. Fill them all.", "Show Up: log anything. Showing up counts.", "Lift: hit today's sets.", "Move: active minutes, any kind.", "Cardio: get your heart rate up.", "Beat It: do better than last time.", "All five closed. That's a day."];
+/* ---------- morphing bars ---------- */
+function makeBars(stage, kind) {
+  return LOGO.map((w, i) => {
+    const el = document.createElement("div"); el.className = kind === "daily" ? "mb" : "mb nb";
+    el.innerHTML = kind === "daily"
+      ? `<div class="fill"></div><div class="lab lt"><span></span><small></small></div><div class="lab dk"><span></span><small></small></div>`
+      : `<div class="mi-ico"></div>`;
+    stage.appendChild(el); return el;
+  });
+}
+function place(el, x, y, w, h) { el.style.width = w.toFixed(1) + "px"; el.style.height = h.toFixed(1) + "px"; el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; }
+function logoRects(cx, cy, W) { const h = W * .15, g = W * .075, H = 5 * h + 4 * g, x = cx - W / 2, y0 = cy - H / 2;
+  return LOGO.map((f, i) => [x, y0 + i * (h + g), W * f, h]); }
+
+/* ---------- 1 · the logo becomes today's bars ---------- */
+const flyStage = $("#flyStage"), intro = $("#intro"), dhead = $("#dhead"), dfoot = $("#dfoot"), cue = $("#cue"), glow = $("#flyGlow");
+const dBars = makeBars(flyStage, "daily");
+const DNAME = ["Show Up", "Lift", "Move", "Cardio", "Beat It"], DW = [.72, 1, .70, .94, .78];
 const vals = [t => t >= 1 ? "Logged" : "Log anything", t => Math.round(15 * t) + "/15 sets", t => Math.round(45 * t) + "/45 min", t => Math.round(20 * t) + "/20 min", t => t >= 1 ? "+5 lb on bench" : "Beat last time"];
-let lastCap = -1, lastClosed = -1;
-const lastVal = [];
+const caps = ["Five bars a day. Fill them all.", "Show Up: log anything. Showing up counts.", "Lift: hit today's sets.", "Move: active minutes, any kind.", "Cardio: get your heart rate up.", "Beat It: do better than last time.", "All five closed. That's a day."];
+const dParts = dBars.map(b => ({ fill: b.querySelector(".fill"), lt: b.querySelector(".lt"), dk: b.querySelector(".dk"), v1: b.querySelector(".lt small"), v2: b.querySelector(".dk small"), last: "" }));
+dBars.forEach((b, i) => { b.querySelectorAll(".lab span").forEach(s => s.textContent = DNAME[i]); });
+let F = {}, lastCap = -1, lastClosed = -1, enter = reduce ? 1 : 0;
+const t0 = performance.now() + 150;
+(function ent(now) { enter = clamp((now - t0) / 1100); const s = scenes[0]; if (s && s.cur != null) s.fn(s.cur); if (enter < 1) requestAnimationFrame(ent); })(performance.now());
+function layout() {
+  const w = innerWidth, h = innerHeight, small = w < 700;
+  F.cx = w / 2; F.W = Math.min(small ? 170 : 230, w * .44);
+  F.logoCY = h * (small ? .30 : .29);
+  F.LW = Math.min(560, w * .88); F.bh = clamp(h * .072, 52, 70); F.gap = small ? 10 : 12;
+  const LH = 5 * F.bh + 4 * F.gap; F.listY = h * .5 - LH / 2 + 10;
+  intro.style.top = (F.logoCY + F.W * .55 + (small ? 26 : 34)) + "px";
+  dhead.style.top = (F.listY - 40) + "px"; dfoot.style.top = (F.listY + LH + 22) + "px";
+  N.layout();
+}
 scenes.push({ el: $("#fly"), pin: true, fn: p => {
-  const vh = innerHeight;
-  // the logo sits above the headline, then the camera dives through the gap under the white bar
-  const zl = seg(p, .1, .38), z = eio(zl);
-  logo.style.transform = `translate(-50%,-50%) translateY(${-0.25 * vh * (1 - z)}px) scale(${.85 + 70 * Math.pow(zl, 2.4)})`;
-  logo.style.opacity = 1 - seg(p, .34, .38);
-  const io = seg(p, .05, .18);
-  intro.style.transform = `translateY(${20 - io * 60}px) scale(${1 - io * .08})`;
-  intro.style.opacity = 1 - io;
-  // today's bars rush in from behind
-  const d = eo(seg(p, .31, .44));
-  daily.style.opacity = d;
-  daily.style.transform = `scale(${.35 + d * .65})`;
-  for (let i = 0; i < drifts.length; i++) drifts[i].style.transform = `translate3d(0,${-p * vh * dp[i][5]}px,0) scale(${1 + z * dp[i][5] * 2})`;
-  // fill them, one bar at a time
-  let closed = 0, cap = 0;
+  const L = logoRects(F.cx, F.logoCY, F.W);
   for (let i = 0; i < 5; i++) {
-    const t = seg(p, .44 + i * .1, .52 + i * .1), el = dbs[i];
-    el.firstChild.style.transform = `scaleX(${t})`;
-    el.classList.toggle("lo", t > .14); el.classList.toggle("vo", t > .8);
-    const v = vals[i](t); if (v !== lastVal[i]) { lastVal[i] = v; el.lastChild.textContent = v; }
-    if (t >= 1) { closed++; el.classList.add("done"); } else el.classList.remove("done");
-    if (t > 0) cap = i + 1;
+    const t = eio(seg(p, .06 + i * .012, .3 + i * .012));
+    const tx = F.cx - F.LW / 2, ty = F.listY + i * (F.bh + F.gap), tw = F.LW * DW[i];
+    const arc = Math.sin(Math.PI * t) * (i - 2) * (F.W * .22);          // the stack fans open on its way down
+    const b = dBars[i], [x, y, w, h] = L[i];
+    const e = eo(clamp((enter - i * .07) / .6));                     // on load, each bar slides in from the left
+    place(b, lerp(x, tx, t) - (1 - e) * (F.cx + F.W), lerp(y, ty, t) + arc, lerp(w, tw, t), lerp(h, F.bh, t));
+    b.style.background = mix(i === 2 ? WHITE : Y, TRACK, eio(seg(t, .55, 1)));
+    const lo = seg(t, .75, 1); dParts[i].lt.style.opacity = lo; dParts[i].dk.style.opacity = lo;
+    // filling: the dark label is clipped to the fill, so the text flips colour exactly where the fill passes
+    const f = seg(p, .46 + i * .085, .53 + i * .085);
+    dParts[i].fill.style.transform = `scaleX(${f})`;
+    dParts[i].dk.style.clipPath = `inset(0 ${((1 - f) * 100).toFixed(2)}% 0 0)`;
+    const v = vals[i](f); if (v !== dParts[i].last) { dParts[i].last = v; dParts[i].v1.textContent = v; dParts[i].v2.textContent = v; }
   }
+  const io = seg(p, .02, .14);
+  intro.style.opacity = 1 - io; intro.style.transform = `translateY(${-io * 50}px)`;
+  cue.style.opacity = 1 - seg(p, 0, .04);
+  const d = seg(p, .3, .4); dhead.style.opacity = d; dfoot.style.opacity = d;
+  dhead.style.transform = dfoot.style.transform = `translateY(${(1 - d) * 12}px)`;
+  let closed = 0, cap = 0;
+  for (let i = 0; i < 5; i++) { const f = seg(p, .46 + i * .085, .53 + i * .085); if (f >= 1) closed++; if (f > 0) cap = i + 1; }
   if (closed === 5) cap = 6;
-  if (cap !== lastCap) { lastCap = cap; dtext.textContent = caps[cap]; }
-  if (closed !== lastClosed) { lastClosed = closed; closedEl.textContent = closed; daily.classList.toggle("all", closed === 5); }
+  if (cap !== lastCap) { lastCap = cap; $("#dtext").textContent = caps[cap]; }
+  if (closed !== lastClosed) { lastClosed = closed; $("#closed").textContent = closed; }
+  glow.style.opacity = closed / 5 * .9 + (1 - seg(p, 0, .2)) * .5;
 }});
 
-/* 2 · the B menu */
+/* ---------- 2 · the B: logo → menu → each section ---------- */
+const navStage = $("#navStage"), bring = $("#bring"), navhead = $("#navhead"), detail = $("#detail"), dcard = $("#dcard");
 const ITEMS = [
   { n: "Progress", d: "Stats, history and proof you're getting stronger.", c: ["Monthly recap", "Year in Bars", "All PRs", "Muscle map", "Strength projections", "Trophy case · 24", "Progress photos", "Readiness check-ins"] },
   { n: "Goals", d: "Tell Bars what you're after and it sets your targets.", c: ["Strength", "Build muscle", "Lose fat", "General fitness", "Up to 3 priority muscles", "10–18 sets per muscle a week", "Lifting · Hybrid · Classes"] },
@@ -445,57 +440,70 @@ const ITEMS = [
   { n: "Tools", d: "Every gym calculator and timer you reach for, in one place.", c: ["Plate loader", "1RM & %", "EMOM · Tabata · AMRAP", "Warm-up", "lb / kg", "Body fat", "Protein", "HR zones", "Pace", "Breathing"] },
   { n: "Library", d: "Routines, programs and templates to train from.", c: ["Your routines", "Linear Progression", "Strength 4-Day", "Hypertrophy Block", "Lower Body & Glutes", "Dumbbell & Bands Home", "3 to 6 day split templates", "Exercise library"] }
 ];
-const menu = $("#menu");
-menu.innerHTML = ITEMS.map((it, k) => `<button class="mi${it.n === "Home" ? " home" : ""}" style="--k:${4 - k}">${ico(it.n)}<span>${it.n}</span>${it.n === "Home" ? '<em class="dot"></em>' : ""}</button>`).join("");
-const mis = [...menu.children];
-const bstage = $("#bstage"), bbtn = $("#bbtn"), finger = $("#finger"), detail = $("#detail");
-let auto = true;
-function showDetail(i) {
-  mis.forEach((m, k) => m.classList.toggle("sel", k === i));
-  const it = ITEMS[i];
-  detail.innerHTML = `<div class="card swap"><h3><i>${ico(it.n)}</i>${it.n}</h3><p>${it.d}</p><div class="chips">${it.c.map((c, k) => `<span style="animation-delay:${k * 40}ms">${c}</span>`).join("")}</div></div>`;
-}
-showDetail(2);
-const setOpen = o => bstage.classList.toggle("open", o);
-const stopAuto = () => { auto = false; finger.style.opacity = 0; };
-bbtn.addEventListener("click", () => { stopAuto(); setOpen(!bstage.classList.contains("open")); });
-mis.forEach((m, k) => m.addEventListener("click", () => { stopAuto(); showDetail(k); }));
-async function tapAt(el) {
-  const a = el.getBoundingClientRect(), b = bstage.getBoundingClientRect();
-  finger.style.left = (a.left - b.left + Math.min(56, a.width * .45) - 23) + "px";
-  finger.style.top = (a.top - b.top + a.height / 2 - 23) + "px";
-  finger.style.opacity = 1; await sleep(620);
-  finger.classList.add("tap"); await sleep(150); finger.classList.remove("tap");
-}
-let bVisible = false;
-new IntersectionObserver(es => { bVisible = es[0].isIntersecting; }, { threshold: .4 }).observe(bstage);
-(async function demo() {
-  const order = [0, 1, 3, 4, 2];
-  while (auto) {
-    while (!bVisible) await sleep(300);
-    await tapAt(bbtn); if (!auto) return; setOpen(true); await sleep(900);
-    for (const i of order) { if (!auto) return; await tapAt(mis[i]); if (!auto) return; showDetail(i); await sleep(2100); }
-    if (!auto) return;
-    await tapAt(bbtn); if (!auto) return; setOpen(false); finger.style.opacity = 0; await sleep(1800);
+const MW = [200, 250, 186, 270, 214];
+const nBars = makeBars(navStage, "menu");
+nBars.forEach((b, i) => { b.querySelector(".mi-ico").innerHTML = `${ico(ITEMS[i].n)}<span>${ITEMS[i].n}</span>${i === 2 ? '<em class="dot"></em>' : ""}`; b.style.cursor = "pointer";
+  b.addEventListener("click", () => { const el = $("#nav"); scrollTo({ top: el.offsetTop + (el.offsetHeight - innerHeight) * (N.a + (N.order.indexOf(i) + .5) * N.L), behavior: reduce ? "auto" : "smooth" }); }); });
+const steps = [...document.querySelectorAll("#steps b")];
+const N = { order: [0, 1, 2, 3, 4], a: .42, L: .54 / 5, sel: -1,
+  layout() {
+    const w = innerWidth, h = innerHeight, small = w < 860;
+    this.small = small; this.cx = w / 2; this.cy = h * .55; this.W = Math.min(small ? 150 : 190, w * .4);
+    this.mh = small ? 44 : 60; this.mg = small ? 8 : 14;
+    const MH = 5 * this.mh + 4 * this.mg;
+    if (small) { this.mx = 20; this.my = Math.max(96, (h - 90 - (MH + 16 + 300)) / 2 + 20); this.scale = Math.min(1, (w - 48) / 270);
+      detail.style.left = "16px"; detail.style.right = "16px"; detail.style.width = "auto"; detail.style.top = (this.my + MH + 16) + "px"; }
+    else { const total = 300 + 40 + 440, x0 = w / 2 - total / 2; this.mx = x0; this.my = h * .57 - MH / 2; this.scale = 1;
+      detail.style.left = (x0 + 340) + "px"; detail.style.right = "auto"; detail.style.width = "460px"; detail.style.top = (h * .57 - 170) + "px"; }
+    this.ring = this.W * 1.45;
+    bring.style.width = bring.style.height = this.ring + "px";
   }
-})();
+};
+function showItem(i) {
+  if (i === N.sel) return; N.sel = i;
+  const it = ITEMS[i];
+  dcard.innerHTML = `<div class="swap"><h3><i class="${i === 2 ? "w" : ""}">${ico(it.n)}</i>${it.n}</h3><p>${it.d}</p><div class="chips">${(innerWidth < 860 ? it.c.slice(0, 5) : it.c).map((c, k) => `<span style="animation-delay:${k * 35}ms">${c}</span>`).join("")}</div></div>`;
+}
+showItem(0);
+scenes.push({ el: $("#nav"), pin: true, fn: p => {
+  // 1) the B button grows; 2) its bars spring out into the menu; 3) each section in turn
+  const g = eo(seg(p, 0, .14)), m = seg(p, .14, .38);
+  const btnCY = N.cy, logoW = lerp(N.W * .42, N.W, g);
+  const L = logoRects(N.cx, btnCY, logoW);
+  const ringS = lerp(.42, 1, g) * (1 - eo(seg(m, 0, .5)) * .3);
+  bring.style.transform = `translate3d(${(N.cx - N.ring / 2).toFixed(1)}px,${(btnCY - N.ring / 2).toFixed(1)}px,0) scale(${ringS.toFixed(3)})`;
+  bring.style.opacity = 1 - seg(m, .05, .45);
+  const idx = Math.min(4, Math.floor(seg(p, N.a, N.a + N.L * 5) * 5));
+  const inMenu = p >= N.a;
+  for (let i = 0; i < 5; i++) {
+    const t = eio(seg(m, i * .06, .76 + i * .06));
+    const tw = MW[i] * N.scale, ty = N.my + i * (N.mh + N.mg);
+    const sel = inMenu && i === idx, nudge = sel ? (N.small ? 10 : 22) : 0;
+    const [x, y, w, h] = L[i];
+    const pop = Math.sin(Math.PI * t) * 16;                          // a little lift on the way out
+    place(nBars[i], lerp(x, N.mx, t) + nudge * t, lerp(y, ty, t) - pop, lerp(w, tw, t), lerp(h, N.mh, t));
+    nBars[i].classList.toggle("dim", inMenu && !sel); nBars[i].classList.toggle("sel", sel); nBars[i].classList.toggle("w", i === 2);
+    nBars[i].firstChild.style.opacity = seg(t, .7, 1);
+  }
+  const hd = N.small ? 1 - seg(p, .13, .22) : 1;
+  navhead.style.opacity = hd;
+  const d = seg(p, .34, .44); detail.style.opacity = d; detail.style.transform = `translateY(${(1 - d) * 20}px)`;
+  if (inMenu) showItem(N.order[idx]);
+  steps.forEach((s, k) => { s.style.transform = `scaleX(${seg(p, N.a + k * N.L, N.a + (k + 1) * N.L)})`; });
+}});
 
-// the page's own dock opens the same way
-const pdock = $("#pdock"), pbtn = $("#pbtn"), scrim = $("#scrim"), pmenu = $("#pmenu");
-const PAGE = [["Daily bars", "#fly", .62], ["The B", "#nav"], ["Log a set", "#log"], ["Everything", "#all"], ["Your year", "#year"]];
-pmenu.innerHTML = PAGE.map((p, k) => `<a class="mi${k === 1 ? " home" : ""}" style="--k:${4 - k}" href="${p[1]}" data-k="${k}"><span>${p[0]}</span></a>`).join("");
+/* ---------- page dock: the same B, for this page ---------- */
+const pdock = $("#pdock"), scrim = $("#scrim"), pmenu = $("#pmenu");
+const PAGE = [["Daily bars", "#fly", .62], ["The B", "#nav", .5], ["Log a set", "#log"], ["Everything", "#all"], ["Your year", "#year"]];
+pmenu.innerHTML = PAGE.map((p, k) => `<a class="pm${k === 2 ? " w" : ""}" style="--k:${4 - k}" href="${p[1]}" data-k="${k}"><span>${p[0]}</span></a>`).join("");
 const pOpen = o => { pdock.classList.toggle("open", o); scrim.classList.toggle("on", o); };
-pbtn.addEventListener("click", () => pOpen(!pdock.classList.contains("open")));
+$("#pbtn").addEventListener("click", () => pOpen(!pdock.classList.contains("open")));
 scrim.addEventListener("click", () => pOpen(false));
-pmenu.addEventListener("click", e => {
-  const a = e.target.closest("a"); if (!a) return; e.preventDefault(); pOpen(false);
-  const p = PAGE[+a.dataset.k], el = $(p[1]);
-  const y = el.getBoundingClientRect().top + scrollY + (p[2] ? (el.offsetHeight - innerHeight) * p[2] : 0);
-  scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
-});
-$("#dockCta").addEventListener("click", e => { e.preventDefault(); const el = $("#end"); scrollTo({ top: el.offsetTop + el.offsetHeight - innerHeight, behavior: reduce ? "auto" : "smooth" }); });
+const goTo = (sel, f) => { const el = $(sel); scrollTo({ top: el.offsetTop + (f != null ? (el.offsetHeight - innerHeight) * f : -20), behavior: reduce ? "auto" : "smooth" }); };
+pmenu.addEventListener("click", e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); pOpen(false); const p = PAGE[+a.dataset.k]; goTo(p[1], p[2]); });
+$("#dockCta").addEventListener("click", e => { e.preventDefault(); goTo("#end", 1); });
 
-/* 3 · log a set, on a loop while it's on screen */
+/* ---------- 3 · log a set (plays while on screen) ---------- */
 const wW = $("#wW .track"), wR = $("#wR .track");
 const WEIGHTS = []; for (let w = 45; w <= 315; w += 5) WEIGHTS.push(w);
 const REPS = []; for (let r = 1; r <= 20; r++) REPS.push(r);
@@ -505,69 +513,63 @@ const wN = [...wW.children], rN = [...wR.children];
 function wheelTo(track, nodes, idx, ms) {
   const n = nodes[0], step = n.offsetWidth + 12;
   track.style.transition = ms ? `transform ${ms}ms cubic-bezier(.15,.85,.25,1)` : "none";
-  track.style.transform = `translateX(${-idx * step - n.offsetWidth / 2}px)`;
+  track.style.transform = `translate3d(${-idx * step - n.offsetWidth / 2}px,0,0)`;
   nodes.forEach((x, k) => x.classList.toggle("on", k === idx));
 }
 const pl = $("#pl"), pr = $("#pr"), perside = $("#perside");
-const PL = [[45, 92, 0], [35, 80, 0], [25, 68, 0], [10, 50, 1], [5, 40, 1], [2.5, 32, 1]];
+const PL = [[45, 90, 0], [35, 78, 0], [25, 66, 0], [10, 50, 1], [5, 40, 1], [2.5, 32, 1]];
 function loadPlates(w) {
   let side = (w - 45) / 2; const list = [];
   for (const [p, h, white] of PL) while (side >= p - 1e-6) { list.push([h, white]); side -= p; }
   perside.textContent = `45 lb bar · ${(w - 45) / 2} per side`;
   for (const holder of [pl, pr]) {
     holder.innerHTML = "";
-    list.forEach(([h, white], k) => { const d = document.createElement("i"); d.className = "plate new" + (white ? " w" : ""); d.style.height = h + "px"; d.style.transitionDelay = k * 90 + "ms"; holder.appendChild(d); });
+    list.forEach(([h, white], k) => { const d = document.createElement("i"); d.className = "plate new" + (white ? " w" : ""); d.style.height = h + "px"; d.style.transitionDelay = k * 80 + "ms"; holder.appendChild(d); });
     requestAnimationFrame(() => requestAnimationFrame(() => [...holder.children].forEach(d => d.classList.remove("new"))));
   }
 }
-const rir = [...$("#rir").children], logbtn = $("#logbtn"), rest = $("#rest"), rarc = $("#rarc"), rnum = $("#rnum"), toast = $("#toast");
-const setN = $("#setN"), logN = $("#logN"), sstack = $("#sstack"), sdone = $("#sdone");
-const vSets = $("#vSets"), vVol = $("#vVol"), vBest = $("#vBest"), toastTxt = $("#toastTxt");
+const rir = [...$("#rir").children], logbtn = $("#logbtn"), rest = $("#rest"), done = $("#done"), rarc = $("#rarc"), rnum = $("#rnum"), toast = $("#toast");
+const ms = [...$("#mstack").children];
 let lVisible = false;
-new IntersectionObserver(es => { lVisible = es[0].isIntersecting; }, { threshold: .35 }).observe($("#setcard"));
-const waitVisible = async () => { while (!lVisible) await sleep(250); };
-const SETS = [[185, 8, 2], [185, 8, 1], [185, 7, 0]];
+new IntersectionObserver(es => { lVisible = es[0].isIntersecting; }, { threshold: .3 }).observe($("#setcard"));
+const waitVisible = async () => { while (!lVisible || document.hidden) await sleep(250); };
+const SETS = [[185, 8, 2], [185, 8, 1], [185, 7, 0], [175, 8, 1], [165, 10, 1]];
 function reset() {
-  wheelTo(wW, wN, 0, 0); wheelTo(wR, rN, 4, 0); loadPlates(45);
-  rir.forEach(x => x.classList.remove("on")); sstack.innerHTML = ""; sdone.innerHTML = ""; setN.textContent = logN.textContent = 1;
-  vSets.textContent = 0; vVol.textContent = "0 lb"; vBest.textContent = "–"; rarc.style.strokeDashoffset = 0; rnum.textContent = "2:00";
+  wheelTo(wW, wN, WEIGHTS.indexOf(135), 0); wheelTo(wR, rN, 4, 0); loadPlates(135);
+  rir.forEach(x => x.classList.remove("on")); ms.forEach(m => m.classList.remove("on"));
+  $("#setN").textContent = $("#logN").textContent = 1; done.classList.remove("on");
 }
-(async function logLoop() {
+(async function loop() {
   await sleep(50); reset();
   while (true) {
-    await waitVisible(); await sleep(700);
-    let vol = 0;
-    for (let s = 0; s < 3; s++) {
+    await waitVisible(); await sleep(600);
+    let vol = 0, prevW = 135;
+    for (let s = 0; s < 5; s++) {
       const [w, r, t] = SETS[s];
-      setN.textContent = logN.textContent = s + 1;
+      $("#setN").textContent = $("#logN").textContent = s + 1;
       await waitVisible();
-      if (s === 0) {
-        wheelTo(wW, wN, WEIGHTS.indexOf(w), 1500); await sleep(600); loadPlates(w); await sleep(1100);
-        wheelTo(wR, rN, r - 1, 700); await sleep(800);
-      } else if (s === 2) { wheelTo(wR, rN, r - 1, 500); await sleep(600); }
-      rir.forEach((x, k) => x.classList.toggle("on", k === t)); await sleep(650);
-      logbtn.classList.add("press"); await sleep(160); logbtn.classList.remove("press");
-      vol += w * r;
-      const pill = document.createElement("div"); pill.className = "ss" + (s === 1 ? " w" : "");
-      pill.style.width = [86, 68, 94][s] + "%"; pill.textContent = `${w} × ${r}`; sstack.prepend(pill);
-      vSets.textContent = s + 1; vVol.textContent = vol.toLocaleString() + " lb"; vBest.textContent = `${w}×${r}`;
-      if (s === 2) break;
-      rest.classList.add("on"); const T = 3200, t0 = performance.now();
-      await new Promise(res => { (function tick(now) {
-        const k = clamp((now - t0) / T), left = Math.round(120 * (1 - k));
+      if (w !== prevW) { wheelTo(wW, wN, WEIGHTS.indexOf(w), s ? 700 : 1300); await sleep(s ? 450 : 700); loadPlates(w); await sleep(650); prevW = w; }
+      if (s === 0 || r !== SETS[s - 1][1]) { wheelTo(wR, rN, r - 1, 600); await sleep(650); }
+      rir.forEach((x, k) => x.classList.toggle("on", k === t)); await sleep(500);
+      logbtn.classList.add("press"); await sleep(150); logbtn.classList.remove("press");
+      vol += w * r; ms[s].classList.add("on");
+      if (s === 4) break;
+      rest.classList.add("on"); const T = 2200, t0 = performance.now();
+      await new Promise(res => { (function f(now) { const k = clamp((now - t0) / T), left = Math.round(120 * (1 - k));
         rnum.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`; rarc.style.strokeDashoffset = 326.7 * k;
-        if (k < 1) requestAnimationFrame(tick); else res(); })(t0); });
-      toastTxt.textContent = `Bench Press · set ${s + 2} of 3 · ${SETS[s + 1][0]}×${SETS[s + 1][1]}`;
-      toast.classList.add("on"); await sleep(700); rest.classList.remove("on"); rarc.style.strokeDashoffset = 0; rnum.textContent = "2:00";
-      await sleep(1500); toast.classList.remove("on"); await sleep(400);
+        if (k < 1) requestAnimationFrame(f); else res(); })(t0); });
+      $("#toastTxt").textContent = `Bench Press · set ${s + 2} of 5 · ${SETS[s + 1][0]}×${SETS[s + 1][1]}`;
+      toast.classList.add("on"); await sleep(600); rest.classList.remove("on"); rarc.style.strokeDashoffset = 0; rnum.textContent = "2:00";
+      await sleep(1100); toast.classList.remove("on"); await sleep(300);
     }
-    sdone.innerHTML = "Session done. <b>Drawn as its own stack of bars.</b>";
-    await sleep(3800);
+    await sleep(400);
+    $("#vVol").textContent = vol.toLocaleString() + " lb"; $("#vBest").textContent = "Best 185×8";
+    done.classList.add("on"); await sleep(4200); done.classList.remove("on"); await sleep(400);
     reset(); await sleep(300);
   }
 })();
 
-/* 4 · everything, in rows that slide with the scroll */
+/* ---------- 4 · everything ---------- */
 const ROWS = [
   [["Plate loader", "y"], ["1RM & %"], ["EMOM", "wt"], ["Tabata"], ["AMRAP", "y"], ["Warm-up"], ["HR zones"], ["Protein", "y"], ["Pace"], ["Breathing", "wt"], ["Body fat"], ["lb / kg", "y"]],
   [["Linear Progression", "", "Beginner"], ["Strength 4-Day", "y", "Intermediate"], ["Hypertrophy Block", "", "12 weeks"], ["Lower Body & Glutes", "wt"], ["Dumbbell & Bands Home", "", "40 min"], ["Push / Pull / Legs", "y", "6 days"], ["Upper / Lower", ""], ["Build a Workout", "y"], ["Build a Program"]],
@@ -576,29 +578,31 @@ const ROWS = [
 const rowsEl = $("#rows");
 rowsEl.innerHTML = ROWS.map(r => `<div class="row">${[...r, ...r].map(c => `<span class="${c[1] || ""}">${c[0]}${c[2] ? `<small>${c[2]}</small>` : ""}</span>`).join("")}</div>`).join("");
 const rowEls = [...rowsEl.children];
-scenes.push({ el: $("#all"), fn: p => rowEls.forEach((r, i) => { r.style.transform = `translate3d(${i % 2 ? -50 + p * 30 : -p * 30}%,0,0)`; }) });
+scenes.push({ el: $("#all"), fn: p => rowEls.forEach((r, i) => { r.style.transform = `translate3d(${(i % 2 ? -50 + p * 30 : -p * 30).toFixed(2)}%,0,0)`; }) });
 
-/* 5 · the year, rising */
+/* ---------- 5 · year ---------- */
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"], V = [38, 44, 41, 52, 58, 55, 63, 60, 71, 78, 84, 96];
 const chart = $("#chart");
 chart.innerHTML = V.map((v, i) => `<div class="col"><i style="--v:${v}%"></i><small>${MONTHS[i]}</small></div>`).join("");
 const cols = [...chart.querySelectorAll("i")], ys = [$("#ys1"), $("#ys2"), $("#ys3"), $("#ys4")];
+let ysLast = -1;
 scenes.push({ el: $("#year"), fn: p => {
-  cols.forEach((c, i) => { c.style.transform = `scaleY(${eo(seg(p, .2 + i * .02, .36 + i * .02))})`; });
-  const k = eo(seg(p, .22, .55));
-  ys[0].textContent = Math.round(156 * k); ys[1].textContent = Math.round(2964 * k).toLocaleString(); ys[2].textContent = Math.round(31 * k); ys[3].textContent = Math.round(17 * k) + "/24";
+  cols.forEach((c, i) => { c.style.transform = `scaleY(${eo(seg(p, .2 + i * .02, .36 + i * .02)).toFixed(4)})`; });
+  const k = eo(seg(p, .22, .55)), key = Math.round(k * 200);
+  if (key !== ysLast) { ysLast = key; ys[0].textContent = Math.round(156 * k); ys[1].textContent = Math.round(2964 * k).toLocaleString(); ys[2].textContent = Math.round(31 * k); ys[3].textContent = Math.round(17 * k) + "/24"; }
 }});
 
-/* 6 · the bars fly home and become the logo again */
+/* ---------- 6 · the bars come home ---------- */
 const endBars = [...$("#endLogo").children], endCopy = $("#endCopy");
 scenes.push({ el: $("#end"), pin: true, fn: p => {
-  endBars.forEach((b, i) => { const t = eo(seg(p, .02 + i * .07, .42 + i * .07)); b.style.transform = `translate3d(${(i % 2 ? 1 : -1) * 120 * (1 - t)}vw,0,0)`; });
-  const c = eo(seg(p, .55, .8)); endCopy.style.opacity = c; endCopy.style.transform = `translateY(${(1 - c) * 40}px)`;
+  endBars.forEach((b, i) => { const t = eo(seg(p, .02 + i * .07, .42 + i * .07)); b.style.transform = `translate3d(${((i % 2 ? 1 : -1) * 120 * (1 - t)).toFixed(2)}vw,0,0)`; });
+  const c = eo(seg(p, .55, .8)); endCopy.style.opacity = c; endCopy.style.transform = `translateY(${((1 - c) * 40).toFixed(1)}px)`;
 }});
 
 const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { threshold: .15 });
 document.querySelectorAll(".reveal").forEach(el => ro.observe(el));
-run();
+layout(); kick();
+if (document.fonts) document.fonts.ready.then(() => { layout(); for (const s of scenes) s.cur = null; kick(); });
 })();
 </script>
 </body>
