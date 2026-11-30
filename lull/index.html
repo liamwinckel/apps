@@ -524,7 +524,7 @@
   uniform vec2 R;uniform float T,S,N,Z,M,G,D,Y;uniform vec3 H,C,LT,LB;
   void main(){
     vec2 uv=gl_FragCoord.xy/R; float a=R.x/R.y; vec2 q=vec2(uv.x*a,uv.y);
-    float f=0.; vec2 g=vec2(0.);
+    float f=0.; vec2 g=vec2(0.); float K=mix(4.,1.08,M);
     for(int i=0;i<12;i++){
       float fi=float(i);
       float w=clamp(N-fi,0.,1.);                              // blobs grow in and melt away instead of popping
@@ -534,11 +534,11 @@
       float y=mod(fi*.29+T*(.012+.006*fract(fi*.61))+S*k,Y)-(Y-1.)*.5;
       float x=(.5+.36*sin(T*.09*(1.+fi*.13)+fi*2.1))*a;
       y+=.05*sin(T*.21+fi);
-      vec2 d=q-vec2(x,y); float dd=max(dot(d,d),1e-5); f+=r*r/dd; g-=2.*r*r*d/(dd*dd);
+      vec2 d=q-vec2(x,y); float dd=max(dot(d,d),1e-5); float t=pow(r*r/dd,K); f+=t; g-=2.*K*t*d/dd;
     }
     vec3 liq=mix(LB,LT,smoothstep(0.,1.,uv.y));
     liq+=H*.2*smoothstep(.75,0.,length(vec2((uv.x-.5)*a*.7,uv.y+.05)));
-    float th=mix(1.25,.8,M);                                 // merging: lower threshold = blobs reach for each other sooner
+    float th=1.;                                             // merging is the falloff K: blobs keep their size, but a softer field bridges them together
     float aa=min(length(g)*1.2/R.y,.05);                              // a crisp edge about one pixel wide, however the blobs are shaped
     float wax=smoothstep(th-aa,th+aa,f);
     float dr=D*sin(T*.15+uv.y*3.);
