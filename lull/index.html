@@ -521,8 +521,9 @@
     float f=0.;
     for(int i=0;i<12;i++){
       float fi=float(i);
-      if(fi>=N) break;
-      float r=(.065+.06*fract(sin(fi*12.9)*43.7))*Z;
+      float w=clamp(N-fi,0.,1.);                              // blobs grow in and melt away instead of popping
+      if(w<=0.) break;
+      float r=(.065+.06*fract(sin(fi*12.9)*43.7))*Z*sqrt(w*(2.-w));
       float k=.18+.22*fract(fi*.37);
       float y=mod(fi*.29+T*(.012+.006*fract(fi*.61))+S*k,1.9)-.45;
       float x=(.5+.36*sin(T*.09*(1.+fi*.13)+fi*2.1))*a;
@@ -569,12 +570,12 @@
     if (!document.hidden) {
       const src = inLab || touch ? P : { speed: .35, amt: .5, size: .5, merge: .5, glow: .5, drift: .2 };
       if (touch) target = labPal;
-      for (const k in live) live[k] += (src[k] - live[k]) * Math.min(1, dt * 3);
+      for (const k in live) live[k] += (src[k] - live[k]) * Math.min(1, dt * (k === "amt" ? 1.2 : 3));
       clock += dt * (reduce ? .2 : (.25 + live.speed * 2.2));
       sm += (scrollY / innerHeight - sm) * Math.min(1, dt * 5);
       for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) cur[i][j] += (target[i][j] - cur[i][j]) * Math.min(1, dt * 1.8);
       gl.uniform2f(u.R, cv.width, cv.height); gl.uniform1f(u.T, clock); gl.uniform1f(u.S, reduce ? 0 : sm * .5);
-      gl.uniform1f(u.N, Math.min(touch ? 8 : 12, 4 + live.amt * 8)); gl.uniform1f(u.Z, .6 + live.size * 1.0); gl.uniform1f(u.M, live.merge);
+      gl.uniform1f(u.N, 4 + live.amt * 8); gl.uniform1f(u.Z, .6 + live.size * 1.0); gl.uniform1f(u.M, live.merge);
       gl.uniform1f(u.G, live.glow * .7); gl.uniform1f(u.D, live.drift * .6);
       gl.uniform3fv(u.H, cur[0]); gl.uniform3fv(u.C, cur[1]); gl.uniform3fv(u.LT, cur[2]); gl.uniform3fv(u.LB, cur[3]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
