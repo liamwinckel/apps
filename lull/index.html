@@ -159,6 +159,24 @@
   #lampRails.wait .rail{animation-play-state:paused}
   @keyframes marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
   @media (prefers-reduced-motion:reduce){.touch .float,.touch .rail{animation:none}}
+
+  /* phones: the page background is plain CSS (two layers that crossfade) — nothing redraws while you scroll */
+  .bgl{display:none;position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;opacity:0;overflow:hidden;
+    background:linear-gradient(180deg,var(--t,#12020a),var(--b,#4a0a12));transition:opacity 1.4s ease;contain:strict}
+  .touch .bgl{display:block}.touch #lava{display:none}
+  .bgl.on{opacity:1}
+  .bgl i{position:absolute;border-radius:50%;opacity:.5;will-change:transform;
+    background:radial-gradient(circle at 42% 38%,var(--h) 0%,color-mix(in srgb,var(--h) 55%,transparent) 38%,transparent 68%)}
+  .bgl i:nth-child(1){width:90vw;height:90vw;left:-20vw;top:52%;animation:bgd1 26s ease-in-out infinite alternate}
+  .bgl i:nth-child(2){width:62vw;height:62vw;right:-14vw;top:18%;--h:var(--c);animation:bgd2 31s ease-in-out infinite alternate}
+  .bgl i:nth-child(3){width:40vw;height:40vw;left:30vw;top:72%;animation:bgd3 22s ease-in-out infinite alternate}
+  .bgl i:nth-child(4){width:30vw;height:30vw;left:8vw;top:12%;--h:var(--c);animation:bgd2 19s ease-in-out infinite alternate-reverse}
+  @keyframes bgd1{to{transform:translate3d(18vw,-26vh,0) scale(1.1)}}
+  @keyframes bgd2{to{transform:translate3d(-16vw,22vh,0) scale(.9)}}
+  @keyframes bgd3{to{transform:translate3d(12vw,-40vh,0) scale(1.2)}}
+  @media (prefers-reduced-motion:reduce){.bgl i{animation:none}}
+  .labcv{display:none;width:100%;aspect-ratio:16/10;border-radius:18px;margin-bottom:16px;background:#14040a}
+  .touch .labcv{display:block}
   .every{min-height:100vh;padding-top:130px;padding-bottom:130px;text-align:center}
   .every .pair{display:flex;justify-content:center;gap:40px;margin-top:56px;flex-wrap:wrap}
   .every .pair figure{margin:0}
@@ -191,6 +209,8 @@
 </head>
 <body>
 <canvas id="lava" aria-hidden="true"></canvas>
+<div class="bgl" id="bgA" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="bgl" id="bgB" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="scrim" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
@@ -254,7 +274,7 @@
   <div>
     <div class="eyebrow rv">Fine-tune everything</div>
     <h2 class="big rv d1">22 dials.<br><b>Go on, play.</b></h2>
-    <p class="body rv d2">These sliders are live: they're driving the lava behind this page right now. In Lull you get the real thing, and much more.</p>
+    <p class="body rv d2" id="labCopy">These sliders are live: they're driving the lava behind this page right now. In Lull you get the real thing, and much more.</p>
     <div class="dials" style="margin-top:34px">
       <div class="dial rv"><h4>Colour</h4><p>Colour drift · Vibrance · Metallic wax · 19 themes · 48 library looks · Shuffle</p></div>
       <div class="dial rv d1"><h4>Light</h4><p>Depth · Bulb below · Brightness · Shadows · Translucency · Bulb warmth · Halo · Vignette</p></div>
@@ -263,6 +283,7 @@
     </div>
   </div>
   <div class="panel rv" id="panel">
+    <canvas id="labCv" class="labcv" aria-label="Live lava preview"></canvas>
     <h3>Try it</h3>
     <div class="sl"><label for="pSpeed">Flow speed</label><input id="pSpeed" type="range" min="0" max="1" step="any" value=".35"></div>
     <div class="sl"><label for="pAmt">Amount</label><input id="pAmt" type="range" min="0" max="1" step="any" value=".5"></div>
@@ -336,7 +357,8 @@
   // On phones the page scrolls on its own thread, so anything moved by script per frame lags it and stutters.
   // There, motion runs on the compositor instead: the orbs drift by themselves and the rows glide on a loop.
   const touch = matchMedia("(pointer: coarse)").matches;
-  if (touch) document.documentElement.classList.add("touch");
+  if (touch) { document.documentElement.classList.add("touch");
+    addEventListener("DOMContentLoaded", () => { const c = document.getElementById("labCopy"); if (c) c.textContent = "These sliders are live: they're driving the lava in the preview right now. In Lull you get the real thing, and much more."; }); }
   // every look in the app: name, wax (hot, cool), liquid (bottom, top)
   const LOOKS = [["Classic", "#ffc24a", "#ff4d1a", "#4a0a12", "#12020a"], ["Ocean", "#5ff5d8", "#2a6bff", "#06284a", "#010714"], ["Sunset", "#ffb86b", "#ff3d7f", "#3d0d3a", "#0d0314"], ["Midnight", "#d6a8ff", "#6a5cff", "#17123a", "#03020a"], ["Forest", "#d4f55f", "#14b38a", "#0c2e20", "#020a06"], ["Rose", "#ffd1dc", "#ff6f9c", "#3a1424", "#0c0308"], ["Mono", "#f2f2f2", "#8a9099", "#202226", "#050506"], ["Neon", "#ff5fd8", "#7a3cff", "#160838", "#03010c"], ["Gold", "#ffe08a", "#d98a1c", "#2a1604", "#080401"], ["Jelly", "#9ff7c4", "#3fc6ff", "#0a3446", "#01090f"], ["Ember", "#ff9a3d", "#b3130a", "#1e0402", "#050101"], ["Citrus", "#fff36b", "#ff8a1f", "#0d2b3a", "#020a10"], ["Arctic", "#e8fbff", "#7fc8ff", "#0a3150", "#020b14"], ["Cola", "#ff5a40", "#8a0f18", "#2a1408", "#080301"], ["Toxic", "#d4ff3d", "#2fe07a", "#0b2610", "#020803"], ["Cosmic", "#9ad0ff", "#b04dff", "#120a3a", "#02010a"], ["Sorbet", "#ffe0b8", "#ff8f9a", "#4a2236", "#12060d"], ["Mermaid", "#6ff0e0", "#6a5cff", "#0b2848", "#02070f"], ["Smoke", "#d6d0c8", "#5f5852", "#1a1a1d", "#040405"], ["Groovy", "#ffd23f", "#ff6b1a", "#3b0f4a", "#0d0314"], ["Avocado kitchen", "#e6d36a", "#8a9a2b", "#3a2a0c", "#0c0802"], ["Disco", "#ff6ad5", "#6a7bff", "#1a0830", "#050010"], ["Rocket age", "#fff4e0", "#e5322d", "#0b2a55", "#020a18"], ["Shag carpet", "#ffb347", "#a0461e", "#2a140a", "#080302"], ["Blue Hawaii", "#7ff3ff", "#1f8fe0", "#0a1f3a", "#02070f"], ["Jukebox", "#fff1d6", "#e0283a", "#0c3a3a", "#021010"], ["Bioluminescence", "#7fffe8", "#1a8cff", "#02141c", "#000206"], ["Tidepool", "#ff8a6a", "#2fbfb0", "#0b2a33", "#02090c"], ["Stormy sky", "#c9d6e3", "#46566b", "#1a222e", "#05070a"], ["Coral reef", "#ff9a7a", "#ff4f6d", "#0a3a4a", "#02101a"], ["Sunrise", "#ffe6a8", "#ff7a9a", "#3a4a7a", "#0c1430"], ["Nebula", "#ff7ad9", "#5a6bff", "#14082e", "#030108"], ["Supernova", "#fff6d8", "#ff6a1a", "#1a0608", "#040102"], ["Black hole", "#8a5cff", "#1a0a3a", "#050208", "#000000"], ["Aurora", "#7dffb3", "#8a5cff", "#061a26", "#01060a"], ["Moon dust", "#f2f0ea", "#9aa0ab", "#1c1e24", "#050608"], ["Mars", "#ff9a5a", "#a8320f", "#1e0806", "#050101"], ["Starlight", "#fffbea", "#ffd36a", "#0a0c1c", "#010206"], ["Honey", "#ffd36a", "#d98a1c", "#3a2006", "#0c0601"], ["Cherry blossom", "#ffe3ec", "#ff8fb1", "#2a1a2e", "#08050a"], ["Autumn", "#ffb02e", "#b3260e", "#2a1206", "#070301"], ["Lime soda", "#e8ff6a", "#4fd14a", "#0f2a1a", "#020a05"], ["Matcha", "#d9f2b0", "#6aa84f", "#1e2a14", "#060a04"], ["Lavender field", "#e6d6ff", "#9a6ad6", "#241a3a", "#08050f"], ["Synthwave", "#ff4fd8", "#2ee6ff", "#1a0636", "#04010c"], ["Candy shop", "#fff28a", "#ff7ab8", "#3a1a4a", "#0e0414"], ["Electric", "#fffb7a", "#2f6bff", "#050a2a", "#000106"], ["Laser tag", "#6aff4a", "#ff2a5a", "#06060e", "#000000"], ["Miami", "#ff6ab8", "#2ee6c8", "#0a1a3a", "#020512"], ["Midnight", "#6a8cff", "#1e2a6b", "#070a1c", "#010205"], ["Lullaby", "#ffd6e6", "#c9a2ff", "#22182e", "#07050c"], ["Embers", "#ff8a3a", "#8a1a0a", "#160402", "#030000"], ["Rain", "#b8c9dc", "#4a5d7a", "#141a24", "#040507"], ["Candlelight", "#ffd08a", "#c25a14", "#1a0c04", "#040201"], ["Champagne", "#fff2c8", "#e2c27a", "#2a2416", "#080704"], ["Ink", "#2a2a30", "#0a0a0c", "#e8e4dc", "#b8b2a6"], ["Marble", "#ffffff", "#8c8c94", "#121214", "#030304"], ["Emerald", "#7dffc0", "#0f7a4a", "#06180f", "#010503"], ["Sapphire", "#a8c8ff", "#1a3aa8", "#060a20", "#010208"], ["Lava overload", "#ffcf4a", "#ff2a1a", "#2a0404", "#060000"], ["Popcorn", "#fff8e0", "#ffcf6a", "#3a1a08", "#0a0402"], ["Rainbow road", "#ff4a4a", "#4a7bff", "#0c0c1a", "#020205"], ["Gravity well", "#b3a6ff", "#3a2a8a", "#0a0618", "#010003"], ["Ghost", "#ffffff", "#cfd8ff", "#0c0f18", "#020305"], ["Shaken", "#ff6ad5", "#ffcf3a", "#1a0a26", "#050108"], ["Jellyfish", "#ffb3f0", "#8a6aff", "#060a1e", "#000106"], ["Hyperdrive", "#ffffff", "#3a8aff", "#02040e", "#000000"]];
   const LAMPS = [["classic", "Classic"], ["rocket", "Rocket"], ["brass", "Brass"], ["globe", "Globe"], ["minimal", "Minimal"], ["neon", "Neon"], ["hourglass", "Hourglass"], ["capsule", "Capsule"], ["tower", "Tower"], ["bottle", "Bottle"], ["teardrop", "Teardrop"], ["totem", "Totem"], ["bubbles", "Bubbles"], ["wave", "Wave"], ["diamond", "Diamond"], ["spindle", "Spindle"], ["potion", "Potion"], ["trumpet", "Trumpet"], ["chalice", "Chalice"], ["pillar", "Pillar"], ["ufo", "UFO"], ["lantern", "Lantern"], ["crownjewel", "Crown"], ["atomic", "Atomic"]];
@@ -452,6 +474,14 @@
     let best = sections[0], bd = 1e9;
     for (const S of sections) { const d = Math.abs(S.c - mid); if (d < bd) { bd = d; best = S; } }
     inLab = best.lab; target = inLab ? labPal : palOf(best.pal);
+    if (touch && best !== shownSec) swapBg(best);
+  }
+  let shownSec = null, bgFront = null;
+  const bgA = document.getElementById("bgA"), bgB = document.getElementById("bgB");
+  function swapBg(S) {
+    shownSec = S; const p = S.pal, next = bgFront === bgA ? bgB : bgA;
+    next.style.cssText = `--h:${p[0]};--c:${p[1]};--b:${p[2]};--t:${p[3]}`;
+    requestAnimationFrame(() => { next.classList.add("on"); if (bgFront) bgFront.classList.remove("on"); bgFront = next; });
   }
 
   /* ---------- the playground ---------- */
@@ -473,10 +503,19 @@
   // the page's own lava settings ease toward the playground's only while you're in it
   const live = { speed: .35, amt: .5, size: .5, merge: .5, glow: .5, drift: .2 };
 
-  /* ---------- the lava: a metaball shader behind the page ---------- */
-  const cv = document.getElementById("lava");
+  if (touch) {
+    let queued = false;
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; applyScroll(); }); } }, { passive: true });
+    applyScroll();
+  }
+
+  /* ---------- the lava: a metaball shader (behind the page on desktop; a small live preview on phones) ---------- */
+  const cv = document.getElementById(touch ? "labCv" : "lava");
+  let labVisible = !touch;
+  if (touch) new IntersectionObserver(es => { labVisible = es[0].isIntersecting; if (labVisible && glOK) requestAnimationFrame(frame); }).observe(cv);
+  let glOK = false;
   const gl = cv.getContext("webgl", { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: "low-power" });
-  function loopNoGL() { applyScroll(); requestAnimationFrame(loopNoGL); }
+  function loopNoGL() { applyScroll(); if (!touch) requestAnimationFrame(loopNoGL); }
   if (!gl) { cv.style.background = "radial-gradient(90% 60% at 50% 100%,#4a0c18,#16040a)"; requestAnimationFrame(loopNoGL); return; }
   const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const fs = `precision mediump float;
@@ -507,7 +546,7 @@
   function sh(t, s) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.style.background = "#16040a"; requestAnimationFrame(loopNoGL); return; }
-  gl.useProgram(pr);
+  gl.useProgram(pr); glOK = true;
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
@@ -515,24 +554,25 @@
   const u = { R: U("R"), T: U("T"), S: U("S"), N: U("N"), Z: U("Z"), M: U("M"), G: U("G"), D: U("D"), H: U("H"), C: U("C"), LT: U("LT"), LB: U("LB") };
   function size() {
     // soft lava doesn't need full resolution; the browser scales it up smoothly
-    const s = touch ? .3 : small ? .38 : .55;
-    const h = touch ? Math.max(innerHeight, screen.height || 0) : innerHeight;
-    cv.width = Math.max(2, Math.round(innerWidth * s)); cv.height = Math.max(2, Math.round(h * s)); gl.viewport(0, 0, cv.width, cv.height);
+    if (touch) { const w = cv.clientWidth || 320; cv.width = Math.round(w * 1.2); cv.height = Math.round(w * 1.2 * 10 / 16); }
+    else { const s = small ? .38 : .55; cv.width = Math.max(2, Math.round(innerWidth * s)); cv.height = Math.max(2, Math.round(innerHeight * s)); }
+    gl.viewport(0, 0, cv.width, cv.height);
   }
   size(); realResize(size);
   let sm = scrollY / innerHeight, last = performance.now(), clock = Math.random() * 100;
   let scrollT = 0, lastDraw = 0;
   addEventListener("scroll", () => { scrollT = performance.now(); }, { passive: true });
   function frame(now) {
+    if (touch && !labVisible) return;          // phones: only the playground preview draws, and only while it's on screen
     requestAnimationFrame(frame);
-    applyScroll();
-    // phones: the lava only needs ~30 fps (it's slow and soft); while scrolling, give the frames to the scroll
-    const gap = touch ? (now - scrollT < 160 ? 66 : 32) : 0;
+    if (!touch) applyScroll();
+    const gap = touch ? (now - scrollT < 160 ? 50 : 16) : 0;
     if (now - lastDraw < gap) return;
     lastDraw = now;
     const dt = Math.min(.08, (now - last) / 1000); last = now;
     if (!document.hidden) {
-      const src = inLab ? P : { speed: .35, amt: .5, size: .5, merge: .5, glow: .5, drift: .2 };
+      const src = inLab || touch ? P : { speed: .35, amt: .5, size: .5, merge: .5, glow: .5, drift: .2 };
+      if (touch) target = labPal;
       for (const k in live) live[k] += (src[k] - live[k]) * Math.min(1, dt * 3);
       clock += dt * (reduce ? .2 : (.25 + live.speed * 2.2));
       sm += (scrollY / innerHeight - sm) * Math.min(1, dt * 5);
@@ -544,7 +584,7 @@
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   }
-  requestAnimationFrame(frame);
+  if (!touch) requestAnimationFrame(frame);
 })();
 </script>
 </body>
