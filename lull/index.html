@@ -164,8 +164,8 @@
     background:linear-gradient(180deg,var(--t,#12020a),var(--b,#4a0a12));transition:opacity 1.4s ease;contain:strict}
   .touch .bgl{display:block}.touch #lava{display:none}
   .bgl.on{opacity:1}
-  .bgl i{position:absolute;border-radius:50%;opacity:.5;will-change:transform;
-    background:radial-gradient(circle at 42% 38%,var(--h) 0%,color-mix(in srgb,var(--h) 55%,transparent) 38%,transparent 68%)}
+  .bgl i{position:absolute;border-radius:50%;opacity:.42;will-change:transform;
+    background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--h) 85%,#fff) 0%,var(--h) 48%,var(--h) 66%,transparent 68.5%)}
   .bgl i:nth-child(1){width:90vw;height:90vw;left:-20vw;top:52%;animation:bgd1 26s ease-in-out infinite alternate}
   .bgl i:nth-child(2){width:62vw;height:62vw;right:-14vw;top:18%;--h:var(--c);animation:bgd2 31s ease-in-out infinite alternate}
   .bgl i:nth-child(3){width:40vw;height:40vw;left:30vw;top:72%;animation:bgd3 22s ease-in-out infinite alternate}
@@ -184,8 +184,8 @@
   .pricing2 .price{max-width:900px;margin:40px auto 0;text-align:left}
   .pricing2 .card{background:rgba(20,6,12,.62)}
 
-  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
-  .rv.in{opacity:1;transform:none}
+  .rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+  .rv.in{opacity:1;transform:translate3d(0,0,0)}
   .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
   [data-speed]{will-change:transform}
 
@@ -418,9 +418,15 @@
     if (!reduce) tp.style.transform = `rotate(${r.toFixed(2)}deg)`;
   }
 
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 400));
+  addEventListener("load", () => idle(() => {
+    document.querySelectorAll("img").forEach(i => { i.loading = "eager"; if (i.decode) i.decode().catch(() => {}); });
+    document.querySelectorAll("video[data-src]").forEach(v => { if (!v.src) { v.preload = "auto"; v.src = v.dataset.src; } });
+  }));
+
   /* ---------- reveal on scroll ---------- */
-  const ready = el => Promise.all([...el.querySelectorAll("img")].map(i => i.complete ? (i.decode ? i.decode().catch(() => {}) : 0) : new Promise(r => { i.onload = i.onerror = r; }))
-    .concat([...el.querySelectorAll("video[src]")].map(v => v.readyState >= 2 ? 0 : new Promise(r => { v.addEventListener("loadeddata", r, { once: true }); setTimeout(r, 2500); }))));
+  const ready = el => Promise.race([new Promise(r => setTimeout(r, 250)),
+    Promise.all([...el.querySelectorAll("img")].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })))]);
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; io.unobserve(e.target);
     ready(e.target).then(() => requestAnimationFrame(() => e.target.classList.add("in")));
@@ -515,30 +521,29 @@
   if (!gl) { cv.style.background = "radial-gradient(90% 60% at 50% 100%,#4a0c18,#16040a)"; requestAnimationFrame(loopNoGL); return; }
   const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const fs = `precision mediump float;
-  uniform vec2 R;uniform float T,S,N,Z,M,G,D;uniform vec3 H,C,LT,LB;
+  uniform vec2 R;uniform float T,S,N,Z,M,G,D,Y;uniform vec3 H,C,LT,LB;
   void main(){
     vec2 uv=gl_FragCoord.xy/R; float a=R.x/R.y; vec2 q=vec2(uv.x*a,uv.y);
-    float f=0.;
+    float f=0.; vec2 g=vec2(0.);
     for(int i=0;i<12;i++){
       float fi=float(i);
       float w=clamp(N-fi,0.,1.);                              // blobs grow in and melt away instead of popping
       if(w<=0.) break;
       float r=(.065+.06*fract(sin(fi*12.9)*43.7))*Z*sqrt(w*(2.-w));
       float k=.18+.22*fract(fi*.37);
-      float y=mod(fi*.29+T*(.012+.006*fract(fi*.61))+S*k,1.9)-.45;
+      float y=mod(fi*.29+T*(.012+.006*fract(fi*.61))+S*k,Y)-(Y-1.)*.5;
       float x=(.5+.36*sin(T*.09*(1.+fi*.13)+fi*2.1))*a;
       y+=.05*sin(T*.21+fi);
-      vec2 d=q-vec2(x,y); f+=r*r/dot(d,d);
+      vec2 d=q-vec2(x,y); float dd=max(dot(d,d),1e-5); f+=r*r/dd; g-=2.*r*r*d/(dd*dd);
     }
     vec3 liq=mix(LB,LT,smoothstep(0.,1.,uv.y));
     liq+=H*.2*smoothstep(.75,0.,length(vec2((uv.x-.5)*a*.7,uv.y+.05)));
-    float e=mix(.25,.03,M);                                  // merging: how softly blobs reach for each other
-    float px=3./R.y;                                         // keep the edge about this many pixels wide
-    float wax=smoothstep(1.-max(e*.35,px*8.),1.+max(e*.15,px*4.),f);
+    float th=mix(1.25,.8,M);                                 // merging: lower threshold = blobs reach for each other sooner
+    float aa=min(length(g)*1.2/R.y,.05);                              // a crisp edge about one pixel wide, however the blobs are shaped
+    float wax=smoothstep(th-aa,th+aa,f);
     float dr=D*sin(T*.15+uv.y*3.);
     vec3 wc=mix(H,C,clamp(uv.y*.8+.2*sin(T*.1)+dr,0.,1.));
-    wc*=.78+.32*smoothstep(1.,3.5,f);
-    vec3 col=mix(liq+H*G*.6*smoothstep(.3,1.,f),wc,wax);
+    vec3 col=mix(liq+H*G*.6*smoothstep(.3*th,th,f),wc,wax);
     gl_FragColor=vec4(col,1.);
   }`;
   function sh(t, s) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
@@ -549,7 +554,7 @@
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = n => gl.getUniformLocation(pr, n);
-  const u = { R: U("R"), T: U("T"), S: U("S"), N: U("N"), Z: U("Z"), M: U("M"), G: U("G"), D: U("D"), H: U("H"), C: U("C"), LT: U("LT"), LB: U("LB") };
+  const u = { Y: U("Y"), R: U("R"), T: U("T"), S: U("S"), N: U("N"), Z: U("Z"), M: U("M"), G: U("G"), D: U("D"), H: U("H"), C: U("C"), LT: U("LT"), LB: U("LB") };
   function size() {
     // soft lava doesn't need full resolution; the browser scales it up smoothly
     const dpr = Math.min(devicePixelRatio || 1, 3);
@@ -579,7 +584,7 @@
       for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) cur[i][j] += (target[i][j] - cur[i][j]) * Math.min(1, dt * 1.8);
       gl.uniform2f(u.R, cv.width, cv.height); gl.uniform1f(u.T, clock); gl.uniform1f(u.S, reduce ? 0 : sm * .5);
       gl.uniform1f(u.N, 4 + live.amt * 8); gl.uniform1f(u.Z, .6 + live.size * 1.0); gl.uniform1f(u.M, live.merge);
-      gl.uniform1f(u.G, live.glow * .7); gl.uniform1f(u.D, live.drift * .6);
+      gl.uniform1f(u.G, live.glow * .45); gl.uniform1f(u.Y, touch ? 1.35 : 1.9); gl.uniform1f(u.D, live.drift * .6);
       gl.uniform3fv(u.H, cur[0]); gl.uniform3fv(u.C, cur[1]); gl.uniform3fv(u.LT, cur[2]); gl.uniform3fv(u.LB, cur[3]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
