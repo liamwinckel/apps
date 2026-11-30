@@ -138,6 +138,15 @@
   .apps{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:space-between}
   .apps i,.dock i{display:block;aspect-ratio:1;border-radius:13px;background:rgba(255,255,255,.14)}
   .dock{position:absolute;left:5%;right:5%;bottom:3%;padding:10px;border-radius:26px;background:rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+  /* phones: compositor-only motion (smooth while scrolling) */
+  .touch .float{animation:bob 9s ease-in-out infinite alternate}
+  .touch .float:nth-of-type(2){animation-duration:7s;animation-delay:-3s}
+  @keyframes bob{from{transform:translate3d(0,-14px,0)}to{transform:translate3d(10px,16px,0)}}
+  .touch .rail{animation:marq var(--dur,70s) linear infinite}
+  .touch .rail[data-rail="1"]{animation-direction:reverse}
+  @keyframes marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  @media (prefers-reduced-motion:reduce){.touch .float,.touch .rail{animation:none}}
   .every{min-height:100vh;padding-top:130px;padding-bottom:130px;text-align:center}
   .every .pair{display:flex;justify-content:center;gap:40px;margin-top:56px;flex-wrap:wrap}
   .every .pair figure{margin:0}
@@ -312,6 +321,10 @@
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const small = innerWidth < 820;
+  // On phones the page scrolls on its own thread, so anything moved by script per frame lags it and stutters.
+  // There, motion runs on the compositor instead: the orbs drift by themselves and the rows glide on a loop.
+  const touch = matchMedia("(pointer: coarse)").matches;
+  if (touch) document.documentElement.classList.add("touch");
   // every look in the app: name, wax (hot, cool), liquid (bottom, top)
   const LOOKS = [["Classic", "#ffc24a", "#ff4d1a", "#4a0a12", "#12020a"], ["Ocean", "#5ff5d8", "#2a6bff", "#06284a", "#010714"], ["Sunset", "#ffb86b", "#ff3d7f", "#3d0d3a", "#0d0314"], ["Midnight", "#d6a8ff", "#6a5cff", "#17123a", "#03020a"], ["Forest", "#d4f55f", "#14b38a", "#0c2e20", "#020a06"], ["Rose", "#ffd1dc", "#ff6f9c", "#3a1424", "#0c0308"], ["Mono", "#f2f2f2", "#8a9099", "#202226", "#050506"], ["Neon", "#ff5fd8", "#7a3cff", "#160838", "#03010c"], ["Gold", "#ffe08a", "#d98a1c", "#2a1604", "#080401"], ["Jelly", "#9ff7c4", "#3fc6ff", "#0a3446", "#01090f"], ["Ember", "#ff9a3d", "#b3130a", "#1e0402", "#050101"], ["Citrus", "#fff36b", "#ff8a1f", "#0d2b3a", "#020a10"], ["Arctic", "#e8fbff", "#7fc8ff", "#0a3150", "#020b14"], ["Cola", "#ff5a40", "#8a0f18", "#2a1408", "#080301"], ["Toxic", "#d4ff3d", "#2fe07a", "#0b2610", "#020803"], ["Cosmic", "#9ad0ff", "#b04dff", "#120a3a", "#02010a"], ["Sorbet", "#ffe0b8", "#ff8f9a", "#4a2236", "#12060d"], ["Mermaid", "#6ff0e0", "#6a5cff", "#0b2848", "#02070f"], ["Smoke", "#d6d0c8", "#5f5852", "#1a1a1d", "#040405"], ["Groovy", "#ffd23f", "#ff6b1a", "#3b0f4a", "#0d0314"], ["Avocado kitchen", "#e6d36a", "#8a9a2b", "#3a2a0c", "#0c0802"], ["Disco", "#ff6ad5", "#6a7bff", "#1a0830", "#050010"], ["Rocket age", "#fff4e0", "#e5322d", "#0b2a55", "#020a18"], ["Shag carpet", "#ffb347", "#a0461e", "#2a140a", "#080302"], ["Blue Hawaii", "#7ff3ff", "#1f8fe0", "#0a1f3a", "#02070f"], ["Jukebox", "#fff1d6", "#e0283a", "#0c3a3a", "#021010"], ["Bioluminescence", "#7fffe8", "#1a8cff", "#02141c", "#000206"], ["Tidepool", "#ff8a6a", "#2fbfb0", "#0b2a33", "#02090c"], ["Stormy sky", "#c9d6e3", "#46566b", "#1a222e", "#05070a"], ["Coral reef", "#ff9a7a", "#ff4f6d", "#0a3a4a", "#02101a"], ["Sunrise", "#ffe6a8", "#ff7a9a", "#3a4a7a", "#0c1430"], ["Nebula", "#ff7ad9", "#5a6bff", "#14082e", "#030108"], ["Supernova", "#fff6d8", "#ff6a1a", "#1a0608", "#040102"], ["Black hole", "#8a5cff", "#1a0a3a", "#050208", "#000000"], ["Aurora", "#7dffb3", "#8a5cff", "#061a26", "#01060a"], ["Moon dust", "#f2f0ea", "#9aa0ab", "#1c1e24", "#050608"], ["Mars", "#ff9a5a", "#a8320f", "#1e0806", "#050101"], ["Starlight", "#fffbea", "#ffd36a", "#0a0c1c", "#010206"], ["Honey", "#ffd36a", "#d98a1c", "#3a2006", "#0c0601"], ["Cherry blossom", "#ffe3ec", "#ff8fb1", "#2a1a2e", "#08050a"], ["Autumn", "#ffb02e", "#b3260e", "#2a1206", "#070301"], ["Lime soda", "#e8ff6a", "#4fd14a", "#0f2a1a", "#020a05"], ["Matcha", "#d9f2b0", "#6aa84f", "#1e2a14", "#060a04"], ["Lavender field", "#e6d6ff", "#9a6ad6", "#241a3a", "#08050f"], ["Synthwave", "#ff4fd8", "#2ee6ff", "#1a0636", "#04010c"], ["Candy shop", "#fff28a", "#ff7ab8", "#3a1a4a", "#0e0414"], ["Electric", "#fffb7a", "#2f6bff", "#050a2a", "#000106"], ["Laser tag", "#6aff4a", "#ff2a5a", "#06060e", "#000000"], ["Miami", "#ff6ab8", "#2ee6c8", "#0a1a3a", "#020512"], ["Midnight", "#6a8cff", "#1e2a6b", "#070a1c", "#010205"], ["Lullaby", "#ffd6e6", "#c9a2ff", "#22182e", "#07050c"], ["Embers", "#ff8a3a", "#8a1a0a", "#160402", "#030000"], ["Rain", "#b8c9dc", "#4a5d7a", "#141a24", "#040507"], ["Candlelight", "#ffd08a", "#c25a14", "#1a0c04", "#040201"], ["Champagne", "#fff2c8", "#e2c27a", "#2a2416", "#080704"], ["Ink", "#2a2a30", "#0a0a0c", "#e8e4dc", "#b8b2a6"], ["Marble", "#ffffff", "#8c8c94", "#121214", "#030304"], ["Emerald", "#7dffc0", "#0f7a4a", "#06180f", "#010503"], ["Sapphire", "#a8c8ff", "#1a3aa8", "#060a20", "#010208"], ["Lava overload", "#ffcf4a", "#ff2a1a", "#2a0404", "#060000"], ["Popcorn", "#fff8e0", "#ffcf6a", "#3a1a08", "#0a0402"], ["Rainbow road", "#ff4a4a", "#4a7bff", "#0c0c1a", "#020205"], ["Gravity well", "#b3a6ff", "#3a2a8a", "#0a0618", "#010003"], ["Ghost", "#ffffff", "#cfd8ff", "#0c0f18", "#020305"], ["Shaken", "#ff6ad5", "#ffcf3a", "#1a0a26", "#050108"], ["Jellyfish", "#ffb3f0", "#8a6aff", "#060a1e", "#000106"], ["Hyperdrive", "#ffffff", "#3a8aff", "#02040e", "#000000"]];
   const LAMPS = [["classic", "Classic"], ["rocket", "Rocket"], ["brass", "Brass"], ["globe", "Globe"], ["minimal", "Minimal"], ["neon", "Neon"], ["hourglass", "Hourglass"], ["capsule", "Capsule"], ["tower", "Tower"], ["bottle", "Bottle"], ["teardrop", "Teardrop"], ["totem", "Totem"], ["bubbles", "Bubbles"], ["wave", "Wave"], ["diamond", "Diamond"], ["spindle", "Spindle"], ["potion", "Potion"], ["trumpet", "Trumpet"], ["chalice", "Chalice"], ["pillar", "Pillar"], ["ufo", "UFO"], ["lantern", "Lantern"], ["crownjewel", "Crown"], ["atomic", "Atomic"]];
@@ -335,6 +348,9 @@
   rails(document.getElementById("simRails"), SIMS, simTile, 2);
   document.getElementById("names").innerHTML = `<div class="rail" data-rail="-1">${LOOKS.concat(LOOKS).map(L => `<span style="--h:${L[1]};--c:${L[2]}"><i></i>${L[0]}</span>`).join("")}</div>`;
   rails(document.getElementById("lampRails"), LAMPS, lampTile, 2);
+  document.querySelectorAll("#simRails .rail").forEach(r => r.style.setProperty("--dur", "60s"));
+  document.querySelectorAll("#lampRails .rail").forEach(r => r.style.setProperty("--dur", "55s"));
+  document.querySelectorAll("#names .rail").forEach(r => r.style.setProperty("--dur", "140s"));
 
   /* ---------- clips: load when near, play only while visible ---------- */
   const vio = new IntersectionObserver(es => es.forEach(e => {
@@ -382,7 +398,7 @@
   function applyScroll() {
     const y = scrollY; if (y === lastY) return; lastY = y;
     const mid = y + innerHeight / 2;
-    if (!reduce) {
+    if (!reduce && !touch) {
       for (const L of layers) L.el.style.transform = `translate3d(0,${((L.c - mid) * L.k).toFixed(1)}px,0)`;
       for (const R of railEls) {
         const raw = (mid - R.c) * .55 * R.dir, x = ((raw % R.w) + R.w) % R.w;   // wraps seamlessly: the row is doubled
