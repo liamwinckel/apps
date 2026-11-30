@@ -105,7 +105,8 @@
   /* live lava clips from the app */
   .sim{flex:none;width:176px;aspect-ratio:220/476;border-radius:30px;overflow:hidden;position:relative;background:#0c0207;
     box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.1)}
-  .sim .pst,.sim video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .sim{background:var(--pst) center/cover no-repeat;transform:translateZ(0);isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+  .sim .pst,.sim video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:transparent}
   /* the still is always underneath; the clip fades in over it only once it has a real frame, so a tile never shows black */
   .sim video{opacity:0;transition:opacity .45s ease}
   .sim video.on{opacity:1}
@@ -382,7 +383,7 @@
     ["synthwave-glow","Synthwave",["Halo max","Vignette"]],["cosmic-drift","Cosmic",["Colour drift"]],["ink","Ink",["Inverted wax"]],
     ["embers","Ember",["Deep shadows","Low light"]],["gold-metal","Gold",["Metallic","Warm bulb"]],["biolum","Bioluminescence",["Glow","Translucent"]],
     ["blossom","Cherry blossom",["Translucent","Bright"]],["toxic-max","Toxic",["Lava max","Merging"]],["blackhole","Black hole",["Vignette","Dim"]]];
-  const simTile = S => `<div class="sim"><img class="pst" src="/assets/sims/${S[0]}.jpg" alt="" decoding="async"><video data-src="/assets/sims/${S[0]}.mp4" muted loop playsinline preload="none"></video>
+  const simTile = S => `<div class="sim" style="--pst:url(/assets/sims/${S[0]}.jpg)"><img class="pst" src="/assets/sims/${S[0]}.jpg" alt="" decoding="async"><video data-src="/assets/sims/${S[0]}.mp4" muted loop playsinline preload="none"></video>
     <div class="lab2"><b>${S[1]}</b>${S[2].map(t => `<em>${t}</em>`).join("")}</div></div>`;
   // phones: a still grid (moving rows of video make the phone decode and re-composite constantly)
   if (touch) { const g = document.getElementById("simRails"); g.className = "simgrid"; g.innerHTML = SIMS.map(simTile).join(""); }
@@ -398,8 +399,10 @@
   }, { rootMargin: "1200px 0px" }).observe(simBox);
   // a clip fades in over its still only after its first frame is actually painted
   document.querySelectorAll(".sim video").forEach(v => v.addEventListener("playing", () => {
-    const on = () => v.classList.add("on");
-    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(on); else setTimeout(on, 120);
+    if (v.classList.contains("on")) return;
+    // wait for a real painted frame, then two more frames, before showing the clip over its still
+    const on = () => requestAnimationFrame(() => requestAnimationFrame(() => { if (v.currentTime > 0) v.classList.add("on"); else setTimeout(on, 80); }));
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(on); else setTimeout(on, 150);
   }));
   document.querySelectorAll("#lampRails .rail").forEach(r => r.style.setProperty("--dur", "55s"));
   const lampBox = document.getElementById("lampRails"); lampBox.classList.add("wait");
@@ -417,7 +420,7 @@
   }), { threshold: .35 });
   document.querySelectorAll("video[data-src]").forEach(v => { v.preload = "none"; });
   // fetch each clip a little before it's needed, but only decode while it's actually on screen
-  const pre = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.src) { e.target.src = e.target.dataset.src; e.target.preload = "auto"; pre.unobserve(e.target); } }), { rootMargin: "300px 0px" });
+  const pre = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.src) { e.target.src = e.target.dataset.src; e.target.preload = "auto"; pre.unobserve(e.target); } }), { rootMargin: touch ? "900px 0px" : "300px 0px" });
   document.querySelectorAll("video[data-src]").forEach(v => pre.observe(v));
   document.querySelectorAll("video[data-src]").forEach(v => vio.observe(v));
   const sio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("play", e.isIntersecting)), { threshold: .35 });
@@ -438,7 +441,7 @@
   const idle = window.requestIdleCallback || (f => setTimeout(f, 400));
   addEventListener("load", () => idle(() => {
     document.querySelectorAll("img").forEach(i => { i.loading = "eager"; if (i.decode) i.decode().catch(() => {}); });
-    document.querySelectorAll("video[data-src]").forEach(v => { if (!v.src) { v.preload = "auto"; v.src = v.dataset.src; } });
+    if (!touch) document.querySelectorAll("video[data-src]").forEach(v => { if (!v.src) { v.preload = "auto"; v.src = v.dataset.src; } });
   }));
 
   /* ---------- reveal on scroll ---------- */
