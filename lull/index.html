@@ -105,7 +105,13 @@
   /* live lava clips from the app */
   .sim{flex:none;width:176px;aspect-ratio:220/476;border-radius:30px;overflow:hidden;position:relative;background:#0c0207;
     box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.1)}
-  .sim video{width:100%;height:100%;object-fit:cover;display:block}
+  .sim .pst,.sim video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  /* the still is always underneath; the clip fades in over it only once it has a real frame, so a tile never shows black */
+  .sim video{opacity:0;transition:opacity .45s ease}
+  .sim video.on{opacity:1}
+  #simRails{transition:opacity .5s ease}
+  #simRails.wait{opacity:0}
+  #simRails.wait .rail{animation-play-state:paused}
   .sim .lab2{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.55))}
   .sim b{display:block;font-size:14px;font-weight:650}
   .sim em{font-style:normal;display:inline-block;margin:6px 4px 0 0;padding:3px 8px;border-radius:10px;font-size:10.5px;font-weight:600;letter-spacing:.02em;background:rgba(255,255,255,.16)}
@@ -376,7 +382,7 @@
     ["synthwave-glow","Synthwave",["Halo max","Vignette"]],["cosmic-drift","Cosmic",["Colour drift"]],["ink","Ink",["Inverted wax"]],
     ["embers","Ember",["Deep shadows","Low light"]],["gold-metal","Gold",["Metallic","Warm bulb"]],["biolum","Bioluminescence",["Glow","Translucent"]],
     ["blossom","Cherry blossom",["Translucent","Bright"]],["toxic-max","Toxic",["Lava max","Merging"]],["blackhole","Black hole",["Vignette","Dim"]]];
-  const simTile = S => `<div class="sim"><video data-src="/assets/sims/${S[0]}.mp4" poster="/assets/sims/${S[0]}.jpg" muted loop playsinline preload="none"></video>
+  const simTile = S => `<div class="sim"><img class="pst" src="/assets/sims/${S[0]}.jpg" alt="" decoding="async"><video data-src="/assets/sims/${S[0]}.mp4" muted loop playsinline preload="none"></video>
     <div class="lab2"><b>${S[1]}</b>${S[2].map(t => `<em>${t}</em>`).join("")}</div></div>`;
   // phones: a still grid (moving rows of video make the phone decode and re-composite constantly)
   if (touch) { const g = document.getElementById("simRails"); g.className = "simgrid"; g.innerHTML = SIMS.map(simTile).join(""); }
@@ -384,6 +390,17 @@
   document.getElementById("names").innerHTML = `<div class="rail" data-rail="-1">${LOOKS.concat(LOOKS).map(L => `<span style="--h:${L[1]};--c:${L[2]}"><i></i>${L[0]}</span>`).join("")}</div>`;
   rails(document.getElementById("lampRails"), LAMPS, lampTile, 2);
   document.querySelectorAll("#simRails .rail").forEach(r => r.style.setProperty("--dur", "60s"));
+  // show the clip grid only once every still is downloaded and decoded, so rows don't pop in one by one
+  const simBox = document.getElementById("simRails"); simBox.classList.add("wait");
+  new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
+    Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all([...simBox.querySelectorAll("img")].map(i => (i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })).then(() => i.decode && i.decode().catch(() => {}))))])
+      .then(() => requestAnimationFrame(() => simBox.classList.remove("wait")));
+  }, { rootMargin: "1200px 0px" }).observe(simBox);
+  // a clip fades in over its still only after its first frame is actually painted
+  document.querySelectorAll(".sim video").forEach(v => v.addEventListener("playing", () => {
+    const on = () => v.classList.add("on");
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(on); else setTimeout(on, 120);
+  }));
   document.querySelectorAll("#lampRails .rail").forEach(r => r.style.setProperty("--dur", "55s"));
   const lampBox = document.getElementById("lampRails"); lampBox.classList.add("wait");
   new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
