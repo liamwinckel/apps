@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en" data-style="paper">
+<html lang="en" data-style="board">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stamped: keep the places that keep you</title>
-<meta name="description" content="Stamped is a passport for your life on the road. Every place you go becomes a one-of-a-kind ink stamp, with a line in your own words, on a globe that fills in as you go. Six styles. Coming soon to iPhone.">
+<meta name="description" content="Stamped is a passport for your life on the road. Every place you go becomes a one-of-a-kind ink stamp, with a line in your own words, on a globe that fills in as you go. Eleven themes. Coming soon to iPhone.">
 <meta property="og:title" content="Stamped: keep the places that keep you">
 <meta property="og:description" content="Every place you go becomes a one-of-a-kind ink stamp, with a line in your own words.">
 <meta property="og:image" content="https://app.liamwinckel.com/assets/stamped/icon-512.png">
-<meta name="theme-color" content="#F6F1E7">
+<meta name="theme-color" content="#0A1120">
 <link rel="icon" href="/assets/stamped/icon.png"><link rel="apple-touch-icon" href="/assets/stamped/icon.png">
 <link rel="preload" href="/assets/stamped/fonts/DMSerifDisplay.woff" as="font" type="font/woff" crossorigin>
 <style>
@@ -22,15 +22,24 @@
 @font-face{font-family:"Special Elite";src:url(/assets/stamped/fonts/SpecialElite.woff) format("woff");font-display:swap}
 @font-face{font-family:"DM Mono";src:url(/assets/stamped/fonts/DMMono-Regular.woff) format("woff");font-display:swap}
 @font-face{font-family:"DM Mono";font-weight:500;src:url(/assets/stamped/fonts/DMMono-Medium.woff) format("woff");font-display:swap}
-@font-face{font-family:"Sora";font-weight:100 800;src:url(/assets/stamped/fonts/Sora.woff) format("woff");font-display:swap}
+@font-face{font-family:"Pacifico";src:url(/assets/stamped/fonts/Pacifico.woff) format("woff");font-display:swap}
+@font-face{font-family:"Silkscreen";src:url(/assets/stamped/fonts/Silkscreen-Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:"Silkscreen";font-weight:700;src:url(/assets/stamped/fonts/Silkscreen-Bold.woff) format("woff");font-display:swap}
+@font-face{font-family:"IM Fell English";src:url(/assets/stamped/fonts/IMFellEnglish.woff) format("woff");font-display:swap}
+@font-face{font-family:"IM Fell English";font-style:italic;src:url(/assets/stamped/fonts/IMFellEnglish-Italic.woff) format("woff");font-display:swap}
 
-/* the six styles from the app; each re-skins the whole page */
-html[data-style=paper]{--bg:#F6F1E7;--ink:#0F2A5C;--muted:rgba(15,42,92,.62);--acc:#B7791F;--paper:#FFFDF8;--pink:#0F2A5C;--pmuted:#6B7488;--line:#E6DCC8;--head:"DM Serif Display",Georgia,serif;--hw:400;--mono:"Courier Prime",monospace;--r:14px;--btn:#0F2A5C;--btnInk:#FFFDF8;--cover:#0F2A5C;--coverInk:#E9A92B;--shadow:0 24px 60px rgba(60,45,20,.18);--tex:none}
-html[data-style=mono]{--bg:#FFFFFF;--ink:#111;--muted:rgba(17,17,17,.55);--acc:#B7791F;--paper:#FAFAF8;--pink:#111;--pmuted:#6E6E6E;--line:#E4E4E0;--head:"Bricolage Grotesque",system-ui,sans-serif;--hw:800;--mono:"Space Mono",monospace;--r:6px;--btn:#111;--btnInk:#fff;--cover:#111;--coverInk:#F2F2EE;--shadow:0 20px 50px rgba(0,0,0,.12);--tex:none}
-html[data-style=scrap]{--bg:#E3D3B4;--ink:#2E2418;--muted:rgba(46,36,24,.68);--acc:#B5452E;--paper:#FFFBF2;--pink:#2E2418;--pmuted:#7A6A55;--line:#DCCBAA;--head:"Caveat",cursive;--hw:700;--mono:"Special Elite",monospace;--r:6px;--btn:#D9583B;--btnInk:#FFF8EE;--cover:#9C4A32;--coverInk:#F5E6C8;--shadow:0 20px 50px rgba(70,45,15,.28);--tex:radial-gradient(rgba(120,90,40,.10) 1px,transparent 1.2px) 0 0/7px 7px}
-html[data-style=board]{--bg:#0A1120;--ink:#F4EBDC;--muted:rgba(244,235,220,.62);--acc:#E9A92B;--paper:#121B33;--pink:#F4EBDC;--pmuted:#8E98B3;--line:#26355C;--head:"Space Mono",monospace;--hw:700;--mono:"Space Mono",monospace;--r:14px;--btn:#E9A92B;--btnInk:#0A1120;--cover:#16213D;--coverInk:#E9A92B;--shadow:0 26px 70px rgba(0,0,0,.5);--tex:none}
-html[data-style=bento]{--bg:#EEF1F8;--ink:#0F2A5C;--muted:rgba(15,42,92,.6);--acc:#6C5CE7;--paper:#FFFFFF;--pink:#0F2A5C;--pmuted:#66708A;--line:#E2E6F0;--head:"Bricolage Grotesque",system-ui,sans-serif;--hw:800;--mono:"DM Mono",monospace;--r:28px;--btn:#6C5CE7;--btnInk:#fff;--cover:#6C5CE7;--coverInk:#fff;--shadow:0 22px 50px rgba(40,50,90,.14);--tex:none}
-html[data-style=classic]{--bg:#0F2A5C;--ink:#FFFFFF;--muted:#C9D6EE;--acc:#E9A92B;--paper:#F3F6FB;--pink:#0F2A5C;--pmuted:#5B6B85;--line:#DCE5F3;--head:"Sora",system-ui,sans-serif;--hw:600;--mono:"Courier Prime",monospace;--r:22px;--btn:#E9A92B;--btnInk:#0F2A5C;--cover:#16336E;--coverInk:#E9A92B;--shadow:0 26px 70px rgba(0,0,0,.38);--tex:none}
+/* the eleven themes from the app; each re-skins the whole page */
+html[data-style=board]{--bg:#0A1120;--ink:#F4EBDC;--muted:rgba(244,235,220,.6);--acc:#E9A92B;--paper:#121B33;--pink:#F4EBDC;--pmuted:#8E98B3;--line:#26355C;--head:"Space Mono",monospace;--hw:700;--mono:"Space Mono",monospace;--r:14px;--btn:#E9A92B;--btnInk:#0A1120;--cover:#16213D;--coverInk:#E9A92B;--shadow:0 16px 40px rgba(0,0,0,.55);--tex:none}
+html[data-style=paper]{--bg:#F6F1E7;--ink:#0F2A5C;--muted:rgba(15,42,92,.62);--acc:#B7791F;--paper:#FFFDF8;--pink:#0F2A5C;--pmuted:#6B7488;--line:#E6DCC8;--head:"DM Serif Display",serif;--hw:400;--mono:"Courier Prime",monospace;--r:12px;--btn:#0F2A5C;--btnInk:#FFFDF8;--cover:#0F2A5C;--coverInk:#E9A92B;--shadow:0 14px 30px rgba(60,45,20,.2);--tex:none}
+html[data-style=coq]{--bg:#F7DDE2;--ink:#8E2440;--muted:rgba(142,36,64,.62);--acc:#D6587A;--paper:#FFF8F9;--pink:#8E2440;--pmuted:#B06A7E;--line:#F2CCD6;--head:"DM Serif Display",serif;--hw:400;--mono:"Courier Prime",monospace;--r:22px;--btn:#E8798F;--btnInk:#FFFFFF;--cover:#E8798F;--coverInk:#FFF5F7;--shadow:0 14px 30px rgba(184,50,75,.18);--tex:repeating-linear-gradient(90deg,rgba(232,121,143,.10) 0 22px,transparent 22px 44px)}
+html[data-style=film]{--bg:#16121F;--ink:#EDE7F6;--muted:rgba(237,231,246,.6);--acc:#FF8A3D;--paper:#1E1828;--pink:#EDE7F6;--pmuted:#9C93AE;--line:#352B45;--head:"Bricolage Grotesque",sans-serif;--hw:800;--mono:"Space Mono",monospace;--r:8px;--btn:#C9B6FF;--btnInk:#16121F;--cover:#2A2238;--coverInk:#FF8A3D;--shadow:0 16px 40px rgba(0,0,0,.6);--tex:radial-gradient(120% 60% at 50% 0%,rgba(255,138,61,.10),transparent 60%)}
+html[data-style=mono]{--bg:#FFFFFF;--ink:#111111;--muted:rgba(17,17,17,.55);--acc:#B7791F;--paper:#FAFAF8;--pink:#111111;--pmuted:#6E6E6E;--line:#E4E4E0;--head:"Bricolage Grotesque",sans-serif;--hw:800;--mono:"Space Mono",monospace;--r:6px;--btn:#111111;--btnInk:#FFFFFF;--cover:#111111;--coverInk:#F2F2EE;--shadow:0 12px 28px rgba(0,0,0,.14);--tex:none}
+html[data-style=matcha]{--bg:#E7ECDD;--ink:#3F5A3A;--muted:rgba(63,90,58,.65);--acc:#6E8B4E;--paper:#FBFAF4;--pink:#3F5A3A;--pmuted:#7C8A72;--line:#DCE3CF;--head:"DM Serif Display",serif;--hw:400;--mono:"DM Mono",monospace;--r:22px;--btn:#3F5A3A;--btnInk:#FBFAF4;--cover:#6E8B4E;--coverInk:#F3F1E2;--shadow:0 14px 30px rgba(63,90,58,.14);--tex:none}
+html[data-style=riviera]{--bg:#F4F8FC;--ink:#0E3D73;--muted:rgba(14,61,115,.6);--acc:#1F5FA8;--paper:#FFFDF6;--pink:#0E3D73;--pmuted:#5E7A9A;--line:#D3E2F1;--head:"Pacifico",cursive;--hw:400;--mono:"Courier Prime",monospace;--r:14px;--btn:#1F5FA8;--btnInk:#FFFFFF;--cover:#1F5FA8;--coverInk:#FFE27A;--shadow:0 14px 30px rgba(14,61,115,.16);--tex:none}
+html[data-style=scrap]{--bg:#E3D3B4;--ink:#2E2418;--muted:rgba(46,36,24,.66);--acc:#B5452E;--paper:#FFFBF2;--pink:#2E2418;--pmuted:#7A6A55;--line:#DCCBAA;--head:"Caveat",cursive;--hw:700;--mono:"Special Elite",monospace;--r:6px;--btn:#D9583B;--btnInk:#FFF8EE;--cover:#9C4A32;--coverInk:#F5E6C8;--shadow:0 12px 26px rgba(70,45,15,.3);--tex:radial-gradient(rgba(120,90,40,.10) 1px,transparent 1.2px) 0 0/7px 7px}
+html[data-style=arcade]{--bg:#07060F;--ink:#E8F9FF;--muted:rgba(232,249,255,.6);--acc:#3EF0FF;--paper:#0E0C1C;--pink:#E8F9FF;--pmuted:#8C87B8;--line:#2C2652;--head:"Silkscreen",monospace;--hw:700;--mono:"Silkscreen",monospace;--r:4px;--btn:#FF3EA5;--btnInk:#07060F;--cover:#141127;--coverInk:#FF3EA5;--shadow:0 0 0 2px #2C2652,0 16px 40px rgba(0,0,0,.6);--tex:linear-gradient(rgba(62,240,255,.05) 1px,transparent 1px) 0 0/100% 4px}
+html[data-style=atlas]{--bg:#E8DCC2;--ink:#3B2A1A;--muted:rgba(59,42,26,.66);--acc:#8F3B1D;--paper:#F4EAD3;--pink:#3B2A1A;--pmuted:#7A6448;--line:#D4C29C;--head:"IM Fell English",serif;--hw:400;--mono:"IM Fell English",serif;--r:4px;--btn:#8F3B1D;--btnInk:#F4EAD3;--cover:#4A3522;--coverInk:#D9B56A;--shadow:0 14px 30px rgba(70,45,15,.28);--tex:radial-gradient(rgba(90,60,30,.08) 1px,transparent 1.3px) 0 0/6px 6px}
+html[data-style=bento]{--bg:#EEF1F8;--ink:#0F2A5C;--muted:rgba(15,42,92,.6);--acc:#6C5CE7;--paper:#FFFFFF;--pink:#0F2A5C;--pmuted:#66708A;--line:#E2E6F0;--head:"Bricolage Grotesque",sans-serif;--hw:800;--mono:"DM Mono",monospace;--r:28px;--btn:#6C5CE7;--btnInk:#FFFFFF;--cover:#6C5CE7;--coverInk:#FFFFFF;--shadow:0 14px 30px rgba(40,50,90,.16);--tex:none}
 :root{--ease:cubic-bezier(.2,.85,.2,1);--spring:cubic-bezier(.3,1.5,.5,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-x:clip;transition:background-color .6s var(--ease),color .6s}
@@ -46,7 +55,11 @@ html[data-style=board] h1,html[data-style=board] h2{letter-spacing:-.04em;text-t
 html[data-style=scrap] h1,html[data-style=scrap] h2{letter-spacing:0;line-height:.92}
 html[data-style=mono] h1,html[data-style=mono] h2,html[data-style=bento] h1,html[data-style=bento] h2{letter-spacing:-.045em}
 h2{font-size:clamp(42px,6vw,80px);margin:12px 0 18px}
-html[data-style=board] h2{font-size:clamp(34px,4.8vw,64px)}
+html[data-style=board] h2,html[data-style=arcade] h2{font-size:clamp(30px,4.4vw,58px)}
+html[data-style=arcade] h1,html[data-style=arcade] h2{text-transform:uppercase;letter-spacing:0;line-height:1.05}
+html[data-style=riviera] h1,html[data-style=riviera] h2{letter-spacing:0;line-height:1.15;font-size:clamp(36px,5vw,66px)}
+html[data-style=atlas] h1,html[data-style=atlas] h2,html[data-style=film] h1,html[data-style=film] h2{letter-spacing:-.01em}
+html[data-style=atlas] h2 em,html[data-style=matcha] h2 em,html[data-style=paper] h2 em,html[data-style=coq] h2 em{font-style:italic}
 h2 em,h1 em{font-style:normal;color:var(--acc)}
 .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:31em;margin:0}
 .center{text-align:center}.center .lead{margin:0 auto}
@@ -65,8 +78,9 @@ section{position:relative}
 .back img{width:28px;height:28px;border-radius:8px}
 .dock{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:99px;
   background:var(--paper);color:var(--pink);box-shadow:0 14px 40px rgba(0,0,0,.2),inset 0 0 0 1px var(--line)}
+.dock #dockBtns{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);scroll-behavior:smooth;overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 150px);padding:3px}.dock #dockBtns::-webkit-scrollbar{display:none}
 .dock .dl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pmuted);margin-right:6px;white-space:nowrap;min-width:10.5em}
-.dock button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;box-shadow:inset 0 0 0 1.5px rgba(127,127,127,.35);transition:transform .3s var(--spring),box-shadow .3s}
+.dock button{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;box-shadow:inset 0 0 0 1.5px rgba(127,127,127,.35);transition:transform .3s var(--spring),box-shadow .3s}
 .dock button[aria-pressed=true]{transform:scale(1.12);box-shadow:0 0 0 2.5px var(--acc)}
 
 /* ============ hero ============ */
@@ -83,7 +97,8 @@ section{position:relative}
 .logo img{border-radius:23%;box-shadow:0 26px 50px rgba(0,0,0,.25)}
 .hcopy h1{font-size:clamp(48px,8.2vw,112px)}
 html[data-style=scrap] .hcopy h1{font-size:clamp(62px,10vw,140px)}
-html[data-style=board] .hcopy h1{font-size:clamp(36px,6.4vw,88px)}
+html[data-style=board] .hcopy h1,html[data-style=arcade] .hcopy h1{font-size:clamp(32px,6vw,84px)}
+html[data-style=riviera] .hcopy h1{font-size:clamp(40px,6.6vw,92px)}
 .hcopy p{margin:20px auto 0;max-width:27em;color:var(--muted);font-size:clamp(17px,2vw,21px)}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 
@@ -93,7 +108,7 @@ html[data-style=board] .hcopy h1{font-size:clamp(36px,6.4vw,88px)}
 .why .big span{opacity:.22;transition:opacity .5s}
 .why .big span.on{opacity:1}
 .why .big span.hl{color:var(--acc)}
-html[data-style=board] .why .big{text-transform:uppercase;font-size:clamp(24px,3.4vw,44px)}
+html[data-style=arcade] .why .big,html[data-style=board] .why .big{text-transform:uppercase;font-size:clamp(24px,3.4vw,44px)}
 
 /* ============ stamp it ============ */
 .gen{padding:100px 0}
@@ -135,7 +150,7 @@ html[data-style=board] .why .big{text-transform:uppercase;font-size:clamp(24px,3
 .genfoot b{color:var(--ink)}
 
 /* ============ six styles ============ */
-#styles{height:520vh}
+#styles{height:880vh}
 #styles .stage{display:flex;flex-direction:column;justify-content:center}
 .shead{text-align:center;padding:0 20px}
 .shead h2{font-size:clamp(36px,5vw,66px);margin:8px 0 0}
@@ -221,7 +236,7 @@ html[data-style=board] .why .big{text-transform:uppercase;font-size:clamp(24px,3
 .ngrid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:50px}
 .tile{position:relative;border-radius:var(--r);padding:24px;overflow:hidden;box-shadow:var(--shadow);min-height:250px;display:flex;flex-direction:column}
 .tile h3{font-size:clamp(24px,2.6vw,32px);margin:auto 0 6px;line-height:1.08;padding-top:18px}
-html[data-style=board] .tile h3{font-size:20px;text-transform:uppercase}
+html[data-style=arcade] .tile h3,html[data-style=board] .tile h3{font-size:20px;text-transform:uppercase}
 .tile p{margin:0;color:var(--pmuted);font-size:15px}
 .t-arr{grid-column:span 7}.t-trips{grid-column:span 5}.t-w{grid-column:span 12}.t-share{grid-column:span 6}.t-safe{grid-column:span 6}
 .banner{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:20px;background:rgba(245,245,247,.97);color:#111;box-shadow:0 14px 34px rgba(0,0,0,.18);max-width:420px;transform:translateY(-140%);opacity:0;transition:transform .6s var(--spring),opacity .3s}
@@ -300,7 +315,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   .pgrid,.plist{grid-template-columns:1fr}
   .pass{grid-template-columns:1fr}.pass .main{border-radius:var(--r) var(--r) 0 0}.pass .stub{border-radius:0 0 var(--r) var(--r);border-left:0;border-top:2px dashed var(--line)}
   .info{grid-template-columns:1fr 1fr}
-  .dock .dl{display:none}
+  .dock #dockBtns{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);scroll-behavior:smooth;overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 150px);padding:3px}.dock #dockBtns::-webkit-scrollbar{display:none}
+.dock .dl{display:none}
   .gen,.year,.native,.plus{padding:80px 0}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
@@ -310,7 +326,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="inkdefs"></defs></svg>
 
 <div class="top"><a class="back" href="/"><img src="/assets/stamped/icon.png" alt="">All apps</a></div>
-<div class="dock" role="group" aria-label="Choose a style"><span class="dl" id="dockLabel">Quiet paper</span><span id="dockBtns" style="display:flex;gap:6px"></span></div>
+<div class="dock" role="group" aria-label="Choose a style"><span class="dl" id="dockLabel">Departures</span><span id="dockBtns" style="display:flex;gap:6px"></span></div>
 
 <!-- hero -->
 <section id="hero"><div class="stage">
@@ -349,9 +365,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 
 <!-- six styles -->
 <section id="styles"><div class="stage">
-  <div class="shead"><div class="eyebrow">Make it yours</div><h2>Six ways to <em>keep it.</em></h2></div>
+  <div class="shead"><div class="eyebrow">Make it yours · 11 themes</div><h2>Eleven ways to <em>keep it.</em></h2><p class="lead" style="margin:10px auto 0;font-size:16px">Each theme has its own home, passport book, inks and globe. Switch with one tap from the header.</p></div>
   <div class="deck" id="deck"></div>
-  <div class="slabel"><b id="sName">Quiet paper</b><span id="sBlurb"></span><div class="sdots" id="sdots"></div></div>
+  <div class="slabel"><b id="sName">Departures</b><span id="sBlurb"></span><div class="sdots" id="sdots"></div></div>
 </div></section>
 
 <!-- globe -->
@@ -397,7 +413,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
       <h3>It notices when you arrive.</h3><p>Open Stamped somewhere new and it offers to stamp it, once per place, never at home. Location is only used after you allow it.</p></div>
     <div class="tile paper t-trips reveal" id="tTrips">
       <div class="trips" id="trips"></div>
-      <h3>It finds trips in your photos.</h3><p>Stamped looks at where and when your photos were taken, right on your iPhone, and suggests the trips you forgot to stamp.</p></div>
+      <h3>It finds trips in your photos.</h3><p>Stamped looks at where and when your photos were taken, right on your iPhone, and suggests the trips you forgot to stamp, skipping anywhere near home.</p></div>
     <div class="tile paper t-w reveal">
       <div class="widgets" id="wds"></div>
       <h3>Your Home Screen, stamped.</h3><p>Passport, Next Trip with a sun that rises as the day gets closer, Your World, and On This Day. Some on the Lock Screen and in StandBy too.</p></div>
@@ -418,7 +434,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     <div class="paper reveal"><b>Search your whole photo library</b><p>Find every trip in your photos, not just the past year.</p></div>
     <div class="paper reveal"><b>More passports</b><p>Keep separate books for trips, people or years.</p></div>
     <div class="paper reveal"><b>Shared passports</b><p>Fill a book together with friends and family.</p></div>
-    <div class="paper reveal"><b>Every stamp style and cover</b><p>Vintage Post, Golden Hour Night and custom cover logos.</p></div>
+    <div class="paper reveal"><b>Every theme</b><p>Departures and Quiet paper are free. Plus unlocks Coquette, Film, Matcha, Riviera, Arcade, Atlas and the rest, each with its own home, passport book, inks and globe. Try any of them live first.</p></div>
   </div>
   <p class="fine">Prices in US dollars; the App Store shows your local price. Yearly starts with a free week for new subscribers and renews until you cancel in Settings › your name › Subscriptions.</p>
 </div></section>
@@ -452,23 +468,23 @@ const narrow = () => innerWidth < 900;
 
 /* ---------- the six styles ---------- */
 const STYLES = {
-  paper:   { name: "Quiet paper", blurb: "Cream paper, navy ink, gold edges.", stamps: "classic", bg: "#F6F1E7", chip: ["#F6F1E7", "#0F2A5C"], glyph: "Aa" },
-  mono:    { name: "Swiss mono", blurb: "Black, white and one big number.", stamps: "classic", bg: "#FFFFFF", chip: ["#FFFFFF", "#111111"], glyph: "14" },
-  scrap:   { name: "Scrapbook", blurb: "Kraft paper, tape and handwriting.", stamps: "vintage", bg: "#E3D3B4", chip: ["#E3D3B4", "#B5452E"], glyph: "✂" },
-  board:   { name: "Departures", blurb: "Your trips on a flip-board at the gate.", stamps: "night", bg: "#0A1120", chip: ["#0A1120", "#E9A92B"], glyph: "✈" },
-  bento:   { name: "Bento", blurb: "Bright tiles you can move around.", stamps: "classic", bg: "#EEF1F8", chip: ["#EEF1F8", "#6C5CE7"], glyph: "▦" },
-  classic: { name: "Classic passport", blurb: "Navy cover, inky stamps, the original.", stamps: "classic", bg: "#0F2A5C", chip: ["#0F2A5C", "#E9A92B"], glyph: "✦" }
+  board:   { name: "Departures", blurb: "Your trips on a flip-board at the gate. Where Stamped starts.", stamps: "night", glyph: "✈" },
+  paper:   { name: "Quiet paper", blurb: "Cream paper, navy ink, gold edges. One stamp at a time.", stamps: "classic", glyph: "Aa" },
+  coq:     { name: "Coquette", blurb: "Pink stripes, bows and the places you've fallen for.", stamps: "coq", glyph: "♡" },
+  film:    { name: "Film", blurb: "Camera roll to passport, with grain and light leaks.", stamps: "film", glyph: "◐" },
+  mono:    { name: "Swiss mono", blurb: "Black, white and one big number.", stamps: "mono", glyph: "6" },
+  matcha:  { name: "Matcha", blurb: "Slow travel, soft memories, sage and cream.", stamps: "matcha", glyph: "❀" },
+  riviera: { name: "Riviera", blurb: "Striped awnings and postcards from everywhere.", stamps: "riviera", glyph: "≈" },
+  scrap:   { name: "Scrapbook", blurb: "Kraft paper, tape and handwriting you can rearrange.", stamps: "vintage", glyph: "✂" },
+  arcade:  { name: "Arcade", blurb: "Player one: countries unlocked, achievements, hi-score.", stamps: "arcade", glyph: "★" },
+  atlas:   { name: "Atlas", blurb: "An old explorer's atlas with every expedition logged.", stamps: "atlas", glyph: "✦" },
+  bento:   { name: "Bento", blurb: "Bright tiles you can move around.", stamps: "classic", glyph: "▦" }
 };
+const TV = {"board": ["#0A1120", "#E9A92B"], "paper": ["#F6F1E7", "#B7791F"], "coq": ["#F7DDE2", "#D6587A"], "film": ["#16121F", "#FF8A3D"], "mono": ["#FFFFFF", "#B7791F"], "matcha": ["#E7ECDD", "#6E8B4E"], "riviera": ["#F4F8FC", "#1F5FA8"], "scrap": ["#E3D3B4", "#B5452E"], "arcade": ["#07060F", "#3EF0FF"], "atlas": ["#E8DCC2", "#8F3B1D"], "bento": ["#EEF1F8", "#6C5CE7"]};
+for (const k in STYLES) { STYLES[k].bg = TV[k][0]; STYLES[k].chip = TV[k]; }
 const KEYS = Object.keys(STYLES);
 // map palettes, straight from the app
-const GT = {
-  paper: { bg: ["#F6F1E7", "#E9DFCC"], star: "rgba(15,42,92,.22)", glow: "rgba(233,169,43,.28)", sea: ["#CFE0EE", "#A9C6DE", "#86A9C9"], grat: "rgba(15,42,92,.12)", land: ["#FBF3E2", "#F4E6CC", "#EFE9D6", "#F7EBD3", "#EEE3C9", "#F3E2C6", "#F8EEDB"], border: "rgba(15,42,92,.35)", visited: "#0F2A5C", visitedEdge: "#E9A92B", route: "#B7791F", ink: "#0F2A5C", acc: "#B7791F" },
-  mono: { bg: ["#FFFFFF", "#EDEDEA"], star: "rgba(0,0,0,.14)", glow: "rgba(0,0,0,.07)", sea: ["#F4F4F2", "#E6E6E2", "#D8D8D3"], grat: "rgba(0,0,0,.08)", land: ["#FFFFFF", "#FAFAF8", "#F7F7F4", "#FFFFFF", "#FAFAF8", "#F7F7F4", "#FFFFFF"], border: "rgba(17,17,17,.55)", visited: "#E9A92B", visitedEdge: "#111111", route: "#111111", ink: "#111111", acc: "#B7791F" },
-  scrap: { bg: ["#E3D3B4", "#CDB68E"], star: "rgba(90,60,20,.2)", glow: "rgba(255,240,200,.45)", sea: ["#BFD9D2", "#93BDB4", "#6F9E96"], grat: "rgba(70,45,15,.12)", land: ["#F6E7C8", "#F2D6B8", "#E3E3BE", "#F4DFB2", "#E9D4BC", "#F0CFC0", "#F7E9CF"], border: "rgba(255,251,242,.95)", visited: "#D9583B", visitedEdge: "#8F3018", route: "#8F3018", ink: "#2E2418", acc: "#B5452E" },
-  board: { bg: ["#0F1A33", "#03060D"], star: "rgba(244,235,220,.7)", glow: "rgba(233,169,43,.25)", sea: ["#16213D", "#101932", "#0A1120"], grat: "rgba(233,169,43,.12)", land: ["#24314F", "#27355A", "#223050", "#2A3758", "#25324F", "#283656", "#23304E"], border: "rgba(10,17,32,.9)", visited: "#E9A92B", visitedEdge: "#8A6512", route: "#F4EBDC", ink: "#F4EBDC", acc: "#E9A92B" },
-  bento: { bg: ["#EEF1F8", "#D9DFF0"], star: "rgba(108,92,231,.22)", glow: "rgba(108,92,231,.25)", sea: ["#B9D4FB", "#9CC3F2", "#7AAAE8"], grat: "rgba(255,255,255,.35)", land: ["#FFFFFF", "#FDF3E0", "#E8F6EC", "#FCE8EE", "#EEE9FF", "#FFF6D6", "#E6F1FF"], border: "rgba(156,195,242,.9)", visited: "#6C5CE7", visitedEdge: "#3E2FB8", route: "#3E2FB8", ink: "#0F2A5C", acc: "#6C5CE7" },
-  classic: { bg: ["#123068", "#06152F"], star: "rgba(255,255,255,.6)", glow: "rgba(120,190,255,.35)", sea: ["#8FD3F0", "#3D93CC", "#215F9A"], grat: "rgba(255,255,255,.18)", land: ["#F7D9A6", "#F5B9A0", "#C7E3B0", "#F3E39E", "#BFD8F2", "#E5C4E3", "#F8CDBB"], border: "rgba(255,255,255,.85)", visited: "#FFD36E", visitedEdge: "#D08A12", route: "#FFFFFF", ink: "#FFFFFF", acc: "#E9A92B" }
-};
+const GT = {"board": {"bg": ["#0A1120", "#03060D"], "star": "rgba(244,235,220,.6)", "glow": "rgba(233,169,43,.25)", "sea": ["#16213D", "#101932", "#0A1120"], "grat": "rgba(233,169,43,.12)", "land": ["#24314F", "#27355A", "#223050", "#2A3758", "#25324F", "#283656", "#23304E"], "border": "rgba(10,17,32,.9)", "visited": "#E9A92B", "visitedEdge": "#8A6512", "ink": "#F4EBDC", "acc": "#E9A92B", "route": "#E9A92B"}, "paper": {"bg": ["#F6F1E7", "#E9DFCC"], "star": "rgba(15,42,92,.18)", "glow": "rgba(233,169,43,.25)", "sea": ["#CFE0EE", "#A9C6DE", "#86A9C9"], "grat": "rgba(15,42,92,.12)", "land": ["#FBF3E2", "#F4E6CC", "#EFE9D6", "#F7EBD3", "#EEE3C9", "#F3E2C6", "#F8EEDB"], "border": "rgba(15,42,92,.35)", "visited": "#0F2A5C", "visitedEdge": "#E9A92B", "ink": "#0F2A5C", "acc": "#B7791F", "route": "#B7791F"}, "coq": {"bg": ["#FBE3E8", "#F3C4CF"], "star": "rgba(232,121,143,.35)", "glow": "rgba(255,255,255,.5)", "sea": ["#FCE7EC", "#F6C9D4", "#EFAFC0"], "grat": "rgba(184,50,75,.1)", "land": ["#FFFFFF", "#FFF5F7", "#FDF0F3", "#FFF8EE", "#FFF2F6", "#FFFAFB", "#FCEFF2"], "border": "rgba(232,121,143,.55)", "visited": "#E8798F", "visitedEdge": "#B8324B", "ink": "#8E2440", "acc": "#D6587A", "route": "#D6587A"}, "film": {"bg": ["#1E1828", "#0B0910"], "star": "rgba(255,183,107,.5)", "glow": "rgba(255,138,61,.3)", "sea": ["#3A2E55", "#2A2238", "#1E1828"], "grat": "rgba(201,182,255,.1)", "land": ["#5A4A7A", "#6B4E6E", "#4E4A72", "#7A5468", "#59507E", "#644A6E", "#4F4570"], "border": "rgba(22,18,31,.9)", "visited": "#FF8A3D", "visitedEdge": "#A9471A", "ink": "#EDE7F6", "acc": "#FF8A3D", "route": "#FF8A3D"}, "mono": {"bg": ["#FFFFFF", "#EDEDEA"], "star": "rgba(0,0,0,.12)", "glow": "rgba(0,0,0,.06)", "sea": ["#F4F4F2", "#E6E6E2", "#D8D8D3"], "grat": "rgba(0,0,0,.08)", "land": ["#FFFFFF", "#FAFAF8", "#F7F7F4", "#FFFFFF", "#FAFAF8", "#F7F7F4", "#FFFFFF"], "border": "rgba(17,17,17,.55)", "visited": "#E9A92B", "visitedEdge": "#111111", "ink": "#111111", "acc": "#B7791F", "route": "#B7791F"}, "matcha": {"bg": ["#E7ECDD", "#CBD6B8"], "star": "rgba(63,90,58,.2)", "glow": "rgba(255,255,255,.45)", "sea": ["#DCE8E0", "#BBD2C4", "#9DBBA9"], "grat": "rgba(63,90,58,.1)", "land": ["#FBFAF4", "#F2F1E4", "#EEF2E3", "#F6F3E6", "#F0F0E0", "#F8F6EC", "#EDEFE0"], "border": "rgba(143,174,107,.6)", "visited": "#8FAE6B", "visitedEdge": "#3F5A3A", "ink": "#3F5A3A", "acc": "#6E8B4E", "route": "#6E8B4E"}, "riviera": {"bg": ["#F4F8FC", "#D6E6F6"], "star": "rgba(31,95,168,.2)", "glow": "rgba(255,255,255,.5)", "sea": ["#7CC3EC", "#3E93D1", "#1F5FA8"], "grat": "rgba(255,255,255,.3)", "land": ["#FFFDF6", "#FFF6D9", "#F6F1E4", "#FFF9E6", "#FBF3DF", "#FFFDF0", "#F8F2E2"], "border": "rgba(31,95,168,.45)", "visited": "#F2C230", "visitedEdge": "#A07A00", "ink": "#0E3D73", "acc": "#1F5FA8", "route": "#1F5FA8"}, "scrap": {"bg": ["#E3D3B4", "#CDB68E"], "star": "rgba(90,60,20,.18)", "glow": "rgba(255,240,200,.4)", "sea": ["#BFD9D2", "#93BDB4", "#6F9E96"], "grat": "rgba(70,45,15,.12)", "land": ["#F6E7C8", "#F2D6B8", "#E3E3BE", "#F4DFB2", "#E9D4BC", "#F0CFC0", "#F7E9CF"], "border": "rgba(255,251,242,.95)", "visited": "#D9583B", "visitedEdge": "#8F3018", "ink": "#2E2418", "acc": "#B5452E", "route": "#B5452E"}, "arcade": {"bg": ["#0E0C1C", "#030208"], "star": "rgba(62,240,255,.7)", "glow": "rgba(255,62,165,.45)", "sea": ["#141127", "#0E0C1C", "#07060F"], "grat": "rgba(62,240,255,.18)", "land": ["#1C1835", "#221D40", "#1A1632", "#26204A", "#1E1A3A", "#231E44", "#191530"], "border": "rgba(62,240,255,.55)", "visited": "#FF3EA5", "visitedEdge": "#FFE53E", "ink": "#E8F9FF", "acc": "#3EF0FF", "route": "#3EF0FF"}, "atlas": {"bg": ["#E8DCC2", "#CDB68E"], "star": "rgba(90,60,25,.2)", "glow": "rgba(255,240,200,.4)", "sea": ["#E2D6B8", "#D2C29C", "#BFAA80"], "grat": "rgba(90,60,25,.18)", "land": ["#F4EAD3", "#EFE2C4", "#F1E5CA", "#ECDDBC", "#F3E6CC", "#EEDFC0", "#F5EBD6"], "border": "rgba(140,110,62,.65)", "visited": "#B5653B", "visitedEdge": "#8F3B1D", "ink": "#3B2A1A", "acc": "#8F3B1D", "route": "#8F3B1D"}, "bento": {"bg": ["#EEF1F8", "#D9DFF0"], "star": "rgba(108,92,231,.18)", "glow": "rgba(108,92,231,.25)", "sea": ["#B9D4FB", "#9CC3F2", "#7AAAE8"], "grat": "rgba(255,255,255,.35)", "land": ["#FFFFFF", "#FDF3E0", "#E8F6EC", "#FCE8EE", "#EEE9FF", "#FFF6D6", "#E6F1FF"], "border": "rgba(156,195,242,.9)", "visited": "#6C5CE7", "visitedEdge": "#3E2FB8", "ink": "#0F2A5C", "acc": "#6C5CE7", "route": "#6C5CE7"}};
 let style = "", DATA = null, pickedAt = 0;
 const listeners = [];
 function setStyle(k) {
@@ -477,6 +493,7 @@ function setStyle(k) {
   document.querySelector("meta[name=theme-color]").content = STYLES[k].bg;
   $("#dockLabel").textContent = STYLES[k].name;
   document.querySelectorAll("[data-sty]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sty === k));
+  const db = $("#dockBtns"), on = db.querySelector(`[data-sty="${k}"]`); if (on && db.scrollWidth > db.clientWidth) db.scrollLeft = on.offsetLeft - db.clientWidth / 2 + 17;
   const g = GT[k], gs = $("#gstage").style;
   gs.setProperty("--gbg0", g.bg[0]); gs.setProperty("--gbg1", g.bg[1]); gs.setProperty("--gink", g.ink); gs.setProperty("--gacc", g.acc);
   gs.setProperty("--gvis", g.visited); gs.setProperty("--gedge", g.visitedEdge);
@@ -605,7 +622,7 @@ listeners.push(() => { if (!DATA) return; placed.forEach(p => { const m = p.quer
 
 /* ---------- six styles: a deck that re-skins the page as each one comes forward ---------- */
 const deck = $("#deck");
-deck.innerHTML = KEYS.map(k => `<div class="scard" data-sty="${k}"><img src="/assets/stamped/screens/${k}-${k === "classic" ? "book" : "home"}.jpg" alt="Stamped in the ${STYLES[k].name} style" decoding="async"></div>`).join("");
+deck.innerHTML = KEYS.map(k => `<div class="scard" data-sty="${k}"><img src="/assets/stamped/screens/${k}-home.jpg" alt="Stamped in the ${STYLES[k].name} style" decoding="async"></div>`).join("");
 $("#sdots").innerHTML = KEYS.map(() => "<i></i>").join("");
 const cardsEls = [...deck.children], dots = [...document.querySelectorAll("#sdots i")];
 let deckIdx = -1;
@@ -625,7 +642,7 @@ const gcv = $("#gcv"), gctx = gcv.getContext("2d"), stars = $("#stars"), sctx = 
 let G = null, gsize = 0, lastP = 0, drag = { lon: 0, lat: 0 }, J = [];
 const dpr = Math.min(2, devicePixelRatio || 1);
 const CONT = { CA: "NA", US: "NA", MX: "NA", PT: "EU", FR: "EU", IT: "EU" };
-const GORDER = ["classic", "board", "bento", "scrap", "mono", "paper"];   // the map changes look as you travel
+const GORDER = ["board", "film", "arcade", "riviera", "coq", "matcha", "atlas", "scrap", "mono", "bento", "paper"];   // the map changes look as you travel
 function drawStars() {
   const w = stars.clientWidth, h = stars.clientHeight; if (!w) return; stars.width = w * dpr; stars.height = h * dpr; sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   let s = 3; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -793,7 +810,7 @@ const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll(".reveal").forEach(el => ro.observe(el));
 
 /* ---------- go ---------- */
-setStyle("paper");
+setStyle("board");
 fetch("/assets/stamped/stamps.json").then(r => r.json()).then(d => {
   DATA = d; $("#inkdefs").innerHTML = d.filters;
   heroStamps(); initMaker(); buildBook(); buildNative(); kick();
