@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stamped: keep the places that keep you</title>
-<meta name="description" content="Stamped is a passport for your life on the road. Every place you go becomes a one-of-a-kind ink stamp, with a line in your own words, on a globe that fills in as you go. Eleven themes. Coming soon to iPhone.">
-<meta property="og:title" content="Stamped: keep the places that keep you">
+<title>Stamped: Travel Journal · keep the places that keep you</title>
+<meta name="description" content="Stamped: Travel Journal is a passport for your life on the road. Every place you go becomes a one-of-a-kind ink stamp, with a line in your own words, on a globe that fills in as you go. Eleven themes. Coming soon to iPhone.">
+<meta property="og:title" content="Stamped: Travel Journal">
 <meta property="og:description" content="Every place you go becomes a one-of-a-kind ink stamp, with a line in your own words.">
 <meta property="og:image" content="https://app.liamwinckel.com/assets/stamped/icon-512.png">
 <meta name="theme-color" content="#0A1120">
@@ -315,8 +315,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   .pgrid,.plist{grid-template-columns:1fr}
   .pass{grid-template-columns:1fr}.pass .main{border-radius:var(--r) var(--r) 0 0}.pass .stub{border-radius:0 0 var(--r) var(--r);border-left:0;border-top:2px dashed var(--line)}
   .info{grid-template-columns:1fr 1fr}
-  .dock #dockBtns{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);scroll-behavior:smooth;overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 150px);padding:3px}.dock #dockBtns::-webkit-scrollbar{display:none}
-.dock .dl{display:none}
+  .dock{padding:6px}.dock #dockBtns{max-width:calc(100vw - 40px)}.dock .dl{display:none}.hcopy .fi{display:none}
   .gen,.year,.native,.plus{padding:80px 0}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
@@ -333,8 +332,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   <svg class="postmark" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M0 20 Q 50 5 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20"/><path d="M0 50 Q 50 35 100 50 T 200 50 T 300 50 T 400 50 T 500 50 T 600 50 T 700 50 T 800 50 T 900 50 T 1000 50 T 1100 50 T 1200 50"/><path d="M0 80 Q 50 65 100 80 T 200 80 T 300 80 T 400 80 T 500 80 T 600 80 T 700 80 T 800 80 T 900 80 T 1000 80 T 1100 80 T 1200 80"/><path d="M0 110 Q 50 95 100 110 T 200 110 T 300 110 T 400 110 T 500 110 T 600 110 T 700 110 T 800 110 T 900 110 T 1000 110 T 1100 110 T 1200 110"/></g></svg>
   <div class="hlayer" id="hl1"></div><div class="hlayer" id="hl2"></div><div class="hlayer" id="hl3"></div>
   <div class="hcopy"><div class="in" id="hcopy">
-    <div class="logo"><img src="/assets/stamped/icon-512.png" alt="Stamped app icon: a postage stamp with a rising sun and a plane's path"></div>
-    <div class="eyebrow">Stamped · for iPhone</div>
+    <div class="logo"><img src="/assets/stamped/icon-512.png" alt="Stamped: Travel Journal app icon: a postage stamp with a rising sun and a plane's path"></div>
+    <div class="eyebrow">Stamped: Travel Journal<span class="fi"> · for iPhone</span></div>
     <h1 style="margin-top:12px">Keep the places<br>that <em>keep you.</em></h1>
     <p>A passport for your life on the road. Every place you go becomes a one-of-a-kind ink stamp, with a line in your own words.</p>
     <div class="cta"><a class="btn" href="#notify">Coming soon to the App Store</a><a class="btn ghost" href="#maker">Stamp a place</a></div>
@@ -441,14 +440,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 
 <!-- boarding pass -->
 <section class="boarding" id="notify"><div class="wrap">
-  <div class="center reveal"><div class="eyebrow">Coming soon</div><h2>Now <em>boarding</em> soon.</h2><p class="lead">Stamped is on its way to the App Store. Get a heads-up the day it's ready.</p></div>
+  <div class="center reveal"><div class="eyebrow">Coming soon</div><h2>Now <em>boarding</em> soon.</h2><p class="lead">Stamped: Travel Journal is on its way to the App Store. Get a heads-up the day it's ready.</p></div>
   <div class="pass reveal">
     <div class="main paper">
       <div class="bar"><span style="display:flex;align-items:center;gap:10px"><img src="/assets/stamped/icon.png" alt="">Boarding pass</span><span>STP 001</span></div>
       <div class="route"><div class="c"><b>HERE</b><small>WHERE YOU ARE</small></div><div class="ln"><svg width="26" height="26" viewBox="-60 -60 120 120" fill="currentColor"><path d="M46 0C46 -4 40 -5 34 -5L10 -5L-8 -34L-18 -34L-6 -5L-28 -5L-36 -16L-44 -16L-38 -2L-38 2L-44 16L-36 16L-28 5L-6 5L-18 34L-8 34L10 5L34 5C40 5 46 4 46 0Z"/></svg></div><div class="c" style="text-align:right"><b>ANYWHERE</b><small>WHEREVER NEXT</small></div></div>
       <div class="info"><div><small>PASSENGER</small><b>YOU</b></div><div><small>GATE</small><b>APP STORE</b></div><div><small>SEAT</small><b>1A</b></div><div><small>BOARDS</small><b>SOON</b></div></div>
     </div>
-    <div class="stub paper"><div class="bar"><span>Stub</span><span>1A</span></div><div class="barcode" id="barcode"></div><a class="btn" href="mailto:support@liamwinckel.com?subject=Tell%20me%20when%20Stamped%20launches" style="justify-content:center">Email me at launch</a></div>
+    <div class="stub paper"><div class="bar"><span>Stub</span><span>1A</span></div><div class="barcode" id="barcode"></div><a class="btn" href="mailto:support@liamwinckel.com?subject=Tell%20me%20when%20Stamped%3A%20Travel%20Journal%20launches" style="justify-content:center">Email me at launch</a></div>
   </div>
 </div></section>
 
