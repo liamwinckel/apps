@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bars: raise the bar</title>
-<meta name="description" content="Bars is a workout log for iPhone. Log your lifts, close your five daily bars, and watch every session stack up. Coming soon.">
+<meta name="description" content="Bars is a workout log for iPhone. Log your lifts, close your five daily bars, and watch every session stack up. Free on the App Store for iPhone and iPad.">
 <meta property="og:title" content="Bars: raise the bar">
 <meta property="og:description" content="Log your lifts, close your five daily bars, and watch every session stack up.">
 <meta property="og:image" content="https://app.liamwinckel.com/assets/bars/icon.png">
@@ -214,6 +214,52 @@ footer a:hover{color:#fff}
   .logsec,.allsec,.yearsec{padding:90px 0}
   .row span{height:54px;padding:0 22px}
 }
+
+/* ============ 4b · widgets ============ */
+.wsec,.psec{padding:140px 0}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:64px;align-items:end}
+.wgrid figure,.pgrid figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.wgrid figcaption,.pgrid figcaption{font-size:13px;font-weight:700;color:var(--dim);letter-spacing:.02em}
+.wg{background:var(--c1);border-radius:30px;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.05)}
+.wg.sm{width:100%;max-width:190px;aspect-ratio:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.wg.sm .wh{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;color:var(--dim);margin-bottom:auto}
+.wg.sm .wh b{color:#fff;font-size:16px}.wg.sm .wh em{font-style:normal;color:var(--dim)}
+.wg.sm>i{display:block;height:17px;width:var(--w);border-radius:99px;background:var(--c3);position:relative;overflow:hidden}
+.wg.sm>i::after{content:"";position:absolute;inset:0;width:var(--f);background:var(--y);border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--out)}
+.wgrid.in .wg.sm>i::after{transform:none}
+.wgrid.in .wg.sm>i:nth-of-type(2)::after{transition-delay:.12s}.wgrid.in .wg.sm>i:nth-of-type(3)::after{transition-delay:.24s}.wgrid.in .wg.sm>i:nth-of-type(4)::after{transition-delay:.36s}
+.wg.md{width:100%;max-width:300px;display:grid;grid-template-columns:1fr 1fr;gap:14px;aspect-ratio:2.1}
+.nx{display:flex;flex-direction:column;min-width:0}.nx small{font-size:12px;font-weight:700;color:var(--y)}.nx b{font-size:24px;font-weight:900;letter-spacing:-.03em;line-height:1.1}.nx em{font-style:normal;font-size:11px;color:var(--dim)}
+.nx .st{margin-top:auto;background:var(--y);color:#121212;border-radius:99px;text-align:center;font-weight:800;font-size:14px;padding:8px 0}
+.wg.md ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;justify-content:center}
+.wg.md li{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}.wg.md li::before{content:"";flex:none;width:4px;height:13px;border-radius:2px;background:var(--y)}
+.lock{width:100%;max-width:220px;aspect-ratio:.72;border-radius:34px;padding:22px 16px;background:radial-gradient(120% 80% at 30% 10%,#3a2f12,#121214 60%);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06);text-align:center;color:#fff}
+.lt{font-size:12px;font-weight:600;opacity:.8}.lc{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.lw{display:flex;gap:8px;justify-content:center;margin-top:10px;align-items:center}
+.gauge{position:relative;width:52px;height:52px;flex:none}.gauge svg{width:100%;height:100%}.gauge b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.ga{transition:stroke-dashoffset 1.4s var(--out) .3s}.wgrid.in .ga{stroke-dashoffset:56}
+.rect{text-align:left;display:flex;flex-direction:column;gap:3px;min-width:0}.rect b{font-size:13px}.rect small{font-size:10px;opacity:.8}
+.wk{display:flex;gap:2px}.wk i{width:9px;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}.wk i.on{background:#fff}
+.cc{width:100%;max-width:220px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cb{aspect-ratio:1;border-radius:50%;background:var(--y);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.cb small{font-size:9.5px;font-weight:800;color:#121212;max-width:80%;text-align:center;line-height:1.1}
+.siri{grid-column:1/-1;text-align:center;font-size:13px;font-weight:600;color:var(--soft);background:var(--c1);border-radius:99px;padding:10px 12px}
+/* ============ 4c · photos ============ */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:64px auto 0;max-width:820px}
+.cam,.cmp{position:relative;width:100%;max-width:340px;aspect-ratio:3/4;border-radius:32px;overflow:hidden;background:radial-gradient(90% 70% at 50% 40%,#232327,#0c0c0e);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06)}
+.body{position:absolute;left:50%;bottom:4%;height:82%;translate:-50% 0}
+.cam .now{fill:#3a3a40;translate:-46% 0}.cam .ghost{fill:rgba(255,214,10,.14);stroke:var(--y);stroke-width:1.6;stroke-dasharray:4 3}
+.cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:900;color:var(--y);text-shadow:0 8px 30px rgba(0,0,0,.6);opacity:0}
+.cd.on{animation:cdp 1s var(--out)}@keyframes cdp{0%{opacity:0;transform:scale(1.4)}25%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.camtop{position:absolute;top:16px;left:0;right:0;text-align:center;font-size:12px;font-weight:700;color:#fff;opacity:.85}
+.shut{position:absolute;bottom:16px;left:50%;translate:-50% 0;width:54px;height:54px;border-radius:50%;box-shadow:0 0 0 3px var(--y);padding:5px}.shut i{display:block;width:100%;height:100%;border-radius:50%;background:var(--y)}
+.cmp{cursor:ew-resize;touch-action:none}.cmp .side{position:absolute;inset:0}.cmp .before{clip-path:inset(0 50% 0 0);background:radial-gradient(90% 70% at 50% 40%,#2a2a2e,#0e0e10)}
+.cmp .after .body{fill:#d9d9de}.cmp .before .body{fill:#8e8e96}
+.tg{position:absolute;top:14px;font-size:11px;font-weight:800;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:9px}.tg.l{left:14px}.tg.r{right:14px}
+.hd{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--y)}.hd i{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--y);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.pstats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:4px}.pstats b{display:block;font-size:20px;font-weight:900;color:var(--y);text-align:center}.pstats small{display:block;font-size:11px;color:var(--dim);text-align:center}
+@media (max-width:860px){.wgrid{grid-template-columns:1fr 1fr;gap:26px 14px}.wgrid figure:nth-child(2){grid-column:1/-1;order:-1}.wg.md{max-width:340px}.pgrid{grid-template-columns:1fr;gap:56px}.wsec,.psec{padding:90px 0}.lc{font-size:46px}}
+.pill.store{display:inline-flex;align-items:center;gap:10px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -226,7 +272,7 @@ footer a:hover{color:#fff}
   <div class="glow" id="flyGlow"></div>
   <div class="intro" id="intro">
     <h1 class="load" style="animation-delay:.45s">Raise the <span>bar.</span></h1>
-    <p class="load" style="animation-delay:.65s">A workout log for iPhone. Log your lifts, close your five daily bars, and get a plan that adapts to you.</p>
+    <p class="load" style="animation-delay:.65s">A free workout log for iPhone and iPad. Log your lifts, close your five daily bars, and get a plan that adapts to you.</p>
   </div>
   <div class="dhead" id="dhead">Today's bars</div>
   <div class="dfoot" id="dfoot"><div class="n"><b id="closed">0</b> of 5 closed</div><div class="t" id="dtext"></div></div>
@@ -286,6 +332,50 @@ footer a:hover{color:#fff}
   <div class="rows" id="rows"></div>
 </section>
 
+<!-- 4b · everywhere -->
+<section class="wsec" id="widgets"><div class="wrap">
+  <div class="center reveal">
+    <div class="eyebrow">Widgets · Lock Screen · Control Center</div>
+    <h2>Your bars,<br><span>everywhere.</span></h2>
+    <p class="lead">Today's bars fill up on your Home Screen. Up next starts your workout in one tap and turns into a live timer while you train. Your week sits on the Lock Screen, and Start Workout lives in Control Center and Siri.</p>
+  </div>
+  <div class="wgrid reveal" id="wgrid">
+    <figure><div class="wg sm"><div class="wh"><span>Today</span><b>2<em>/5</em></b></div>
+      <i style="--w:74%;--f:100%"></i><i style="--w:95%;--f:60%"></i><i style="--w:69%;--f:100%"></i><i style="--w:100%;--f:20%"></i><i style="--w:77%;--f:0%"></i></div><figcaption>Today's bars</figcaption></figure>
+    <figure><div class="wg md"><div class="nx"><small>Up next</small><b>Push</b><em>4 exercises · 12 sets</em><span class="st">Start</span></div>
+      <ul><li>Bench Press</li><li>Incline DB Press</li><li>Overhead Press</li><li>Tricep Pushdown</li></ul></div><figcaption>Up next</figcaption></figure>
+    <figure><div class="lock"><div class="lt">Tuesday, December 1</div><div class="lc">9:41</div>
+      <div class="lw"><div class="gauge"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="5"/><circle class="ga" cx="22" cy="22" r="18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="113" transform="rotate(-90 22 22)"/></svg><b>2</b></div>
+      <div class="rect"><b>2 of 4 lifts</b><span class="wk"><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></span><small>Next: Pull</small></div></div></div><figcaption>Lock Screen</figcaption></figure>
+    <figure><div class="cc"><div class="cb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><small>Start Workout</small></div>
+      <div class="cb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><small>Progress Photo</small></div>
+      <div class="siri">“Start my Bars workout”</div></div><figcaption>Control Center &amp; Siri</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 4c · progress photos -->
+<section class="psec" id="photos"><div class="wrap">
+  <div class="center reveal">
+    <div class="eyebrow">Progress photos</div>
+    <h2>Same spot.<br><span>Every time.</span></h2>
+    <p class="lead">The camera shows a faint outline of your last photo, so you stand exactly where you did before, then counts you down out loud. Compare any two dates with a slider and see what changed: days apart, bodyweight and your lifts. Lock it all behind Face ID.</p>
+  </div>
+  <div class="pgrid">
+    <figure class="reveal"><div class="cam"><svg class="body now" viewBox="0 0 120 220" aria-hidden="true"><use href="#fig2"/></svg><svg class="body ghost" viewBox="0 0 120 220" aria-hidden="true"><use href="#fig1"/></svg>
+      <div class="cd" id="cd">3</div><div class="camtop">Front · line up with the outline</div><div class="shut"><i></i></div></div><figcaption>The ghost camera</figcaption></figure>
+    <figure class="reveal"><div class="cmp" id="cmp" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+      <div class="side after"><svg class="body" viewBox="0 0 120 220" aria-hidden="true"><use href="#fig2"/></svg><span class="tg r">Dec 1</span></div>
+      <div class="side before" id="cmpB"><svg class="body" viewBox="0 0 120 220" aria-hidden="true"><use href="#fig1"/></svg><span class="tg l">Sep 8</span></div>
+      <div class="hd" id="cmpH"><i></i></div></div>
+      <div class="pstats"><div><b>84</b><small>days apart</small></div><div><b>−6 lb</b><small>bodyweight</small></div><div><b>+15 lb</b><small>bench</small></div><div><b>+30 lb</b><small>squat</small></div></div>
+      <figcaption>Drag to compare</figcaption></figure>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="fig1"><circle cx="60" cy="24" r="15"/><path d="M53 37h14v8H53z"/><path d="M30 50c8-6 18-7 30-7s22 1 30 7l3 52c0 8-4 12-9 12H36c-5 0-9-4-9-12z"/><path d="M27 52c-6 3-9 10-10 18l-4 44c0 4 3 6 6 6s5-2 6-6l6-38z"/><path d="M93 52c6 3 9 10 10 18l4 44c0 4-3 6-6 6s-5-2-6-6l-6-38z"/><path d="M38 112h20l-2 96c0 6-4 8-8 8s-8-2-8-8z"/><path d="M62 112h20l-2 96c0 6-4 8-8 8s-8-2-8-8z"/></g>
+    <g id="fig2"><circle cx="60" cy="23" r="14"/><path d="M53 35h14v9H53z"/><path d="M24 50c10-7 22-8 36-8s26 1 36 8l-6 30-8 32H38l-8-32z"/><path d="M23 52c-7 3-11 11-12 20l-4 42c0 4 3 7 6 7s6-2 7-6l7-40z"/><path d="M97 52c7 3 11 11 12 20l4 42c0 4-3 7-6 7s-6-2-7-6l-7-40z"/><path d="M38 110h21l-2 98c0 6-4 8-9 8s-8-2-8-8z"/><path d="M61 110h21l-2 98c0 6-4 8-9 8s-8-2-8-8z"/></g>
+  </defs></svg>
+</div></section>
+
 <!-- 5 · year -->
 <section class="yearsec" id="year"><div class="wrap">
   <div class="center reveal">
@@ -302,10 +392,10 @@ footer a:hover{color:#fff}
 <section id="end"><div class="stage">
   <div class="endlogo" id="endLogo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="endcopy" id="endCopy">
-    <div class="eyebrow">Coming soon to iPhone</div>
+    <div class="eyebrow">Free on the App Store</div>
     <h2>Ready when<br>you <span>are.</span></h2>
-    <p class="lead" style="margin:0 auto 30px">Bars is in development. Want to know the day it lands?</p>
-    <a class="pill" href="mailto:support@liamwinckel.com?subject=Tell%20me%20when%20Bars%20launches">Email me at launch</a>
+    <p class="lead" style="margin:0 auto 30px">Bars is free on iPhone and iPad, and your workouts sync between them through iCloud.</p>
+    <a class="pill store" href="https://apps.apple.com/app/id6841139055"><svg width="18" height="22" viewBox="0 0 17 20" fill="#121212" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 1.9 5.9 1 7.5c-1.9 3.3-.5 8.1 1.3 10.8.9 1.3 2 2.7 3.3 2.7 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.9-4.2M11.6 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5"/></svg>Download on the App Store</a>
   </div>
 </div></section>
 
@@ -316,7 +406,7 @@ footer a:hover{color:#fff}
   <div class="pmenu" id="pmenu"></div>
   <button class="bbtn" id="pbtn" aria-label="Page menu"><div class="mini"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i></div>
     <svg class="x" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <a class="upnext" href="#end" id="dockCta"><div><b>Bars</b><small>Coming soon to iPhone</small></div><span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#121212"><path d="M8 5v14l11-7z"/></svg></span></a>
+  <a class="upnext" href="https://apps.apple.com/app/id6841139055" id="dockCta"><div><b>Bars</b><small>Free on the App Store</small></div><span class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#121212"><path d="M8 5v14l11-7z"/></svg></span></a>
 </div>
 
 <script>
@@ -573,13 +663,37 @@ function reset() {
 const ROWS = [
   [["Plate loader", "y"], ["1RM & %"], ["EMOM", "wt"], ["Tabata"], ["AMRAP", "y"], ["Warm-up"], ["HR zones"], ["Protein", "y"], ["Pace"], ["Breathing", "wt"], ["Body fat"], ["lb / kg", "y"]],
   [["Linear Progression", "", "Beginner"], ["Strength 4-Day", "y", "Intermediate"], ["Hypertrophy Block", "", "12 weeks"], ["Lower Body & Glutes", "wt"], ["Dumbbell & Bands Home", "", "40 min"], ["Push / Pull / Legs", "y", "6 days"], ["Upper / Lower", ""], ["Build a Workout", "y"], ["Build a Program"]],
-  [["Muscle map", "wt"], ["All PRs"], ["Projections", "y"], ["Monthly recap"], ["Year in Bars", "y"], ["Trophy case", "", "24"], ["Progress photos", "wt"], ["Check-ins", "", "sleep · energy · soreness"], ["Body stats", "y"], ["iCloud backup"]]
+  [["Muscle map", "wt"], ["All PRs"], ["Projections", "y"], ["Monthly recap"], ["Year in Bars", "y"], ["Trophy case", "", "24"], ["Ghost camera", "wt"], ["Photo compare"], ["Check-ins", "", "sleep · energy · soreness"], ["Body stats", "y"], ["iCloud sync"], ["Face ID lock", "wt"]],
+  [["Exercise demos", "y", "117 animated"], ["Home Screen widgets"], ["Lock Screen", "wt"], ["Control Center"], ["Siri & Shortcuts", "y"], ["Live rest timer", "", "Dynamic Island"], ["Apple Health", "wt"], ["iPad", "y"], ["Mac & Vision Pro"], ["Superset & drop sets"]]
 ];
 const rowsEl = $("#rows");
 rowsEl.innerHTML = ROWS.map(r => `<div class="row">${[...r, ...r].map(c => `<span class="${c[1] || ""}">${c[0]}${c[2] ? `<small>${c[2]}</small>` : ""}</span>`).join("")}</div>`).join("");
 const rowEls = [...rowsEl.children];
 scenes.push({ el: $("#all"), fn: p => rowEls.forEach((r, i) => { r.style.transform = `translate3d(${(i % 2 ? -50 + p * 30 : -p * 30).toFixed(2)}%,0,0)`; }) });
 
+
+/* ---------- 4b/4c · widgets + photos ---------- */
+(() => {
+  const cd = $("#cd"); let n = 3, shown = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || shown) return; shown = true;
+    const tick = () => { cd.textContent = n; cd.classList.remove("on"); void cd.offsetWidth; cd.classList.add("on"); n = n > 1 ? n - 1 : 3; setTimeout(tick, n === 3 ? 2600 : 1000); };
+    tick();
+  }), { threshold: .5 }).observe($(".cam"));
+  const box = $("#cmp"), bf = $("#cmpB"), hd = $("#cmpH");
+  const set = v => { v = Math.max(4, Math.min(96, v)); bf.style.clipPath = `inset(0 ${100 - v}% 0 0)`; hd.style.left = v + "%"; box.setAttribute("aria-valuenow", Math.round(v)); };
+  let drag = false;
+  const at = e => { const r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  box.addEventListener("pointerdown", e => { drag = true; box.setPointerCapture(e.pointerId); at(e); });
+  box.addEventListener("pointermove", e => { if (drag) at(e); });
+  box.addEventListener("pointerup", () => drag = false);
+  box.addEventListener("keydown", e => { const v = parseFloat(hd.style.left || "50"); if (e.key === "ArrowLeft") set(v - 5); if (e.key === "ArrowRight") set(v + 5); });
+  let hinted = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || hinted || drag) return; hinted = true;
+    const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 1800); if (drag) return; set(50 + Math.sin(k * Math.PI * 2) * 22 * (1 - k)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+  }), { threshold: .6 }).observe(box);
+})();
 /* ---------- 5 · year ---------- */
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"], V = [38, 44, 41, 52, 58, 55, 63, 60, 71, 78, 84, 96];
 const chart = $("#chart");

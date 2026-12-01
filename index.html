@@ -42,7 +42,7 @@ nav .links a:hover{color:var(--text)}
 .panel h2{font-size:clamp(44px,6.5vw,84px);margin:0;letter-spacing:-.04em;line-height:.95}
 .panel .tag{font-size:clamp(18px,2.1vw,22px);margin:14px 0 26px;max-width:22em;opacity:.82}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.02em;padding:7px 13px;border-radius:30px}
-.status i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
+.status i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}.status.live i{animation:none}
 @keyframes pulse{50%{opacity:.3}}
 .go{display:inline-flex;align-items:center;gap:8px;margin-left:12px;font-weight:600;font-size:15px}
 .go b{display:inline-block;transition:transform .25s}
@@ -183,7 +183,7 @@ html{overflow-x:clip}
     <img class="icon" src="/assets/lull-icon.png" alt="">
     <h2><b>Lull</b></h2>
     <p class="tag">A lava lamp for your mind. Touch it, breathe with it, drift off to sleep.</p>
-    <span class="status"><i></i>Coming soon to the App Store</span><span class="go">Explore Lull <b>→</b></span>
+    <span class="status live"><i></i>Available on the App Store</span><span class="go">Explore Lull <b>→</b></span>
   </div>
   <div class="viz lavaviz" aria-hidden="true"><video src="/assets/lull-lamp-hd.mp4" poster="/assets/lull-lamp-hd.jpg" muted loop playsinline preload="none"></video></div>
 </a>
@@ -192,8 +192,8 @@ html{overflow-x:clip}
   <div class="copy">
     <img class="icon" src="/assets/bars/icon.png" alt="">
     <h2>Bars</h2>
-    <p class="tag">Log your lifts, close your five daily bars, and watch every session stack up.</p>
-    <span class="status"><i></i>In development</span><span class="go">Explore Bars <b>→</b></span>
+    <p class="tag">Log your lifts, close your five daily bars, and watch every session stack up. Now with widgets, iCloud sync and a progress-photo camera.</p>
+    <span class="status live"><i></i>Available on the App Store</span><span class="go">Explore Bars <b>→</b></span>
   </div>
   <div class="viz barsviz" aria-hidden="true"><div class="vh">Today's bars</div>
     <div class="vb"><i></i><b>Show Up</b></div><div class="vb"><i></i><b>Lift</b></div><div class="vb"><i></i><b>Move</b></div><div class="vb"><i></i><b>Cardio</b></div><div class="vb"><i></i><b>Beat It</b></div></div>

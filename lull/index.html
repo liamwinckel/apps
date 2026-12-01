@@ -211,6 +211,13 @@
     .rv{opacity:1;transform:none;transition:none}
     .cue i{animation:none}
   }
+.newsec{padding:120px 0;text-align:center}
+.nfeat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px;text-align:left}
+.nf{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:22px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nf i{font-style:normal;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ffd25a,#ff6a2a);color:#1a0610;font-size:18px;font-weight:800}
+.nf h3{font-size:18px;margin:14px 0 6px;font-weight:700;letter-spacing:-.01em}.nf p{margin:0;font-size:14px;line-height:1.5;color:rgba(255,240,234,.72)}
+.nf .pm{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:3px;margin-left:4px;padding:3px 7px;border-radius:8px;background:rgba(255,210,90,.18);color:#ffd25a}
+@media (max-width:980px){.nfeat{grid-template-columns:1fr 1fr}}@media (max-width:520px){.nfeat{grid-template-columns:1fr}.newsec{padding:90px 0}}
 </style>
 </head>
 <body>
@@ -232,7 +239,7 @@
     <img class="mark rv" src="/assets/lull-icon.png" alt="Lull app icon">
     <h1 class="wordmark rv d1">Lull</h1>
     <p class="tag rv d2">A lava lamp for your mind.</p>
-    <div class="cta rv d3" style="justify-content:center"><span class="btn">Coming soon to the App Store</span><a class="btn ghost" href="#make">Make it yours</a></div>
+    <div class="cta rv d3" style="justify-content:center"><a class="btn" href="https://apps.apple.com/app/lull-lava-lamp-calm/id6841068147"><svg width="17" height="20" viewBox="0 0 17 20" fill="currentColor" aria-hidden="true" style="margin-right:8px;vertical-align:-3px"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 1.9 5.9 1 7.5c-1.9 3.3-.5 8.1 1.3 10.8.9 1.3 2 2.7 3.3 2.7 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.9-4.2M11.6 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5"/></svg>Download on the App Store</a><a class="btn ghost" href="#make">Make it yours</a></div>
   </div>
   <div class="cue">Scroll to melt<i></i></div>
 </section>
@@ -340,12 +347,28 @@
   </div>
 </div></section>
 
+
+<section class="newsec" data-pal="#ff9a3d,#ff3d7f,#3d0d3a,#0d0314"><div class="in-wrap">
+  <div class="eyebrow rv">New in Lull</div>
+  <h2 class="big rv d1">Smoother, deeper,<br>and <b>always on</b></h2>
+  <p class="body rv d2" style="margin:0 auto">The lamp is now drawn natively, the lava reaches your Lock Screen, and you can feel every pop.</p>
+  <div class="nfeat">
+    <div class="nf rv"><i>◐</i><h3>120 Hz lava</h3><p>Drawn natively at full Retina resolution, up to 120 frames a second, with HDR glow that's brighter than white.</p></div>
+    <div class="nf rv d1"><i>▣</i><h3>Lock Screen lava <span class="pm">Premium</span></h3><p>While Lull plays, your own lava fills the Lock Screen as moving artwork.</p></div>
+    <div class="nf rv d2"><i>◉</i><h3>Feel the lava</h3><p>Soft haptics follow what the wax is doing: every pop, split and merge.</p></div>
+    <div class="nf rv"><i>⤾</i><h3>Shake &amp; tilt</h3><p>Tilt your phone and the wax follows. Shake it to stir things up.</p></div>
+    <div class="nf rv d1"><i>♪</i><h3>Plays with the screen off</h3><p>Soundscapes and music keep going when you lock your phone, and fade out on the sleep timer.</p></div>
+    <div class="nf rv d2"><i>❋</i><h3>Quick calm, anywhere</h3><p>A Lock Screen widget starts a two-minute breathe. Or say "Hey Siri, start Unwind in Lull".</p></div>
+    <div class="nf rv"><i>☾</i><h3>A nightly nudge</h3><p>A gentle reminder at bedtime that opens straight into Drift to sleep.</p></div>
+    <div class="nf rv d1"><i>♡</i><h3>Mindful Minutes</h3><p>Finished sessions can be saved to Apple Health.</p></div>
+  </div>
+</div></section>
 <section class="pricing2" id="pricing" data-pal="#ffd25a,#ff6a2a,#2e0810,#14040a"><div class="in-wrap">
   <div class="eyebrow rv">Pricing</div>
   <h2 class="big rv d1">Free to enjoy.<br><b>Premium</b> to make it yours.</h2>
   <div class="price">
     <div class="card rv"><h3>Free</h3><b>$0</b><ul><li>The touchable lava lamp</li><li>Breathing and guided sessions</li><li>Soundscapes, music and sleep timer</li><li>Colour, light and lava dials</li></ul></div>
-    <div class="card best rv d1"><h3>Premium yearly</h3><b>$14.99<span class="note"> / year</span></b><ul><li>7 days free to start</li><li>All 67 looks and shuffle</li><li>The lamp design lab and saved lamps</li><li>Live lava widgets</li></ul></div>
+    <div class="card best rv d1"><h3>Premium yearly</h3><b>$14.99<span class="note"> / year</span></b><ul><li>7 days free to start</li><li>All 67 looks and shuffle</li><li>The lamp design lab and saved lamps</li><li>Live lava widgets</li><li>Lock Screen lava</li></ul></div>
     <div class="card rv d2"><h3>Premium lifetime</h3><b>$29.99<span class="note"> once</span></b><ul><li>Everything in Premium</li><li>Pay once, keep it forever</li><li>No subscription</li></ul></div>
   </div>
   <p class="note rv" style="margin-top:20px">Prices in USD; your local App Store price may differ. Subscriptions renew automatically and can be cancelled anytime in Settings.</p>
