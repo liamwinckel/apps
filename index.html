@@ -64,10 +64,11 @@ nav .links a:hover{color:var(--text)}
 .lull .status{background:rgba(255,140,60,.16);color:#ffb98a}
 .lull .icon{box-shadow:0 18px 50px rgba(255,90,40,.45)}
 /* the lamp: Lull's Classic preset, its wax drifting as you scroll to it */
-.lavaviz{width:min(300px,72%);align-self:end;margin-bottom:0;--p:0}
-.lavaviz video{display:block;width:100%;aspect-ratio:330/714;object-fit:cover;
-  mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 30%,#000 70%,transparent 96%),linear-gradient(180deg,transparent 2%,#000 12%,#000 90%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 4%,#000 30%,#000 70%,transparent 96%),linear-gradient(180deg,transparent 2%,#000 12%,#000 90%,transparent 99%);mask-composite:intersect;
+.viz.lavaviz{width:min(220px,56%);align-self:center;margin-bottom:56px;--p:0}
+.lavaviz video{position:relative;display:block;width:100%;aspect-ratio:720/1776;object-fit:cover;
+  -webkit-mask:url(/assets/lull-lamp-mask.svg) center/100% 100% no-repeat;mask:url(/assets/lull-lamp-mask.svg) center/100% 100% no-repeat;
   transform:translate3d(0,calc((1 - var(--p)) * 70px),0);opacity:calc(.35 + var(--p) * .65)}
+.lavaviz::before{content:"";position:absolute;left:50%;top:42%;width:120%;height:70%;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,50,.38),transparent);opacity:calc(.2 + var(--p) * .8);pointer-events:none}
 
 /* Bars */
 .bars{background:#0b0b0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif}
@@ -150,6 +151,7 @@ footer a:hover{color:var(--text)}
   .cfilm{margin:0 -26px 34px -26px}.cfilm img{width:160px}
   .more{grid-template-columns:1fr}
   .viz{width:min(320px,86%);margin-bottom:30px}
+  .viz.lavaviz{width:min(180px,50%);margin-bottom:34px}
   .stamped .ink{left:auto;right:16px;top:30px;width:110px}
   .go{margin:14px 0 0;display:flex}
 }
@@ -166,7 +168,7 @@ html{overflow-x:clip}
 
 <header class="intro">
   <h1>Small apps,<br><em>made with care.</em></h1>
-  <p>Little iPhone apps I designed and built: one to slow down, one to lift, one to remember where you've been, and one that puts your photos on film.</p>
+  <p>Little iPhone apps I designed and built: one to slow down, one to improve, one to remember where you've been, and one to see those memories.</p>
   <div class="dots">
     <a href="/lull/" aria-label="Lull"><img src="/assets/lull-icon.png" alt=""></a>
     <a href="/bars/" aria-label="Bars"><img src="/assets/bars/icon.png" alt=""></a>
@@ -183,7 +185,7 @@ html{overflow-x:clip}
     <p class="tag">A lava lamp for your mind. Touch it, breathe with it, drift off to sleep.</p>
     <span class="status"><i></i>Coming soon to the App Store</span><span class="go">Explore Lull <b>→</b></span>
   </div>
-  <div class="viz lavaviz" aria-hidden="true"><video src="/assets/sims/lamp-classic.mp4" poster="/assets/sims/lamp-classic.jpg" muted loop playsinline preload="none"></video></div>
+  <div class="viz lavaviz" aria-hidden="true"><video src="/assets/lull-lamp-hd.mp4" poster="/assets/lull-lamp-hd.jpg" muted loop playsinline preload="none"></video></div>
 </a>
 
 <a class="panel bars" href="/bars/">
