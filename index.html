@@ -116,8 +116,8 @@ nav .links a:hover{color:var(--text)}
 .cfilm{position:relative;align-self:center;justify-self:stretch;margin:0 -60px 56px 0;background:#0a0908;padding:18px 0;overflow:hidden;transform:rotate(-4deg);box-shadow:0 30px 70px rgba(0,0,0,.6)}
 .cfilm::before,.cfilm::after{content:"";position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 8px,#e9dfcf 8px 19px,transparent 19px 27px);opacity:.82;z-index:2}
 .cfilm::before{top:5px}.cfilm::after{bottom:5px}
-.cfilm .tr{display:flex;gap:8px;width:max-content;animation:crun 50s linear infinite}
-.cfilm img{width:210px;aspect-ratio:3/2;border-radius:2px}
+.cfilm .tr{display:flex;gap:8px;width:max-content;animation:crun 50s linear infinite;will-change:transform}
+.cfilm img{width:210px;height:auto;aspect-ratio:3/2;border-radius:2px;background:#2a1a0e}
 @keyframes crun{to{transform:translate3d(-50%,0,0)}}
 .viz{align-self:center;justify-self:center;width:min(360px,90%);position:relative;z-index:2;margin-bottom:56px}
 .barsviz{display:grid;gap:12px}
@@ -218,7 +218,7 @@ html{overflow-x:clip}
     <p class="tag">Your photos, developed on film and running on your Home Screen.</p>
     <span class="status"><i></i>Coming soon to the App Store</span><span class="go">Explore CineWidge <b>→</b></span>
   </div>
-  <div class="cfilm" aria-hidden="true"><div class="tr" id="cineTrack"></div></div>
+  <div class="cfilm" aria-hidden="true"><div class="tr" id="cineTrack"><img src="/assets/cinewidge/strip/0.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/1.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/2.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/3.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/4.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/5.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/6.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/7.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/0.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/1.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/2.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/3.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/4.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/5.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/6.jpg" width="420" height="280" alt="" decoding="async"><img src="/assets/cinewidge/strip/7.jpg" width="420" height="280" alt="" decoding="async"></div></div>
 </a>
 
 <div class="more">
@@ -239,12 +239,6 @@ document.querySelectorAll('.panel').forEach(p=>io.observe(p));
   const on = () => { read(); if (!raf) raf = requestAnimationFrame(step); };
   addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); on();
   const v = lv.querySelector('video'); new IntersectionObserver(es => { if (es[0].isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }, { rootMargin: '200px 0px' }).observe(lv); })();
-// CineWidge: a strip of frames developed on film, right in the page
-(() => { const sc = document.createElement('script'); sc.src = '/assets/cinewidge/film.js'; sc.onload = async () => {
-  const F = window.CineFilm, combos = [['hills','honey200'],['coast','chrome100'],['city','night800t'],['palms','portrait400'],['desert','expired98'],['peaks','reel50d'],['lake','reel500t'],['road','sunny100']];
-  const urls = []; for (const [a,b] of combos) urls.push(await F.toURL(F.develop(a,b,{w:300,h:200})));
-  const html = urls.map(u => `<img src="${u}" alt="">`).join(''); document.getElementById('cineTrack').innerHTML = html + html; };
-  new IntersectionObserver((es,o) => { if (es[0].isIntersecting) { o.disconnect(); document.body.appendChild(sc); } }, { rootMargin: '800px 0px' }).observe(document.getElementById('cineTrack')); })();
 // real stamps from Stamped's own stamp maker
 fetch('/assets/stamped/stamps.json').then(r=>r.json()).then(d=>{document.getElementById('hubInk').innerHTML=d.filters;
   const pick=[[0,30,26,-8,.7],[16,70,38,7,1.1],[1,36,72,4,1.5],[11,72,78,-6,1.9]];
