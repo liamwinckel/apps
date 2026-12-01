@@ -50,7 +50,6 @@ nav .links a:hover{color:var(--text)}
 .shot{align-self:end;justify-self:center;width:min(300px,80%);position:relative;z-index:2;
   border-radius:44px 44px 0 0;padding:10px 10px 0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .shot img{border-radius:34px 34px 0 0;aspect-ratio:390/700;object-fit:cover;object-position:top}
-.panel:hover .shot{transform:translateY(-10px)}
 
 /* Lull */
 .lull{background:#0c0207;color:#f6ece8}
@@ -64,7 +63,27 @@ nav .links a:hover{color:var(--text)}
 .lull h2 b{font-weight:700;background:linear-gradient(90deg,#ffd25a,#ff7a2a 50%,#ff2f5a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lull .status{background:rgba(255,140,60,.16);color:#ffb98a}
 .lull .icon{box-shadow:0 18px 50px rgba(255,90,40,.45)}
-.lull .shot{background:linear-gradient(160deg,#3a3036,#120c10)}
+/* the lamp: gooey wax floats up into place as you scroll to it */
+.lavaviz{width:min(230px,62%);display:flex;flex-direction:column;align-items:center;--p:0}
+.lavaviz .glow{position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,rgba(255,110,50,.32),transparent 62%);opacity:calc(.25 + var(--p) * .75);pointer-events:none}
+.lavaviz .cap{width:44%;height:42px;background:linear-gradient(90deg,#2a2226,#6b5a5f 40%,#2a2226);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-radius:6px 6px 0 0}
+.lavaviz .glass{position:relative;width:100%;aspect-ratio:23/34;clip-path:polygon(22% 0,78% 0,100% 64%,90% 100%,10% 100%,0 64%);background:#000;overflow:hidden}
+.lavaviz .goo{position:absolute;inset:-10px;background:#000;filter:contrast(24)}
+.lavaviz .goo i{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;margin-left:calc(var(--s) / -2);border-radius:50%;background:#fff;filter:blur(13px);
+  translate:0 calc((1 - var(--p)) * var(--k));animation:bob var(--t) ease-in-out var(--d) infinite alternate;animation-play-state:paused}
+.lull.in .lavaviz .goo i{animation-play-state:running}
+.lavaviz .goo i:nth-child(1){--x:50%;--y:88%;--s:130%;--k:0px;--t:9s;--d:0s;--b:-6px;border-radius:45%}
+.lavaviz .goo i:nth-child(2){--x:50%;--y:-14%;--s:70%;--k:0px;--t:11s;--d:-3s;--b:6px}
+.lavaviz .goo i:nth-child(3){--x:44%;--y:58%;--s:38%;--k:220px;--t:7s;--d:-1s;--b:-38px}
+.lavaviz .goo i:nth-child(4){--x:60%;--y:36%;--s:30%;--k:300px;--t:9s;--d:-4s;--b:-46px}
+.lavaviz .goo i:nth-child(5){--x:38%;--y:18%;--s:22%;--k:380px;--t:8s;--d:-2s;--b:34px}
+.lavaviz .goo i:nth-child(6){--x:62%;--y:68%;--s:20%;--k:180px;--t:6s;--d:-5s;--b:-30px}
+.lavaviz .goo i:nth-child(7){--x:52%;--y:8%;--s:16%;--k:440px;--t:10s;--d:-6s;--b:40px}
+.lavaviz .goo i:nth-child(8){--x:47%;--y:76%;--s:26%;--k:120px;--t:7.5s;--d:-3.5s;--b:-56px}
+@keyframes bob{from{transform:translateY(0) scale(1)}to{transform:translateY(var(--b)) scale(1.12,.92)}}
+.lavaviz .tint{position:absolute;inset:0;background:linear-gradient(180deg,#ffd25a,#ff7a2a 45%,#ff2f5a 85%);mix-blend-mode:multiply}
+.lavaviz .shine{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.22) 18%,transparent 34%,transparent 76%,rgba(255,255,255,.08) 90%),radial-gradient(80% 50% at 50% 100%,rgba(255,170,80,.25),transparent),rgba(40,6,16,.35);mix-blend-mode:screen}
+.lavaviz .base{width:100%;height:clamp(70px,12vw,96px);background:linear-gradient(90deg,#1e181b,#5c4c51 35%,#2a2226 70%,#16111a);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);margin-top:-1px}
 
 /* Bars */
 .bars{background:#0b0b0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif}
@@ -150,7 +169,7 @@ footer a:hover{color:var(--text)}
   .stamped .ink{left:auto;right:16px;top:30px;width:110px}
   .go{margin:14px 0 0;display:flex}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.panel{opacity:1;transform:none}.bars .stack i{transform:none}.stamped .ink{opacity:.9;transform:rotate(-14deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.panel{opacity:1;transform:none}.bars .stack i{transform:none}.stamped .ink{opacity:.9;transform:rotate(-14deg)}.lavaviz{--p:1!important}}
 html{overflow-x:clip}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,7 +199,12 @@ html{overflow-x:clip}
     <p class="tag">A lava lamp for your mind. Touch it, breathe with it, drift off to sleep.</p>
     <span class="status"><i></i>Coming soon to the App Store</span><span class="go">Explore Lull <b>→</b></span>
   </div>
-  <div class="shot"><img src="/assets/lull-full.jpg" alt="Lull on iPhone" loading="lazy"></div>
+  <div class="viz lavaviz" aria-hidden="true">
+    <div class="glow"></div>
+    <div class="cap"></div>
+    <div class="glass"><div class="goo"><i class="pool"></i><i class="top"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tint"></div><div class="shine"></div></div>
+    <div class="base"></div>
+  </div>
 </a>
 
 <a class="panel bars" href="/bars/">
@@ -227,6 +251,12 @@ html{overflow-x:clip}
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
 document.querySelectorAll('.panel').forEach(p=>io.observe(p));
+// Lull: the wax floats up into the lamp as the panel scrolls into view
+(() => { const lv = document.querySelector('.lavaviz'); if (!lv) return; let cur = 0, tgt = 0, raf = 0;
+  const read = () => { const r = lv.getBoundingClientRect(), vh = innerHeight; tgt = Math.min(1, Math.max(0, (vh - r.top) / (vh * .75 + r.height * .3))); };
+  const step = () => { cur += (tgt - cur) * .12; if (Math.abs(tgt - cur) < .001) cur = tgt; lv.style.setProperty('--p', cur.toFixed(3)); raf = cur !== tgt ? requestAnimationFrame(step) : 0; };
+  const on = () => { read(); if (!raf) raf = requestAnimationFrame(step); };
+  addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); on(); })();
 // CineWidge: a strip of frames developed on film, right in the page
 (() => { const sc = document.createElement('script'); sc.src = '/assets/cinewidge/film.js'; sc.onload = async () => {
   const F = window.CineFilm, combos = [['hills','honey200'],['coast','chrome100'],['city','night800t'],['palms','portrait400'],['desert','expired98'],['peaks','reel50d'],['lake','reel500t'],['road','sunny100']];
