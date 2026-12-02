@@ -294,7 +294,7 @@ footer a:hover{color:var(--ink)}
     <div class="edge">◂ CNW 400-1 &nbsp;▸ 1A &nbsp;· for iPhone</div>
     <h1>Cine<em>Widge</em></h1>
     <p>Your photos, developed on film and running on your Home Screen.</p>
-    <div class="cta"><a class="btn" href="#pricing">Coming soon to the App Store</a><a class="btn ghost" href="#darkroom">Step into the darkroom</a></div>
+    <div class="cta"><a class="btn" href="https://apps.apple.com/app/cinewidge/id6841539859">Download on the App Store</a><a class="btn ghost" href="#darkroom">Step into the darkroom</a></div>
   </div></div>
   <div class="hint edge" id="hint">Scroll ▾</div>
 </section>
@@ -308,7 +308,7 @@ footer a:hover{color:var(--ink)}
   <div class="controls">
     <div class="edge">The darkroom</div>
     <h2>Turn the <em>dials.</em></h2>
-    <p class="lead">Every photo is developed into a frame of film: the stock's colour, grain, halation, light leaks, sprockets and an edge print. Scroll, or grab a dial.</p>
+    <p class="lead">Every photo is developed into a frame of film: the stock's colour, grain, halation, light leaks, sprockets and an edge print, framed around what matters (faces first), and you can drag and pinch to reframe. Scroll, or grab a dial.</p>
     <div class="dial"><div class="lbl"><span>Film stock</span><b id="stockName">Honey 200</b></div><div class="drum" id="dStock"></div></div>
     <div class="dial"><div class="lbl"><span>Grain</span><b id="grainName">Medium</b></div><div class="drum" id="dGrain"></div></div>
     <div class="switches" id="switches">
@@ -377,7 +377,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap center reveal">
     <div class="edge">Stocks, filters, presets</div>
     <h2>Twenty-one <em>stocks.</em></h2>
-    <p class="lead">Invented film stocks with their own colour and edge codes, 13 filters to push them further, and one-tap presets that set every dial at once. Seasonal packs land in Pro as they're made, starting with Winter '26.</p>
+    <p class="lead">Invented film stocks with their own colour and edge codes, 13 filters to push them further, and sixteen one-tap presets that set every dial at once. Seasonal packs land in Pro as they're made, starting with Winter '26.</p>
   </div>
   <div class="srows" id="srows"></div>
   <div class="wrap">
@@ -420,7 +420,7 @@ footer a:hover{color:var(--ink)}
       <div class="opts"><div class="opt"><b>YEARLY · 1 WEEK FREE</b><span>$14.99</span><small>a year, about $1.25 a month</small></div><div class="opt"><b>LIFETIME</b><span>$29.99</span><small>once, yours for good</small></div></div>
       <ul><li>Rolls of up to 24 photos</li><li>Every stock and filter, plus each seasonal pack as it lands</li><li>A different strip on every widget</li><li>Film burns and see-through holes</li><li>Projector loops up to 4 seconds</li><li>Your own edge print</li><li>Clean exports and shared rolls</li></ul></div>
   </div>
-  <p class="fine">Prices in US dollars; your App Store shows the price in your currency. The yearly plan starts with a free week for new subscribers, then renews automatically until you cancel, at least 24 hours before renewal, in Settings › your name › Subscriptions. See the <a href="/cinewidge/terms/" style="color:var(--ink)">Terms</a>.</p>
+  <p class="fine">Prices in US dollars; your App Store shows the price in your currency. The yearly plan starts with a free week for new subscribers, then renews automatically until you cancel, at least 24 hours before renewal, in Settings › Apple Account › Subscriptions. See the <a href="/cinewidge/terms/" style="color:var(--ink)">Terms</a>.</p>
 </div></section>
 
 <!-- privacy -->
@@ -432,9 +432,9 @@ footer a:hover{color:var(--ink)}
 
 <section class="end"><div class="wrap reveal">
   <div class="edge">◂ End of roll ▸ 24A</div>
-  <h2>Coming <em>soon.</em></h2>
-  <p class="lead" style="margin:0 auto 28px">CineWidge is on its way to the App Store. Want to know the day it lands?</p>
-  <a class="btn" href="mailto:support@liamwinckel.com?subject=Tell%20me%20when%20CineWidge%20launches">Email me at launch</a>
+  <h2>Now <em>showing.</em></h2>
+  <p class="lead" style="margin:0 auto 28px">CineWidge is out now on the App Store. Free to download, with every dial in the darkroom.</p>
+  <a class="btn" href="https://apps.apple.com/app/cinewidge/id6841539859">Download on the App Store</a>
 </div></section>
 
 <footer><div class="wrap"><span>© 2026 Liam Winckel · Made in Canada</span>
@@ -676,7 +676,7 @@ const srows = $("#srows");
 })();
 const FILTERS = [["Straight", 0], ["Bleach Bypass", 0], ["Cross Process", 0], ["Sepia", 0], ["Teal & Orange", 1], ["Golden Print", 1], ["Matte", 1], ["Split Tone", 1], ["Cyanotype", 1], ["Infrared", 1], ["Day for Night", 1], ["Redscale", 1], ["Snow Day", 1], ["Fireside", 1]];
 $("#filters").innerHTML = FILTERS.map(([n, p]) => `<span class="${p ? "pr" : ""}">${n}</span>`).join("");
-const PRESETS = [["Golden Hour", "Warm 35mm, gentle grain, a glow on the highlights"], ["Night Drive", "Tungsten blues, pushed grain, glowing lights"], ["Home Movie", "Faded Super 8 feel with weave and leaks"], ["Contact Sheet", "Black and white, still, tap through each frame"], ["Slide Show", "Punchy slide film in square frames, unhurried"], ["Noir", "Hard black and white, heavy grain, fixed gate"], ["Blockbuster", "Cinema tungsten stock, teal and orange grade"], ["Summer '98", "A found roll: faded, light-leaked, date-stamped"]];
+const PRESETS = [["Golden Hour", "Warm 35mm, gentle grain, a glow on the highlights"], ["Night Drive", "Tungsten blues, pushed grain, glowing lights"], ["Home Movie", "Faded Super 8 feel with weave and leaks"], ["Contact Sheet", "Black and white, still, tap through each frame"], ["Slide Show", "Punchy slide film in square frames, unhurried"], ["Studio Portrait", "Soft pastel skin tones on medium format"], ["Summer '98", "A found roll: faded, light-leaked, date-stamped"], ["Noir", "Hard black and white, heavy grain, fixed gate"], ["Blockbuster", "Cinema tungsten stock, teal and orange grade"], ["Lab Accident", "Slide film cross-processed: wild yellows and cyans"], ["Moonlight", "Day for night on cinema stock, gate fixed"], ["Pink World", "Infrared colour: trees turn candy pink"], ["Blueprint", "Silky black and white, printed as a cyanotype"], ["First Snow", "Winter '26: pale snow light, cool and quiet"], ["Fireside", "Winter '26: candle-lit amber, glowing lights"], ["Backwards Roll", "Redscale: the roll loaded the wrong way round"]];
 $("#presets").innerHTML = PRESETS.map(([n, b], i) => `<div class="slate reveal"><div class="no">PRESET ${String(i + 1).padStart(2, "0")}</div><b>${n}</b><p>${b}</p></div>`).join("");
 
 /* ---------- shared rolls ---------- */
