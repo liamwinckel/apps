@@ -124,23 +124,190 @@ section{position:relative}
 
 /* ============ widgets ============ */
 .widgets{padding:150px 0 140px}
-.home{position:relative;margin:60px auto 0;max-width:980px;border-radius:40px;padding:44px;overflow:hidden;
-  background:radial-gradient(120% 90% at 20% 0%,#5b3a26,transparent 60%),radial-gradient(90% 80% at 100% 100%,#3a2630,transparent 60%),linear-gradient(160deg,#2a1d16,#120d0b);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 50px 120px rgba(0,0,0,.6)}
-.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;align-items:start}
-.wg{position:relative;border-radius:24px;overflow:hidden;background:#0a0908;box-shadow:0 16px 40px rgba(0,0,0,.5);will-change:transform}
-.wg.m{grid-column:span 2;aspect-ratio:2.12/1}.wg.s{aspect-ratio:1}.wg.l{grid-column:span 2;aspect-ratio:1.05/1}
-.wcap{grid-column:span 1;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,249,237,.75);text-align:center;margin-top:-14px}
-.wcap.m,.wcap.l{grid-column:span 2}
-.wg .wstrip{position:absolute;left:0;right:0;top:50%;translate:0 -50%;padding:14px 0;background:#0a0908}
-.wg .wstrip::before,.wg .wstrip::after{content:"";position:absolute;left:0;right:0;height:7px;background:repeating-linear-gradient(90deg,transparent 0 6px,#e9dfcf 6px 14px,transparent 14px 20px);opacity:.8}
-.wg .wstrip::before{top:4px}.wg .wstrip::after{bottom:4px}
-.wg .wstrip .track{gap:6px}
-.wg .wstrip img{height:var(--wh,100px);width:auto;aspect-ratio:3/2;border-radius:2px}
-.wg.l .wstrip{position:absolute;translate:none}
-.wg.l .wstrip:nth-child(1){top:12%}.wg.l .wstrip:nth-child(2){top:auto;bottom:12%}
-.adv .track{transition:transform .7s cubic-bezier(.6,.05,.2,1)}
-.tapme{position:absolute;right:10px;bottom:8px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink);opacity:.85}
+/* the phone: a 390×844 screen drawn at full size, then scaled to fit */
+.phx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,6vw,90px);align-items:center;margin-top:64px}
+.phside .sizes{display:inline-flex;gap:2px;padding:4px;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.sizes button{height:42px;padding:0 20px;border-radius:10px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);transition:background .35s var(--out),color .35s}
+.sizes button.on{background:var(--ink);color:#1a0f05}
+.szinfo{position:relative;margin-top:30px;min-height:190px}
+.szinfo div{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(12px);transition:opacity .5s var(--out),transform .5s var(--out);pointer-events:none}
+.szinfo div.on{opacity:1;transform:none;pointer-events:auto}
+.szinfo b{display:block;font-family:var(--disp);font-size:clamp(40px,5vw,64px);text-transform:uppercase;line-height:.95}
+.szinfo b em{font-style:normal;color:var(--ink)}
+.szinfo small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-top:10px}
+.szinfo p{color:var(--soft);margin:12px 0 0;max-width:26em}
+.phbox{position:relative;width:min(414px,82vw,calc((100svh - 150px) * .477));aspect-ratio:414/868}
+.phone{position:absolute;left:0;top:0;width:414px;height:868px;transform-origin:0 0;transform:scale(var(--k,1));border-radius:72px;padding:4px;
+  background:linear-gradient(135deg,#8c857d 0%,#3b3733 9%,#1e1c1a 30%,#2a2724 62%,#47423d 86%,#958d84 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 0 2px 2px rgba(0,0,0,.6),0 70px 140px -20px rgba(0,0,0,.75),0 30px 60px rgba(0,0,0,.45)}
+.phone .bz{position:relative;width:100%;height:100%;border-radius:68px;background:#030303;padding:8px;box-shadow:inset 0 0 0 1px #000}
+.phone .sb{position:absolute;width:5px;border-radius:3px;background:linear-gradient(90deg,#2b2825,#6e675f 60%,#2b2825)}
+.phone .sb.a{left:-4px;top:150px;height:32px}.phone .sb.b{left:-4px;top:215px;height:62px}.phone .sb.c{left:-4px;top:292px;height:62px}.phone .sb.d{right:-4px;top:250px;height:96px}
+.scr{position:relative;width:390px;height:844px;border-radius:60px;overflow:hidden;isolation:isolate;font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;color:#fff;
+  background:radial-gradient(70% 45% at 18% 12%,#ff9a52 0%,transparent 70%),radial-gradient(80% 55% at 100% 35%,#c2457a 0%,transparent 70%),radial-gradient(90% 60% at 10% 85%,#3a2f7a 0%,transparent 70%),radial-gradient(70% 50% at 90% 95%,#0e5a6e 0%,transparent 70%),linear-gradient(180deg,#2c1a2e,#120c18)}
+.scr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;border-radius:60px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 26%)}
+.isl{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:8}
+.sbar{position:absolute;left:0;right:0;top:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 50px;font-size:17px;font-weight:600;letter-spacing:-.01em;z-index:7}
+.sbar svg{height:12px;width:auto;display:block}.sbar .r{display:flex;gap:6px;align-items:center}
+.ic{position:absolute;left:0;top:0;width:62px;text-align:center;transition:transform .75s var(--out),opacity .5s;will-change:transform}
+.ic i{display:block;width:62px;height:62px;border-radius:15px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.18);overflow:hidden}
+.ic i svg{width:100%;height:100%;display:block}
+.ic span{display:block;margin:5px -10px 0;font-size:11.5px;font-weight:500;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.35);white-space:nowrap}
+.ic.gone{opacity:0}
+.wid{position:absolute;left:24px;top:70px;width:155px;height:155px;border-radius:24px;background:#0b0a09;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(255,255,255,.1);transition:width .75s var(--out),height .75s var(--out)}
+.wlab{position:absolute;left:24px;top:231px;width:155px;text-align:center;font-size:11.5px;font-weight:500;text-shadow:0 1px 2px rgba(0,0,0,.35);transition:width .75s var(--out),top .75s var(--out)}
+.scr[data-sz=m] .wid{width:342px}.scr[data-sz=m] .wlab{width:342px}
+.scr[data-sz=l] .wid{width:342px;height:342px}.scr[data-sz=l] .wlab{width:342px;top:418px}
+.wl{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.scr[data-sz=s] .wl.s,.scr[data-sz=m] .wl.m,.scr[data-sz=l] .wl.l{opacity:1;transition-delay:.25s}
+.ps{position:absolute;left:0;right:0;top:50%;translate:0 -50%;padding:15px 0;background:#0b0a09}
+.ps::before,.ps::after{content:"";position:absolute;left:0;right:0;height:7px;background:repeating-linear-gradient(90deg,transparent 0 6px,#e9dfcf 6px 14px,transparent 14px 20px);opacity:.82;z-index:1}
+.ps::before{top:4px}.ps::after{bottom:4px}
+.ps .track{gap:6px}.ps img{height:var(--h);width:auto;aspect-ratio:3/2;border-radius:2px;object-fit:cover}
+.wl.l .ps{translate:none}.wl.l .ps:nth-child(1){top:26px}.wl.l .ps:nth-child(2){top:auto;bottom:26px}
+.wl.s .track{transition:transform .7s cubic-bezier(.6,.05,.2,1)}
+.dots{position:absolute;left:0;right:0;top:708px;display:flex;justify-content:center;gap:8px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}.dots i:first-child{background:#fff}
+.dock{position:absolute;left:12px;right:12px;bottom:12px;height:96px;border-radius:38px;display:flex;justify-content:space-around;align-items:center;padding:0 14px;
+  background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.dock img{width:62px;height:62px;border-radius:15px}
+.hbar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#fff;z-index:8}
+
+/* ============ frames + screens gallery ============ */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:22px}
+.fcard{border-radius:18px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.fp{position:relative;aspect-ratio:4/3;container-type:inline-size;overflow:hidden;background:#0a0908}
+.fm{padding:12px 16px 16px}
+.fm .no{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim)}
+.fm .no em{font-style:normal;color:var(--ink)}
+.fm b{display:block;font-family:var(--disp);font-size:26px;text-transform:uppercase;line-height:1;margin-top:5px}
+.fm p{margin:5px 0 0;font-size:13px;color:var(--dim);line-height:1.45}
+.fp img,.fp video,.fp canvas{display:block}
+.fp .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* strips */
+.fs{position:absolute;left:-4%;right:-4%;top:50%;translate:0 -50%;background:#0b0a09;padding:8cqw 0 5.5cqw;overflow:hidden}
+.fs::before,.fs::after{content:"";position:absolute;left:0;right:0;height:2.4cqw;background:repeating-linear-gradient(90deg,transparent 0 2.2cqw,#e9dfcf 2.2cqw 5cqw,transparent 5cqw 7cqw);opacity:.85;z-index:2}
+.fs::before{top:1.3cqw}.fs::after{bottom:1.3cqw}
+.fs .ep{position:absolute;left:5cqw;top:4.3cqw;font-family:var(--mono);font-size:2.1cqw;letter-spacing:.2em;color:var(--ink);white-space:nowrap;z-index:2}
+.fs .track{gap:1.6cqw;animation:run 30s linear infinite}
+.fs img{height:30cqw;width:45cqw;object-fit:cover;border-radius:.5cqw;flex:none}
+.fs.px::before,.fs.px::after{height:3.4cqw;background:repeating-linear-gradient(90deg,transparent 0 2.4cqw,#e9dfcf 2.4cqw 5.8cqw,transparent 5.8cqw 8cqw)}
+.fs.px img{image-rendering:pixelated;border-radius:0}
+.fs.px .ep{font-family:var(--disp);letter-spacing:.3em}
+.fs.neg{background:#b0531c}
+.fs.neg::before,.fs.neg::after{background:repeating-linear-gradient(90deg,transparent 0 2.2cqw,#0a0908 2.2cqw 5cqw,transparent 5cqw 7cqw);opacity:1}
+.fs.neg .ep{color:#3b1405}
+.fs.neg img{filter:invert(1) sepia(.5) saturate(1.7) hue-rotate(-14deg) contrast(.82) brightness(.92)}
+.fs.c35,.fs.s8{padding:0}.fs.c35::before,.fs.c35::after,.fs.s8::before,.fs.s8::after{display:none}
+.fs.c35 .track,.fs.s8 .track{gap:0}
+.c35 .fc{position:relative;flex:none;width:42cqw;padding:6.5cqw .5cqw 9.5cqw}
+.c35 .fc::before,.c35 .fc::after{content:"";position:absolute;left:0;right:0;height:2.6cqw;background:repeating-linear-gradient(90deg,transparent 0 3.1cqw,#e9dfcf 3.1cqw 7.4cqw,transparent 7.4cqw 10.5cqw);opacity:.85}
+.c35 .fc::before{top:1.8cqw}.c35 .fc::after{bottom:1.8cqw}
+.c35 .fc img{width:41cqw;height:30cqw;border-radius:0}
+.c35 .snd{position:absolute;left:0;right:0;bottom:5cqw;height:3cqw;background:var(--wave) repeat-x 0 0/20cqw 100%;opacity:.8}
+.fs.s8{background:#16110c}
+.s8 .fc{position:relative;flex:none;width:46cqw;padding:8cqw 2.2cqw 5cqw}
+.s8 .fc::before{content:"";position:absolute;left:-1.2cqw;top:2.4cqw;width:2.4cqw;height:3.8cqw;border-radius:.5cqw;background:#e9dfcf;opacity:.85}
+.s8 .fc img{width:41.6cqw;height:31.2cqw;border-radius:3cqw}
+/* floating prints */
+.wood{background:repeating-linear-gradient(87deg,rgba(0,0,0,.06) 0 .7cqw,transparent .7cqw 2.6cqw),repeating-linear-gradient(91deg,rgba(255,220,170,.04) 0 1.7cqw,transparent 1.7cqw 5cqw),radial-gradient(120% 90% at 30% 20%,#7a553a,#3a2618)}
+.prt{position:absolute;box-shadow:0 1.4cqw 3cqw rgba(0,0,0,.45),0 .2cqw .4cqw rgba(0,0,0,.3);animation:bob 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -.8cqw}}
+.prt img{width:100%;height:100%;object-fit:cover}
+.ins{width:34cqw;padding:2.2cqw 2.2cqw 9cqw;background:linear-gradient(170deg,#fbf9f4,#ebe6dc)}
+.ins img{aspect-ratio:1;height:auto}
+.hand{font-family:"Marker Felt","Bradley Hand","Segoe Print","Comic Sans MS",cursive;color:#2b2b33}
+.ins .hand{position:absolute;left:0;right:0;bottom:2.2cqw;text-align:center;font-size:3.4cqw}
+.light{background:radial-gradient(90% 80% at 50% 40%,#ffffff,#dde4ea)}
+.sm{width:33cqw;aspect-ratio:1;border-radius:2cqw;background:linear-gradient(160deg,#f5f2ec,#dcd6cb);box-shadow:inset 0 0 0 .3cqw rgba(0,0,0,.05),0 1cqw 2cqw rgba(30,40,50,.25)}
+.sm img{position:absolute;left:10%;right:10%;top:22%;width:80%;height:53.4%;border-radius:1.2cqw;filter:brightness(1.08) saturate(1.1)}
+.sm .t{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-family:var(--mono);font-size:2cqw;letter-spacing:.18em;color:#6a645a}
+.sm .t2{position:absolute;left:0;right:0;top:8%;text-align:center;font-family:var(--mono);font-size:2cqw;color:#8b8478}
+.paper{background:repeating-linear-gradient(0deg,rgba(120,90,50,.05) 0 .3cqw,transparent .3cqw 1.2cqw),linear-gradient(170deg,#f1e7d2,#e1d3b5)}
+.stp{width:27cqw;aspect-ratio:4/5;padding:2.6cqw;background:#fffdf7;--r:1.15cqw;
+  -webkit-mask:radial-gradient(var(--r) at var(--r) var(--r),#0000 97%,#000) calc(-1*var(--r)) calc(-1*var(--r))/calc(3*var(--r)) calc(3*var(--r)) round,linear-gradient(#000 0 0) center/calc(100% - 3*var(--r)) calc(100% - 3*var(--r)) no-repeat;
+  mask:radial-gradient(var(--r) at var(--r) var(--r),#0000 97%,#000) calc(-1*var(--r)) calc(-1*var(--r))/calc(3*var(--r)) calc(3*var(--r)) round,linear-gradient(#000 0 0) center/calc(100% - 3*var(--r)) calc(100% - 3*var(--r)) no-repeat;
+  box-shadow:none;filter:drop-shadow(0 .8cqw 1.2cqw rgba(60,40,20,.35))}
+.stp .v{position:absolute;left:4cqw;bottom:4cqw;font-family:var(--disp);font-weight:900;font-size:5.5cqw;color:#fff;text-shadow:0 .2cqw .6cqw rgba(0,0,0,.6);line-height:1}
+.pm{position:absolute;width:30cqw;pointer-events:none;opacity:.62}
+.tk{width:66cqw;height:29cqw;border-radius:1.4cqw;background:linear-gradient(170deg,#f6e7c4,#e9d3a2);display:grid;grid-template-columns:1fr 15cqw;
+  -webkit-mask:radial-gradient(1.8cqw at calc(100% - 15cqw) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(1.8cqw at calc(100% - 15cqw) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(1.8cqw at calc(100% - 15cqw) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(1.8cqw at calc(100% - 15cqw) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;box-shadow:none;filter:drop-shadow(0 1.2cqw 2cqw rgba(0,0,0,.55))}
+.tk .ph{margin:2.2cqw;border-radius:.6cqw;overflow:hidden;position:relative}
+.tk .ph::after{content:"ADMIT ONE";position:absolute;left:2cqw;bottom:1.4cqw;font-family:var(--disp);font-weight:900;font-size:5cqw;color:#fff;letter-spacing:.06em;text-shadow:0 .2cqw .8cqw rgba(0,0,0,.6)}
+.tk .stub{border-left:.35cqw dashed rgba(120,60,20,.45);display:grid;place-items:center;position:relative}
+.tk .stub b{writing-mode:vertical-rl;font-family:var(--disp);font-weight:900;font-size:4.4cqw;letter-spacing:.1em;color:#a1260f}
+.tk .stub small{position:absolute;bottom:2cqw;font-family:var(--mono);font-size:1.8cqw;color:#7a4a20}
+.velvet{background:radial-gradient(80% 70% at 50% 40%,#4a1414,#1a0707)}
+.dk{width:40cqw;padding:3cqw;background:#efe4cc}
+.dk img{aspect-ratio:4/3;height:auto;filter:sepia(.28) contrast(.95)}
+.wall{background:radial-gradient(90% 90% at 50% 30%,#efeae2,#cfc8bc)}
+.tp{width:34cqw;padding:1.6cqw;background:#fff}
+.tp img{aspect-ratio:4/5;height:auto}
+.tp::before,.tp::after{content:"";position:absolute;top:-1.6cqw;width:13cqw;height:4cqw;background:rgba(244,234,200,.72);box-shadow:0 .2cqw .4cqw rgba(0,0,0,.08)}
+.tp::before{left:-4cqw;rotate:-35deg}.tp::after{right:-4cqw;rotate:35deg}
+.cam{position:absolute;inset:0;pointer-events:none;font-family:var(--mono);font-weight:600;font-size:3.4cqw;color:#fff;text-shadow:0 0 .6cqw rgba(0,0,0,.8);letter-spacing:.06em}
+.cam span{position:absolute}
+.cam .rec{left:7cqw;top:6cqw}.cam .rec i{display:inline-block;width:2.6cqw;height:2.6cqw;border-radius:50%;background:#ff2a1a;margin-right:1.2cqw;vertical-align:-.3cqw;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.cam .bat{right:7cqw;top:6cqw;width:7cqw;height:3.4cqw;border:.4cqw solid #fff;border-radius:.6cqw;box-shadow:0 0 .6cqw rgba(0,0,0,.6)}
+.cam .bat::before{content:"";position:absolute;left:.4cqw;top:.4cqw;bottom:.4cqw;width:60%;background:#fff}
+.cam .bat::after{content:"";position:absolute;right:-1.3cqw;top:.7cqw;width:.8cqw;height:1.2cqw;background:#fff}
+.cam .tc{right:7cqw;bottom:6cqw}.cam .dt{left:7cqw;bottom:6cqw}.cam .sp{left:7cqw;top:11.5cqw;font-size:2.8cqw}
+.cam .br{position:absolute;width:6cqw;height:6cqw;border-color:rgba(255,255,255,.85);border-style:solid;border-width:0}
+.cam .br.a{left:3cqw;top:3cqw;border-left-width:.4cqw;border-top-width:.4cqw}.cam .br.b{right:3cqw;top:3cqw;border-right-width:.4cqw;border-top-width:.4cqw}
+.cam .br.c{left:3cqw;bottom:3cqw;border-left-width:.4cqw;border-bottom-width:.4cqw}.cam .br.d{right:3cqw;bottom:3cqw;border-right-width:.4cqw;border-bottom-width:.4cqw}
+.pc{width:78cqw;aspect-ratio:3/2;padding:2.4cqw;background:#fbf7ee}
+.pc .in{position:relative;width:100%;height:100%;overflow:hidden}
+.pc .g{position:absolute;left:4cqw;top:3.5cqw;font-size:5.4cqw;color:#fff;text-shadow:0 .3cqw .8cqw rgba(0,0,0,.6)}
+.pc .pl{position:absolute;left:0;right:0;bottom:3cqw;text-align:center;font-family:var(--disp);font-weight:900;font-size:16cqw;line-height:.85;color:#ffcf4a;-webkit-text-stroke:.35cqw #5a1d07;text-shadow:.8cqw .8cqw 0 #5a1d07;letter-spacing:.02em}
+.kraft{background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05) 0 .2cqw,transparent .3cqw) 0 0/3.1cqw 3.1cqw,radial-gradient(circle at 70% 60%,rgba(0,0,0,.06) 0 .25cqw,transparent .35cqw) 0 0/2.3cqw 2.3cqw,linear-gradient(160deg,#c09566,#a07546)}
+.sbk{width:38cqw;padding:1.3cqw;background:#fff}
+.sbk img{aspect-ratio:3/2;height:auto}
+.sbk i{position:absolute;width:5cqw;height:5cqw;background:#151311}
+.sbk i:nth-of-type(1){left:-.6cqw;top:-.6cqw;clip-path:polygon(0 0,100% 0,0 100%)}.sbk i:nth-of-type(2){right:-.6cqw;top:-.6cqw;clip-path:polygon(0 0,100% 0,100% 100%)}
+.sbk i:nth-of-type(3){left:-.6cqw;bottom:-.6cqw;clip-path:polygon(0 0,100% 100%,0 100%)}.sbk i:nth-of-type(4){right:-.6cqw;bottom:-.6cqw;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.kraft .hand{position:absolute;font-size:4.2cqw;color:#fffaf0;rotate:-4deg}
+/* screens */
+.flick{position:absolute;inset:0;pointer-events:none;background:#000;animation:fl .5s steps(6) infinite;opacity:.08}
+@keyframes fl{0%{opacity:.04}20%{opacity:.14}40%{opacity:.06}60%{opacity:.12}80%{opacity:.03}100%{opacity:.09}}
+.gate{position:absolute;left:12cqw;right:12cqw;top:11cqw;bottom:11cqw;border-radius:3cqw;overflow:hidden;box-shadow:0 0 0 1.2cqw #050404,0 0 9cqw rgba(255,190,120,.3)}
+.gate video,.gate canvas{width:100%;height:100%;object-fit:cover;filter:sepia(.35) saturate(1.25) contrast(1.06) brightness(1.04)}
+.gate::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 6cqw rgba(0,0,0,.65)}
+.gperf{position:absolute;left:4.5cqw;top:50%;width:3cqw;height:6cqw;margin-top:-3cqw;border-radius:.8cqw;background:#e9dfcf;opacity:.8}
+.tv{position:absolute;left:6cqw;right:6cqw;top:8cqw;bottom:8cqw;border-radius:4cqw;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 .5cqw,transparent .5cqw 2cqw),linear-gradient(180deg,#7a4a28,#4b2c15);box-shadow:0 2cqw 5cqw rgba(0,0,0,.6),inset 0 .4cqw 0 rgba(255,220,170,.25);display:grid;grid-template-columns:1fr 17cqw;gap:3cqw;padding:5cqw}
+.tv .crt{position:relative;border-radius:18%/24%;overflow:hidden;background:#111;box-shadow:0 0 0 1.4cqw #1b1410,inset 0 0 0 1px #000}
+.tv .crt video{width:100%;height:100%;object-fit:cover;filter:saturate(1.3) contrast(1.15) blur(.15px)}
+.tv .crt::before{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.tv .crt::after{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(70% 60% at 35% 25%,rgba(255,255,255,.18),transparent 60%),radial-gradient(closest-side,transparent 70%,rgba(0,0,0,.6))}
+.tv .pan{display:grid;align-content:start;gap:3cqw;justify-items:center;padding-top:1cqw}
+.tv .knob{width:10cqw;height:10cqw;border-radius:50%;background:conic-gradient(from 20deg,#d9cbb6,#7d6e5c,#d9cbb6,#7d6e5c,#d9cbb6);box-shadow:0 .6cqw 1cqw rgba(0,0,0,.5)}
+.tv .grill{width:100%;height:16cqw;border-radius:1cqw;background:repeating-linear-gradient(0deg,#2a1a0e 0 .6cqw,#5a3a20 .6cqw 1.4cqw)}
+.cine{background:#080505}
+.cine .cur{position:absolute;top:0;bottom:0;width:20cqw;background:repeating-linear-gradient(90deg,#4a0a0e 0 1.5cqw,#8b1820 1.5cqw 3.4cqw,#5e0d12 3.4cqw 5cqw);box-shadow:0 0 4cqw rgba(0,0,0,.8)}
+.cine .cur.l{left:0;border-radius:0 0 40% 0}.cine .cur.r{right:0;border-radius:0 0 0 40%}
+.cine .val{position:absolute;left:0;right:0;top:0;height:7cqw;background:repeating-linear-gradient(90deg,#5e0d12 0 3cqw,#8b1820 3cqw 6cqw);border-radius:0 0 50% 50%/0 0 60% 60%;z-index:2}
+.cine .scrn{position:absolute;left:21cqw;right:21cqw;top:13cqw;height:33cqw;overflow:hidden;box-shadow:0 0 6cqw rgba(255,240,220,.25)}
+.cine .scrn video{width:100%;height:100%;object-fit:cover}
+.cine .seats{position:absolute;left:-3cqw;right:-3cqw;bottom:-3cqw;height:22cqw;background:radial-gradient(50% 60% at 50% 100%,#120b0b 98%,transparent) 0 100%/11cqw 15cqw repeat-x,radial-gradient(50% 60% at 50% 100%,#1c1212 98%,transparent) 5.5cqw 100%/11cqw 11cqw repeat-x}
+.vhs video{filter:saturate(1.35) contrast(1.12) brightness(1.05)}
+.vhs .ov{position:absolute;inset:0;font-family:"VCR OSD Mono",var(--mono);font-weight:600;font-size:4cqw;color:#fff;text-shadow:.25cqw 0 rgba(255,0,60,.7),-.25cqw 0 rgba(0,200,255,.7);pointer-events:none}
+.vhs .ov span{position:absolute}.vhs .ov .a{left:6cqw;top:6cqw}.vhs .ov .b{right:6cqw;top:6cqw}.vhs .ov .c{left:6cqw;bottom:6cqw}
+.vhs .trk{position:absolute;left:0;right:0;height:6cqw;top:-10cqw;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 .3cqw,transparent .3cqw 1.1cqw,rgba(255,255,255,.2) 1.1cqw 1.6cqw,transparent 1.6cqw 3cqw);filter:blur(.3px);animation:trk 3.4s linear infinite;mix-blend-mode:screen}
+@keyframes trk{0%{top:-10cqw}60%{top:-10cqw}100%{top:85cqw}}
+.vhs .lines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
+.drv{background:linear-gradient(180deg,#05081a 0%,#14183a 55%,#2a1d2a 100%)}
+.drv .stars{position:absolute;inset:0;background:radial-gradient(.25cqw .25cqw at 12% 14%,#fff,transparent),radial-gradient(.2cqw .2cqw at 28% 8%,#fff,transparent),radial-gradient(.3cqw .3cqw at 82% 12%,#fff,transparent),radial-gradient(.2cqw .2cqw at 64% 6%,#fff,transparent),radial-gradient(.2cqw .2cqw at 92% 30%,#fff,transparent),radial-gradient(.2cqw .2cqw at 6% 34%,#fff,transparent),radial-gradient(.25cqw .25cqw at 46% 4%,#fff,transparent)}
+.drv .big{position:absolute;left:22cqw;right:22cqw;top:9cqw;height:31cqw;overflow:hidden;box-shadow:0 0 0 .8cqw #1a1a22,0 0 8cqw rgba(200,220,255,.25)}
+.drv .big video{width:100%;height:100%;object-fit:cover}
+.drv .post{position:absolute;top:40cqw;width:1.6cqw;height:14cqw;background:#0d0d14}.drv .post.a{left:30cqw}.drv .post.b{right:30cqw}
+.drv .hill{position:absolute;left:0;right:0;top:50cqw;bottom:0;background:#0a0a10}
+.drv .car{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 60% at 50% 120%,#000 55%,transparent 56%),linear-gradient(105deg,#000 0 9cqw,transparent 9.2cqw),linear-gradient(-105deg,#000 0 9cqw,transparent 9.2cqw),linear-gradient(180deg,#000 0 3cqw,transparent 3.2cqw)}
+.drv .mir{position:absolute;left:41cqw;top:2cqw;width:18cqw;height:6cqw;border-radius:1.5cqw;background:linear-gradient(180deg,#22232c,#0a0a10);box-shadow:inset 0 0 0 .4cqw #000}
+.pxc{width:100%;height:100%;image-rendering:pixelated}
+@media (max-width:620px){.fgrid{grid-template-columns:1fr 1fr;gap:12px}.fm{padding:10px 12px 13px}.fm b{font-size:20px}.fm p{font-size:12px}.fm .no{font-size:9px;letter-spacing:.12em}}
+.c35 .fc video{display:block;width:41cqw;height:30cqw;object-fit:cover}
+.slate img{width:calc(100% + 32px);margin:-16px -16px 12px;aspect-ratio:3/2;object-fit:cover;border-radius:12px 12px 0 0}
 .wnotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
 .wnote{padding:22px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
 .wnote b{display:block;font-family:var(--disp);font-size:28px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
@@ -262,8 +429,8 @@ footer a:hover{color:var(--ink)}
   .switches{margin-top:14px;gap:8px}.sw{padding:7px 10px 7px 8px;font-size:10.5px}
   .edgein{margin-top:10px}.dnote{display:none}
   .lightbox{padding:26px 0}.dev{margin:0 14px}.edgeline{margin:7px 16px 0;font-size:9.5px}
-  .home{padding:22px;border-radius:30px}.hgrid{grid-template-columns:repeat(2,1fr);gap:16px}
-  .wg{border-radius:20px}.wg .wstrip img{--wh:70px}
+  .phx{grid-template-columns:1fr;justify-items:center;gap:26px;margin-top:40px}.phside{text-align:center;width:100%}
+  .szinfo{min-height:150px;margin-top:22px}.phbox{width:min(82vw,calc(66svh * .477))}.szinfo p{margin-left:auto;margin-right:auto}.szinfo b{font-size:40px}
   .wnotes,.bnotes,.sgrid,.pgrid,.pgrid2{grid-template-columns:1fr}
   .presets{grid-template-columns:1fr 1fr}
   .privcard{grid-template-columns:1fr;text-align:left}
@@ -329,20 +496,35 @@ footer a:hover{color:var(--ink)}
     <h2>The film <em>keeps running.</em></h2>
     <p class="lead">Small, medium and large. Let the strip roll on by itself, or wind it on a frame at a time with a tap. Large shows two strips, like a contact sheet.</p>
   </div>
-  <div class="home reveal" id="home">
-    <div class="hgrid">
-      <div class="wg m" data-speed=".06"><div class="wstrip"><div class="track run" id="wMotion" style="--d:48s"></div></div></div>
-      <div class="wg s adv" id="wAdv" data-speed="-.04" role="button" tabindex="0" aria-label="Tap to wind on one frame"><div class="wstrip"><div class="track" id="wAdvT"></div></div><span class="tapme">TAP TO WIND</span></div>
-      <div class="wg s" data-speed=".09"><div class="wstrip"><div class="track run rev" id="wSmall" style="--d:40s"></div></div></div>
-      <div class="wcap m">Moving strip</div><div class="wcap">Tap to wind</div><div class="wcap">Fixed gate</div>
-      <div class="wg l" data-speed="-.05"><div class="wstrip"><div class="track run" id="wL1" style="--d:56s"></div></div><div class="wstrip"><div class="track run rev" id="wL2" style="--d:64s"></div></div></div>
-      <div class="wg m" data-speed=".05" style="align-self:center"><div class="wstrip"><div class="track run" id="wProj" style="--d:30s"></div></div></div>
-      <div class="wcap l">Contact sheet</div><div class="wcap m">Home Movie look</div>
+  <div class="phx">
+    <div class="phside reveal">
+      <div class="sizes" id="sizes" role="tablist" aria-label="Widget size"><button class="on" data-sz="s" role="tab" aria-selected="true">Small</button><button data-sz="m" role="tab" aria-selected="false">Medium</button><button data-sz="l" role="tab" aria-selected="false">Large</button></div>
+      <div class="szinfo" id="szinfo">
+        <div class="on" data-sz="s"><b>Small · <em>the gate</em></b><small>2 × 2 · tap to wind</small><p>One frame sits in the gate. Tap it to wind on to the next photo, or let a timer wind it for you.</p></div>
+        <div data-sz="m"><b>Medium · <em>the strip</em></b><small>4 × 2 · always rolling</small><p>The whole roll travels across your Home Screen, sprockets and all, a frame at a time.</p></div>
+        <div data-sz="l"><b>Large · <em>contact sheet</em></b><small>4 × 4 · two strips</small><p>Two strips running in opposite directions, like a contact sheet on the light table.</p></div>
+      </div>
     </div>
+    <div class="phbox reveal" id="phbox"><div class="phone" id="phone"><span class="sb a"></span><span class="sb b"></span><span class="sb c"></span><span class="sb d"></span><div class="bz">
+      <div class="scr" id="scr" data-sz="s">
+        <div class="sbar"><span>9:41</span><span class="r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.5 1.5a4.3 4.3 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.5 1.5a7.5 7.5 0 0 0-10.6 0z" fill="#fff"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#fff"/><path d="M25 4v4a2 2 0 0 0 0-4z" fill="#fff" fill-opacity=".4"/></svg></span></div>
+        <div class="isl"></div>
+        <div class="wid" id="wid">
+          <div class="wl s"><div class="ps" style="--h:84px"><div class="track" id="pS"></div></div></div>
+          <div class="wl m"><div class="ps" style="--h:92px"><div class="track run" id="pM" style="--d:44s"></div></div></div>
+          <div class="wl l"><div class="ps" style="--h:112px"><div class="track run" id="pL1" style="--d:58s"></div></div><div class="ps" style="--h:112px"><div class="track run rev" id="pL2" style="--d:66s"></div></div></div>
+        </div>
+        <div class="wlab">CineWidget</div>
+        <div id="icons"></div>
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="dock"><img src="/assets/lull-icon.png" alt="Lull"><img src="/assets/bars/icon.png" alt="Bars"><img src="/assets/stamped/icon.png" alt="Stamped"><img src="/assets/cinewidge/icon-pixel-180.png" alt="CineWidget"></div>
+        <div class="hbar"></div>
+      </div>
+    </div></div></div>
   </div>
   <div class="wnotes">
-    <div class="wnote reveal"><b>Moving strip</b><p>The whole strip travels, sprockets and all. Or keep the sprocket edges still and let only your photos slide through the gate.</p></div>
-    <div class="wnote reveal"><b>Tap to wind</b><p>The film sits still and winds on one frame with each tap, or on a timer you choose.</p></div>
+    <div class="wnote reveal"><b>A roll per widget <span class="pro">PRO</span></b><p>Put a different roll on every widget: the beach trip on one, the dog on another.</p></div>
+    <div class="wnote reveal"><b>Wind on a timer</b><p>The small widget winds on by itself every few minutes, or every hour, or once a day.</p></div>
     <div class="wnote reveal"><b>On the nightstand</b><p>Add a small CineWidget to StandBy, and while your phone charges on its side, the projector glows in the dark.</p></div>
   </div>
 </div></section>
@@ -396,9 +578,9 @@ footer a:hover{color:var(--ink)}
   </div>
   <div class="wrap">
     <div class="edge reveal" style="margin-top:46px;color:var(--dim)">Frames · for photo rolls</div>
-    <div class="presets"><div class="slate reveal"><div class="no">FRAME 01</div><b>Film Strip</b><p>Sprocket holes and edge print: the classic roll</p></div><div class="slate reveal"><div class="no">FRAME 02</div><b>Pixel Gate</b><p>Blocky sprockets and a pixelated picture, like the CineWidget icon</p></div><div class="slate reveal"><div class="no">FRAME 03</div><b>Cine 35</b><p>Motion picture film: four perforations a frame and a sound track</p></div><div class="slate reveal"><div class="no">FRAME 04</div><b>Negative</b><p>Straight off the processor: orange base, colours flipped</p></div><div class="slate reveal"><div class="no">FRAME 05</div><b>Super 8</b><p>Rounded frames with one perforation each, like home movies</p></div><div class="slate reveal"><div class="no">FRAME 06</div><b>Instant</b><p>Instant prints, a little crooked. Your edge print is the caption</p></div><div class="slate reveal"><div class="no">FRAME 07</div><b>Slide Mount</b><p>Every frame in its own plastic slide mount</p></div><div class="slate reveal"><div class="no">FRAME 08</div><b>Postage</b><p>Perforated stamps, some already postmarked</p></div><div class="slate reveal"><div class="no">FRAME 09</div><b>Admit One</b><p>Cinema tickets with a tear-off stub</p></div><div class="slate reveal"><div class="no">FRAME 10</div><b>Deckle Print</b><p>Old prints with wavy, hand-cut edges</p></div><div class="slate reveal"><div class="no">FRAME 11</div><b>Taped Up</b><p>Prints taped to the wall</p></div><div class="slate reveal"><div class="no">FRAME 12</div><b>Camcorder</b><p>The viewfinder: REC light, timecode and battery</p></div><div class="slate reveal"><div class="no">FRAME 13</div><b>Postcard</b><p>Greetings from wherever you were. Your edge print is the place</p></div><div class="slate reveal"><div class="no">FRAME 14</div><b>Scrapbook</b><p>Prints held by photo corners on a kraft paper page</p></div></div>
-    <div class="edge reveal" style="margin-top:46px;color:var(--dim)">Screens · for Super 8 clips</div>
-    <div class="presets"><div class="slate reveal"><div class="no">SCREEN 01</div><b>Super 8 Gate</b><p>The projector gate, lamp-lit, with the strip running through</p></div><div class="slate reveal"><div class="no">SCREEN 02</div><b>Old TV</b><p>A wood-cabinet set with curved glass, scanlines and knobs</p></div><div class="slate reveal"><div class="no">SCREEN 03</div><b>Cinema</b><p>Velvet curtains, a lit screen and the back of the seats</p></div><div class="slate reveal"><div class="no">SCREEN 04</div><b>Camcorder</b><p>The viewfinder: REC light, timecode and battery</p></div><div class="slate reveal"><div class="no">SCREEN 05</div><b>35mm Strip</b><p>Playing in one frame of a sideways 35mm strip</p></div><div class="slate reveal"><div class="no">SCREEN 06</div><b>Pixel Gate</b><p>Blocky sprockets and pixelated video, like the CineWidget icon</p></div><div class="slate reveal"><div class="no">SCREEN 07</div><b>Instant</b><p>A moving picture inside an instant print</p></div><div class="slate reveal"><div class="no">SCREEN 08</div><b>VHS</b><p>Home videos off the tape: PLAY, tracking lines and a '98 date</p></div><div class="slate reveal"><div class="no">SCREEN 09</div><b>Drive-In</b><p>A big screen under the stars, seen from the front seat</p></div></div>
+    <div class="fgrid" id="fFrames"></div>
+    <div class="edge reveal" style="margin-top:56px;color:var(--dim)">Screens · for Super 8 clips</div>
+    <div class="fgrid" id="fScreens"></div>
     <p class="lead reveal" style="margin-top:22px;font-size:15px">Some frames float like prints on a table, and with see-through on, the table is your own wallpaper.</p>
   </div>
 </section>
@@ -454,7 +636,7 @@ footer a:hover{color:var(--ink)}
   <a class="btn" href="https://apps.apple.com/app/cinewidge/id6841539859">Download on the App Store</a>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Liam Winckel · Made in Canada</span>
+<footer><div class="wrap"><span>© 2026 Liam Winckel · Made in Canada · Sample photos from <a href="https://unsplash.com">Unsplash</a>, clips from <a href="https://www.pexels.com">Pexels</a></span>
 <span><a href="/">All apps</a> · <a href="/cinewidge/support/">Support</a> · <a href="/cinewidge/privacy/">Privacy</a> · <a href="/cinewidge/terms/">Terms</a> · <a href="mailto:support@liamwinckel.com">support@liamwinckel.com</a></span></div></footer>
 
 <script src="/assets/cinewidge/film.js"></script>
@@ -535,9 +717,21 @@ addEventListener("scroll", () => { kick(); $("#nav").classList.toggle("solid", s
 addEventListener("resize", () => { scenes.forEach(s => s.cur = null); kick(); });
 
 /* ---------- frames: develop once, reuse everywhere ---------- */
-const SC = F.SCENES; // hills coast city desert peaks palms lake road
+/* real photographs (Unsplash) and clips (Pexels), developed on the page; each photo has a painted scene to fall back on */
+const U = id => `https://images.unsplash.com/photo-${id}?w=960&h=640&fit=crop&crop=faces,entropy&q=72&auto=format`;
+const PHOTOS = { sunset: ["1590767602124-234d1714ed92", "coast"], ocean: ["1763420164089-10b47cc3c7c2", "coast"], tokyo: ["1601042879364-f3947d3f9c16", "city"], car: ["1657222214001-2819cece6490", "road"],
+  trail: ["1490578474895-699cd4e2cf59", "peaks"], selfie: ["1751666494641-a395a2366c83", "palms"], dock: ["1756409845423-507f4a8c9b08", "lake"], skate: ["1784881212828-58c62d83873b", "road"],
+  beach: ["1536869338989-e7ffd2297454", "coast"], sparkle: ["1720850532034-34f7f6bce317", "city"], picnic: ["1763901326436-256ad090a6c9", "hills"], cake: ["1545696563-af8f6ec2295a", "city"],
+  nanas: ["1795278789950-c742d0a5a91b", "road"], sled: ["1745701363769-74d07d4dd2da", "peaks"], coffee: ["1582298538104-fe2e74c27f59", "city"], dog: ["1633587376982-a9c3d1f4ce65", "hills"],
+  frisbee: ["1673058293144-bab64b1ee1db", "hills"], jump: ["1562609291-a27621d3f4a1", "lake"], campfire: ["1758272960336-e304478e50de", "desert"] };
+const PHOTO_IDS = Object.keys(PHOTOS);
+F.photos(Object.fromEntries(PHOTO_IDS.map(k => [k, [U(PHOTOS[k][0]), PHOTOS[k][1]]])));
+const PX = "https://videos.pexels.com/video-files/";
+const CLIPS = { beach: PX + "10495030/10495030-sd_640_338_25fps.mp4", dog: PX + "12130356/12130356-sd_640_360_30fps.mp4", sparkle: PX + "31948664/13612117_640_360_25fps.mp4",
+  drive: PX + "39925769/17035215_640_360_24fps.mp4", splash: PX + "8873128/8873128-sd_640_360_25fps.mp4" };
 const frameCache = {};
 async function frameURL(scene, stock, o = {}) {
+  await F.ready(scene);
   const key = [scene, stock, o.w || 0, o.grain ?? 1, o.leaks ? 1 : 0, o.date || "", o.halation === false ? 0 : 1, o.seed || 1].join("|");
   if (!frameCache[key]) frameCache[key] = F.toURL(F.develop(scene, stock, o));
   return frameCache[key];
@@ -551,8 +745,8 @@ async function fillTrack(el, combos, o = {}) {
 }
 
 /* hero strips */
-const HERO1 = [["hills", "honey200"], ["coast", "chrome100"], ["city", "night800t"], ["desert", "expired98", { leaks: true, date: "'98 7 02" }], ["peaks", "reel50d"], ["palms", "portrait400"], ["lake", "reel500t"], ["road", "sunny100"]];
-const HERO2 = [["coast", "mono400"], ["palms", "violet400"], ["hills", "instant600"], ["city", "flash800"], ["road", "sunset1974"], ["peaks", "frost160"], ["lake", "pastel160"], ["desert", "vivid50"]];
+const HERO1 = [["sunset", "honey200"], ["ocean", "chrome100"], ["tokyo", "night800t"], ["car", "expired98", { leaks: true, date: "'98 7 02" }], ["trail", "reel50d"], ["selfie", "portrait400"], ["dock", "reel500t"], ["skate", "sunny100"]];
+const HERO2 = [["beach", "mono400"], ["sparkle", "violet400"], ["picnic", "instant600"], ["cake", "flash800"], ["nanas", "sunset1974"], ["sled", "frost160"], ["coffee", "pastel160"], ["dog", "vivid50"]];
 fillTrack($("#hs1"), HERO1, { w: 390, labels: true }).then(() => fillTrack($("#hs2"), HERO2, { w: 300, labels: true }));
 const hstrips = $("#hstrips"), hcopy = $("#hcopy"), hint = $("#hint");
 scenes.push({ el: $("#top"), fn: p => {
@@ -605,7 +799,7 @@ let front = devA, back = devB, devToken = 0;
 async function redevelop() {
   const tok = ++devToken; devEl.classList.add("developing");
   const st = DSTOCKS[opts.stock];
-  const url = await frameURL("coast", st, { w: 720, h: 480, grain: GRAINS[opts.grain][1], halation: opts.halation, leaks: opts.leaks, date: opts.date ? "'26 12 01" : null, seed: 3 });
+  const url = await frameURL("ocean", st, { w: 720, h: 480, grain: GRAINS[opts.grain][1], halation: opts.halation, leaks: opts.leaks, date: opts.date ? "'26 12 01" : null, seed: 3 });
   if (tok !== devToken) return;
   back.src = url; await (back.decode ? back.decode().catch(() => {}) : 0);
   if (tok !== devToken) return;
@@ -621,62 +815,92 @@ redevelop();
 // scrolling turns the stock dial, one detent at a time
 scenes.push({ el: $("#darkroom"), pin: true, fn: p => { dStock.set(seg(p, .08, .92) * (DSTOCKS.length - 1)); } });
 
-/* ---------- widgets ---------- */
-const WMIX = [["hills", "honey200"], ["palms", "portrait400"], ["coast", "chrome100"], ["city", "night800t"], ["peaks", "reel50d"], ["desert", "expired98", { leaks: true }]];
-idle(async () => {
-  await fillTrack($("#wMotion"), WMIX, { w: 300 });
-  await fillTrack($("#wSmall"), [["lake", "reel500t"], ["road", "sunny100"], ["hills", "instant600"], ["coast", "mono400"]], { w: 240 });
-  await fillTrack($("#wL1"), [["coast", "mono400"], ["city", "mono400"], ["peaks", "mono400"], ["road", "mono400"], ["lake", "mono400"]], { w: 260 });
-  await fillTrack($("#wL2"), [["palms", "mono400"], ["hills", "mono400"], ["desert", "mono400"], ["coast", "silk100"], ["city", "grit400"]], { w: 260 });
-  await fillTrack($("#wProj"), [["desert", "expired98", { date: "'98 7 02" }], ["coast", "expired98", { date: "'98 7 02" }], ["palms", "expired98", { date: "'98 7 03" }], ["road", "expired98", { date: "'98 7 04" }]], { w: 300 });
-  // tap to wind
-  const advT = $("#wAdvT"), advCombos = [["hills", "chrome100"], ["coast", "honey200"], ["city", "night800t"], ["peaks", "portrait400"], ["palms", "expired98"]];
-  const urls = []; for (const [sc, st] of advCombos) urls.push(await frameURL(sc, st, { w: 300, h: 200 }));
-  advT.innerHTML = urls.concat(urls[0]).map(u => cellHTML(u)).join("");
-  let n = 0, lastTap = 0;
-  const wind = () => { const img = advT.querySelector("img"); const step = img.getBoundingClientRect().width + 6;
-    n++; advT.style.transition = ""; advT.style.transform = `translate3d(${-n * step}px,0,0)`; click(1.2);
-    if (n === urls.length) setTimeout(() => { advT.style.transition = "none"; n = 0; advT.style.transform = "translate3d(0,0,0)"; void advT.offsetWidth; advT.style.transition = ""; }, 760); };
-  const adv = $("#wAdv"); adv.addEventListener("click", () => { audio(); lastTap = Date.now(); wind(); });
-  // centre the first frame in the small widget
-  const centre = () => { const img = advT.querySelector("img"); if (!img) return; advT.style.marginLeft = ((adv.clientWidth - img.getBoundingClientRect().width) / 2) + "px"; };
-  centre(); addEventListener("resize", centre);
-  let visible = false; new IntersectionObserver(es => visible = es[0].isIntersecting, { threshold: .5 }).observe(adv);
-  setInterval(() => { if (visible && Date.now() - lastTap > 6000 && !document.hidden) wind(); }, 3200);
-});
-// widgets float at slightly different depths
-const wgs = [...document.querySelectorAll(".wg[data-speed]")];
-scenes.push({ el: $("#home"), fn: p => wgs.forEach(w => w.style.transform = `translate3d(0,${((p - .5) * +w.dataset.speed * -900).toFixed(1)}px,0)`) });
-
-/* ---------- projector ---------- */
-const pc = $("#projCv"), px = pc.getContext("2d"); let projFrames = null, projOn = false, pf = 0, plast = 0;
-async function buildProj() {
+/* ---------- the phone: one widget, three sizes ---------- */
+const scr = $("#scr"), phone = $("#phone"), phbox = $("#phbox");
+const fitPhone = () => phone.style.setProperty("--k", (phbox.clientWidth / 414).toFixed(4));
+fitPhone(); addEventListener("resize", fitPhone);
+const W2 = 'fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const APPS = [
+  ["Camera", "#4a4a4f", "#1d1d20", `<g ${W2}><rect x="14" y="21" width="34" height="24" rx="5"/><circle cx="31" cy="33" r="7"/><path d="M24 21l3-5h8l3 5"/></g>`],
+  ["Gallery", "#ffffff", "#ececec", [0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => `<ellipse cx="31" cy="20" rx="5.5" ry="10" fill="${["#ff6b4a", "#ffb340", "#ffe14d", "#6ad36a", "#3fc6d9", "#4a8cff", "#9b6bff", "#ff5fa8"][i]}" opacity=".88" transform="rotate(${a} 31 31)"/>`).join("")],
+  ["Maps", "#7be07b", "#2e9e5a", `<g ${W2}><path d="M31 48s-11-11-11-19a11 11 0 0 1 22 0c0 8-11 19-11 19z"/><circle cx="31" cy="29" r="4"/></g>`],
+  ["Weather", "#6cb8ff", "#2a64d4", `<circle cx="25" cy="25" r="7" fill="#ffd54a"/><path d="M22 44h20a7 7 0 0 0 0-14 10 10 0 0 0-19 3 6 6 0 0 0-1 11z" fill="#fff"/>`],
+  ["Clock", "#2a2a2e", "#111113", `<g ${W2}><circle cx="31" cy="31" r="17"/><path d="M31 21v10l7 5"/></g>`],
+  ["Notes", "#ffe27a", "#f4b400", `<path d="M17 22h28M17 31h28M17 40h18" fill="none" stroke="#6b4b00" stroke-width="3" stroke-linecap="round"/>`],
+  ["Mail", "#5cc0ff", "#1670f0", `<g ${W2}><rect x="13" y="19" width="36" height="25" rx="4"/><path d="M14 21l17 13 17-13"/></g>`],
+  ["Music", "#ff6f8a", "#e0294a", `<g ${W2}><path d="M26 42V20l16-4v22"/></g><circle cx="22" cy="42" r="4.5" fill="#fff"/><circle cx="38" cy="38" r="4.5" fill="#fff"/>`],
+  ["Planner", "#ffa24a", "#f0661a", `<g ${W2}><rect x="15" y="17" width="32" height="30" rx="5"/><path d="M15 26h32M23 13v8M39 13v8"/></g>`],
+  ["Radio", "#b67bff", "#6a2fd6", `<g ${W2}><circle cx="31" cy="29" r="5"/><path d="M22 38a12 12 0 1 1 18 0M17 43a19 19 0 1 1 28 0"/></g>`],
+  ["Reader", "#ffb35a", "#e5781c", `<g ${W2}><path d="M31 21c-5-4-11-4-16-3v24c5-1 11-1 16 3 5-4 11-4 16-3V18c-5-1-11-1-16 3zM31 21v24"/></g>`],
+  ["Tides", "#40d0c8", "#0f7f9a", `<g ${W2}><path d="M13 26c4-4 8-4 12 0s8 4 12 0 8-3 12 0M13 37c4-4 8-4 12 0s8 4 12 0 8-3 12 0"/></g>`],
+  ["Files", "#66b3ff", "#2a7de1", `<g ${W2}><path d="M14 22a3 3 0 0 1 3-3h9l4 4h15a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z"/></g>`],
+  ["Words", "#5b6cff", "#2b2fa8", `<text x="31" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#fff" font-family="Georgia,serif">Aa</text>`],
+  ["Home", "#ffc94a", "#f08c1a", `<g ${W2}><path d="M16 30l15-13 15 13M20 27v17h22V27"/></g>`],
+  ["Settings", "#a5a5ab", "#5c5c63", `<g ${W2}><circle cx="31" cy="31" r="7"/><path d="M31 13v6M31 43v6M13 31h6M43 31h6M18 18l4 4M40 40l4 4M44 18l-4 4M22 40l-4 4"/></g>`]];
+$("#icons").innerHTML = APPS.map(([n, a, b, g], i) => `<div class="ic"><i><svg viewBox="0 0 62 62"><defs><linearGradient id="ig${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="62" height="62" fill="url(#ig${i})"/>${g}</svg></i><span>${n}</span></div>`).join("");
+const icEls = [...document.querySelectorAll("#icons .ic")];
+const X = c => 24 + c * 93.33, Y = r => 70 + r * 92;
+function slots(sz) {
   const out = [];
-  for (let i = 0; i < 18; i++) { const c = F.develop("coast", "expired98", { w: 640, h: 400, grain: 1.6, seed: i + 5, t: i / 18, leaks: i % 9 < 3, date: "'98 7 02" }); out.push(c); if (i % 3 === 2) await new Promise(r => idle(r)); }
-  projFrames = out;
+  if (sz === "s") { [[0, 2], [0, 3], [1, 2], [1, 3]].forEach(([r, c]) => out.push([X(c), Y(r), 1])); for (let r = 2; r < 5; r++) for (let c = 0; c < 4; c++) out.push([X(c), Y(r), 1]); }
+  if (sz === "m") for (let r = 2; r < 6; r++) for (let c = 0; c < 4; c++) out.push([X(c), Y(r), 1]);
+  if (sz === "l") for (let i = 0; i < 16; i++) out.push([X(i % 4), 450 + Math.floor(i / 4) * 92, i < 8 ? 1 : 0]);
+  return out;
 }
+let curSz = "s";
+function setSize(sz) {
+  curSz = sz; scr.dataset.sz = sz;
+  slots(sz).forEach(([x, y, on], i) => { const e = icEls[i]; e.style.transform = `translate3d(${x.toFixed(1)}px,${y}px,0) scale(${on ? 1 : .6})`; e.classList.toggle("gone", !on); });
+  document.querySelectorAll("#sizes button").forEach(b => { const on = b.dataset.sz === sz; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  document.querySelectorAll("#szinfo div").forEach(d => d.classList.toggle("on", d.dataset.sz === sz));
+}
+setSize("s");
+let userPicked = false, phoneVis = false;
+document.querySelectorAll("#sizes button").forEach(b => b.addEventListener("click", () => { userPicked = true; audio(); click(1.1); setSize(b.dataset.sz); }));
+new IntersectionObserver(es => phoneVis = es[0].isIntersecting, { threshold: .35 }).observe(phbox);
+setInterval(() => { if (phoneVis && !userPicked && !document.hidden) setSize({ s: "m", m: "l", l: "s" }[curSz]); }, 4600);
+idle(async () => {
+  await fillTrack($("#pM"), [["sunset", "honey200"], ["dog", "portrait400"], ["ocean", "chrome100"], ["tokyo", "night800t"], ["trail", "reel50d"], ["car", "expired98", { leaks: true }]], { w: 300 });
+  // small: one frame in the gate, winding on
+  const pS = $("#pS"), combos = [["selfie", "portrait400"], ["dock", "honey200"], ["cake", "flash800"], ["picnic", "instant600"], ["skate", "sunny100"]];
+  const urls = []; for (const [sc, st] of combos) urls.push(await frameURL(sc, st, { w: 260, h: 260 * 2 / 3 }));
+  pS.innerHTML = urls.concat(urls[0]).map(u => cellHTML(u)).join(""); pS.style.marginLeft = ((155 - 126) / 2) + "px";
+  let n = 0;
+  const wind = () => { n++; pS.style.transition = ""; pS.style.transform = `translate3d(${-n * 132}px,0,0)`; if (phoneVis) click(.8);
+    if (n === urls.length) setTimeout(() => { pS.style.transition = "none"; n = 0; pS.style.transform = "translate3d(0,0,0)"; void pS.offsetWidth; pS.style.transition = ""; }, 760); };
+  $("#wid").addEventListener("click", () => { if (curSz === "s") { audio(); wind(); } });
+  setInterval(() => { if (phoneVis && curSz === "s" && !document.hidden) wind(); }, 1500);
+  await fillTrack($("#pL1"), [["beach", "mono400"], ["coffee", "mono400"], ["jump", "mono400"], ["nanas", "mono400"], ["frisbee", "mono400"]], { w: 320 });
+  await fillTrack($("#pL2"), [["campfire", "mono400"], ["trail", "mono400"], ["sled", "silk100"], ["sparkle", "grit400"], ["car", "mono400"]], { w: 320 });
+});
+
+/* ---------- projector: a real clip, run at 18 frames a second ---------- */
+const pc = $("#projCv"), px = pc.getContext("2d"); let projOn = false, plast = 0;
+const pv = document.createElement("video"); pv.muted = true; pv.loop = true; pv.playsInline = true; pv.setAttribute("playsinline", ""); pv.crossOrigin = "anonymous"; pv.preload = "none";
+pc.style.filter = "sepia(.38) saturate(1.3) contrast(1.08) brightness(1.03)";
 function projLoop(now) {
   if (!projOn) return; requestAnimationFrame(projLoop);
-  if (!projFrames || now - plast < 1000 / 18) return; plast = now;
-  pf = (pf + 1) % projFrames.length;
-  const jx = (Math.random() - .5) * 3, jy = (Math.random() - .5) * 4;
-  px.globalAlpha = 1; px.fillStyle = "#000"; px.fillRect(0, 0, 640, 400);
-  px.drawImage(projFrames[pf], jx - 4, jy - 4, 648, 408);
-  const fl = .07 + Math.random() * .08; px.fillStyle = `rgba(0,0,0,${fl})`; px.fillRect(0, 0, 640, 400);
+  if (pv.readyState < 2 || now - plast < 1000 / 18) return; plast = now;
+  const jx = (Math.random() - .5) * 3, jy = (Math.random() - .5) * 4, vw = pv.videoWidth, vh = pv.videoHeight, r = Math.max(648 / vw, 408 / vh);
+  px.fillStyle = "#000"; px.fillRect(0, 0, 640, 400);
+  px.drawImage(pv, (640 - vw * r) / 2 + jx, (400 - vh * r) / 2 + jy, vw * r, vh * r);
+  const fl = .05 + Math.random() * .08; px.fillStyle = `rgba(0,0,0,${fl})`; px.fillRect(0, 0, 640, 400);
   if (Math.random() < .25) { px.fillStyle = "rgba(255,255,255,.35)"; px.fillRect(Math.random() * 640, 0, 1, 400); }
   if (Math.random() < .3) { px.fillStyle = "rgba(0,0,0,.6)"; px.beginPath(); px.arc(Math.random() * 640, Math.random() * 400, 1 + Math.random() * 2.5, 0, 7); px.fill(); }
+  px.save(); px.font = '600 26px "Courier New",monospace'; px.textAlign = "right"; px.shadowColor = "rgba(255,120,30,.9)"; px.shadowBlur = 8; px.fillStyle = "#ffae4a"; px.fillText("'98 7 02", 600, 368); px.restore();
 }
-new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on && !projFrames) buildProj(); if (on && !projOn) { projOn = true; requestAnimationFrame(projLoop); } if (!on) { projOn = false; stopHum(); } }, { rootMargin: "200px 0px" }).observe($("#screen"));
-
+new IntersectionObserver(es => { const on = es[0].isIntersecting;
+  if (on) { if (!pv.src) pv.src = CLIPS.sparkle; const p = pv.play(); if (p) p.catch(() => {}); if (!projOn) { projOn = true; requestAnimationFrame(projLoop); } }
+  else { projOn = false; pv.pause(); stopHum(); } }, { rootMargin: "100px 0px" }).observe($("#screen"));
 /* ---------- burns ---------- */
-frameURL("city", "reel500t", { w: 960, h: 540, seed: 2 }).then(u => $("#burnUnder").src = u);
+frameURL("tokyo", "reel500t", { w: 960, h: 540, seed: 2 }).then(u => $("#burnUnder").src = u);
 const bv = $("#burnVid");
 new IntersectionObserver(es => { if (es[0].isIntersecting) { if (bv.preload !== "auto") { bv.preload = "auto"; } const p = bv.play(); if (p) p.catch(() => {}); }
   else bv.pause(); }, { threshold: .35 }).observe($("#bframe"));
 bv.addEventListener("playing", () => { const on = () => bv.classList.add("on"); bv.requestVideoFrameCallback ? bv.requestVideoFrameCallback(on) : setTimeout(on, 120); });
 
 /* ---------- stock room ---------- */
-const STOCK_ORDER = Object.keys(ST), SCN = ["hills", "coast", "palms", "city", "peaks", "lake", "road", "desert"];
+const STOCK_ORDER = Object.keys(ST), SCN = PHOTO_IDS;
 const srows = $("#srows");
 (async () => {
   const half = Math.ceil(STOCK_ORDER.length / 2), rows = [STOCK_ORDER.slice(0, half), STOCK_ORDER.slice(half)];
@@ -684,7 +908,7 @@ const srows = $("#srows");
   const rowEls = [...srows.children];
   for (let r = 0; r < 2; r++) {
     let html = "";
-    for (let i = 0; i < rows[r].length; i++) { const id = rows[r][i], s = ST[id]; const u = await frameURL(SCN[(i + r * 3) % SCN.length], id, { w: 300, h: 200 });
+    for (let i = 0; i < rows[r].length; i++) { const id = rows[r][i], s = ST[id]; const u = await frameURL(SCN[(i * 2 + r * 7) % SCN.length], id, { w: 300, h: 200 });
       html += `<div class="box"><img src="${u}" alt="" decoding="async"><div class="bt"><div class="nm"><b>${s.name}</b><span>${s.speed}</span></div><div class="cd">${s.code}${s.pack ? " · " + s.pack.toUpperCase() : ""}${F.FREE.includes(id) ? "" : ' <span class="pro">PRO</span>'}</div><p>${s.blurb}</p></div></div>`;
       await new Promise(res => idle(res)); }
     rowEls[r].innerHTML = html + html;
@@ -694,10 +918,16 @@ const srows = $("#srows");
 const FILTERS = [["Straight", 0], ["Bleach Bypass", 0], ["Cross Process", 0], ["Sepia", 0], ["Teal & Orange", 1], ["Golden Print", 1], ["Matte", 1], ["Split Tone", 1], ["Cyanotype", 1], ["Infrared", 1], ["Day for Night", 1], ["Redscale", 1], ["Snow Day", 1], ["Fireside", 1]];
 $("#filters").innerHTML = FILTERS.map(([n, p]) => `<span class="${p ? "pr" : ""}">${n}</span>`).join("");
 const PRESETS = [["Golden Hour", "Warm 35mm, gentle grain, a glow on the highlights"], ["Night Drive", "Tungsten blues, pushed grain, glowing lights"], ["Home Movie", "Faded Super 8 feel with weave and leaks"], ["Contact Sheet", "Black and white, still, tap through each frame"], ["Slide Show", "Punchy slide film in square frames, unhurried"], ["Studio Portrait", "Soft pastel skin tones on medium format"], ["Summer '98", "A found roll: faded, light-leaked, date-stamped"], ["Noir", "Hard black and white, heavy grain, fixed gate"], ["Blockbuster", "Cinema tungsten stock, teal and orange grade"], ["Lab Accident", "Slide film cross-processed: wild yellows and cyans"], ["Moonlight", "Day for night on cinema stock, gate fixed"], ["Pink World", "Infrared colour: trees turn candy pink"], ["Blueprint", "Silky black and white, printed as a cyanotype"], ["First Snow", "Winter '26: pale snow light, cool and quiet"], ["Fireside", "Winter '26: candle-lit amber, glowing lights"], ["Backwards Roll", "Redscale: the roll loaded the wrong way round"]];
-$("#presets").innerHTML = PRESETS.map(([n, b], i) => `<div class="slate reveal"><div class="no">PRESET ${String(i + 1).padStart(2, "0")}</div><b>${n}</b><p>${b}</p></div>`).join("");
+const PRESET_SHOTS = [["sunset", "honey200"], ["tokyo", "night800t"], ["dock", "expired98", { leaks: true }], ["trail", "mono400"], ["beach", "chrome100"], ["selfie", "pastel160"], ["car", "expired98", { leaks: true, date: "'98 7 02" }], ["coffee", "grit400"],
+  ["skate", "reel500t"], ["picnic", "vivid50"], ["ocean", "night800t"], ["frisbee", "violet400"], ["jump", "silk100"], ["sled", "frost160"], ["campfire", "hearth800t"], ["nanas", "sunset1974"]];
+$("#presets").innerHTML = PRESETS.map(([n, b], i) => `<div class="slate reveal"><img alt="${n} preset" decoding="async"><div class="no">PRESET ${String(i + 1).padStart(2, "0")}</div><b>${n}</b><p>${b}</p></div>`).join("");
+new IntersectionObserver(async (es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect();
+  const imgs = [...document.querySelectorAll("#presets img")];
+  for (let i = 0; i < imgs.length; i++) { const [sc, st, x] = PRESET_SHOTS[i]; imgs[i].src = await frameURL(sc, st, { w: 300, h: 200, ...(x || {}) }); await new Promise(r => idle(r)); }
+}, { rootMargin: "700px 0px" }).observe($("#presets"));
 
 /* ---------- shared rolls ---------- */
-const SHARED = [["palms", "portrait400"], ["hills", "honey200"], ["coast", "chrome100"], ["lake", "reel500t"]];
+const SHARED = [["selfie", "portrait400"], ["dog", "honey200"], ["beach", "chrome100"], ["campfire", "reel500t"]];
 (async () => {
   const urls = []; for (const [sc, st] of SHARED) urls.push(await frameURL(sc, st, { w: 300, h: 200 }));
   const A = $("#slotA"), B = $("#slotB"), link = $("#link"); let i = 0, vis = false;
@@ -710,9 +940,99 @@ const SHARED = [["palms", "portrait400"], ["hills", "honey200"], ["coast", "chro
     put(A, urls[i], true); await sleep(1300); link.classList.remove("go"); void link.offsetWidth; link.classList.add("go"); await sleep(900); put(B, urls[i], true); }
 })();
 idle(async () => {
-  await fillTrack($("#exS"), [["city", "night800t"], ["palms", "portrait400"], ["road", "sunny100"]], { w: 180 });
-  await fillTrack($("#exQ"), [["hills", "expired98"], ["coast", "honey200"], ["peaks", "mono400"]], { w: 180 });
+  await fillTrack($("#exS"), [["tokyo", "night800t"], ["selfie", "portrait400"], ["skate", "sunny100"]], { w: 180 });
+  await fillTrack($("#exQ"), [["car", "expired98"], ["sunset", "honey200"], ["trail", "mono400"]], { w: 180 });
 });
+
+/* ---------- coming soon: every frame and screen, shown rather than listed ---------- */
+const FRAMES = [["Film Strip", "Sprocket holes and edge print: the classic roll", 1], ["Pixel Gate", "Blocky sprockets and a pixelated picture, like the app icon"], ["Cine 35", "Motion picture film: four perforations a frame and a sound track"],
+  ["Negative", "Straight off the processor: orange base, colours flipped"], ["Super 8", "Rounded frames with one perforation each, like home movies"], ["Instant", "Instant prints, a little crooked. Your edge print is the caption"],
+  ["Slide Mount", "Every frame in its own slide mount, on the light table"], ["Postage", "Perforated stamps, some already postmarked"], ["Admit One", "Cinema tickets with a tear-off stub"], ["Deckle Print", "Old prints with wavy, hand-cut edges"],
+  ["Taped Up", "Prints taped to the wall"], ["Camcorder", "The viewfinder: REC light, timecode and battery"], ["Postcard", "Greetings from wherever you were. Your edge print is the place"], ["Scrapbook", "Prints held by photo corners on a kraft paper page"]];
+const SCREENS = [["Super 8 Gate", "The projector gate, lamp-lit, with the strip running through", 1], ["Old TV", "A wood-cabinet set with curved glass, scanlines and knobs"], ["Cinema", "Velvet curtains, a lit screen and the backs of the seats"],
+  ["Camcorder", "The viewfinder: REC light, timecode and battery"], ["35mm Strip", "Playing in one frame of a sideways 35mm strip"], ["Pixel Gate", "Blocky sprockets and pixelated video, like the app icon"],
+  ["Instant", "A moving picture inside an instant print"], ["VHS", "Home videos off the tape: PLAY, tracking lines and a '98 date"], ["Drive-In", "A big screen under the stars, seen from the front seat"]];
+const card = (kind, i, [n, d, free]) => `<div class="fcard reveal"><div class="fp"></div><div class="fm"><div class="no"><span>${kind} ${String(i + 1).padStart(2, "0")}</span>${free ? "<em>FREE</em>" : '<span class="pro">PRO</span>'}</div><b>${n}</b><p>${d}</p></div></div>`;
+$("#fFrames").innerHTML = FRAMES.map((f, i) => card("FRAME", i, f)).join("");
+$("#fScreens").innerHTML = SCREENS.map((f, i) => card("SCREEN", i, f)).join("");
+const wave = (() => { let d = ""; for (let x = 0; x <= 200; x += 2) { const a = 2 + Math.abs(Math.sin(x * .13) * Math.sin(x * .041 + 1)) * 11; d += `M${x} ${15 - a}V${15 + a}`; }
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30' preserveAspectRatio='none'><path d='${d}' stroke='#e9dfcf' stroke-width='1.1'/></svg>`)}")`; })();
+$("#fFrames").style.setProperty("--wave", wave);
+const devs = async (list, w = 360) => { const o = []; for (const [sc, st, x] of list) { o.push(await frameURL(sc, st, { w, h: Math.round(w * 2 / 3), ...(x || {}) })); await new Promise(r => idle(r)); } return o; };
+const pixelate = u => new Promise(res => { const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = 21; c.height = 14; c.getContext("2d").drawImage(im, 0, 0, 21, 14); res(c.toDataURL()); }; im.src = u; });
+const im = u => `<img src="${u}" alt="" decoding="async">`;
+const P = (cls, st, inner) => `<div class="prt ${cls}" style="${st}">${inner}</div>`;
+const run2 = u => u.map(im).join("");
+const deckle = () => { const pts = [], n = 22, j = () => (Math.random() * 1.6).toFixed(2);
+  for (let i = 0; i <= n; i++) pts.push(`${(i / n * 100).toFixed(1)}% ${j()}%`); for (let i = 0; i <= n; i++) pts.push(`${100 - j()}% ${(i / n * 100).toFixed(1)}%`);
+  for (let i = n; i >= 0; i--) pts.push(`${(i / n * 100).toFixed(1)}% ${100 - j()}%`); for (let i = n; i >= 0; i--) pts.push(`${j()}% ${(i / n * 100).toFixed(1)}%`); return `polygon(${pts.join(",")})`; };
+const camOv = `<div class="cam"><span class="br a"></span><span class="br b"></span><span class="br c"></span><span class="br d"></span><span class="rec"><i></i>REC</span><span class="sp">SP</span><span class="bat"></span><span class="dt">DEC 03 2026</span><span class="tc" data-tc>00:12:47:08</span></div>`;
+const vid = (clip, cls = "") => `<video class="${cls}" muted loop playsinline preload="none" crossorigin="anonymous" data-src="${CLIPS[clip]}"></video>`;
+const postmark = `<svg viewBox="0 0 120 60"><g fill="none" stroke="#1c1c24" stroke-width="2.2"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="17" stroke-width="1"/><path d="M60 18c8-5 16 5 24 0s16 5 24 0M60 30c8-5 16 5 24 0s16 5 24 0M60 42c8-5 16 5 24 0s16 5 24 0"/></g><text x="30" y="28" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="8" fill="#1c1c24">LISBON</text><text x="30" y="38" text-anchor="middle" font-family="Courier New,monospace" font-size="6.5" fill="#1c1c24">3 DEC 26</text></svg>`;
+async function buildFrames() {
+  const fp = [...document.querySelectorAll("#fFrames .fp")], set = (i, html, cls) => { fp[i].innerHTML = html; if (cls) fp[i].classList.add(cls); };
+  let u = await devs([["sunset", "honey200"], ["dog", "portrait400"], ["ocean", "chrome100"], ["tokyo", "night800t"]]);
+  set(0, `<div class="fs"><span class="ep">◂ HNY 200-5 ▸ 12A &nbsp; LISBON · 2026</span><div class="track">${run2(u) + run2(u)}</div></div>`);
+  u = await devs([["skate", "sunny100"], ["picnic", "flash800"], ["beach", "chrome100"], ["cake", "flash800"]], 240); const pu = []; for (const x of u) pu.push(await pixelate(x));
+  set(1, `<div class="fs px"><span class="ep">▸ CINEWIDGET ▸ 8-BIT</span><div class="track" style="animation-timing-function:steps(240)">${run2(pu) + run2(pu)}</div></div>`);
+  u = await devs([["car", "reel500t"], ["tokyo", "reel500t"], ["trail", "reel50d"], ["ocean", "reel500t"]]);
+  const c35 = u.map(x => `<div class="fc">${im(x)}<span class="snd"></span></div>`).join("");
+  set(2, `<div class="fs c35"><div class="track">${c35 + c35}</div></div>`);
+  u = await devs([["picnic", "portrait400"], ["selfie", "portrait400"], ["beach", "portrait400"], ["frisbee", "portrait400"]]);
+  set(3, `<div class="fs neg"><span class="ep">◂ CNW 400-2 ▸ 14 &nbsp;▸ 15 &nbsp;▸ 16</span><div class="track">${run2(u) + run2(u)}</div></div>`);
+  u = await devs([["dock", "expired98"], ["jump", "expired98", { leaks: true }], ["sparkle", "expired98"], ["car", "expired98"]]);
+  const s8 = u.map(x => `<div class="fc">${im(x)}</div>`).join("");
+  set(4, `<div class="fs s8"><div class="track" style="animation-duration:22s">${s8 + s8}</div></div>`);
+  u = await devs([["selfie", "instant600"], ["cake", "instant600"], ["dog", "instant600"]], 300);
+  set(5, P("ins", "left:7cqw;top:12cqw;rotate:-7deg;--dl:-1s", im(u[0]) + `<span class="hand">Lisbon '26</span>`) + P("ins", "left:58cqw;top:9cqw;rotate:5deg;--dl:-4s", im(u[2]) + `<span class="hand">Max!!</span>`) + P("ins", "left:33cqw;top:22cqw;rotate:-1deg;--dl:-2.5s", im(u[1]) + `<span class="hand">30 ♡</span>`), "wood");
+  u = await devs([["trail", "chrome100"], ["ocean", "chrome100"], ["nanas", "chrome100"]], 300);
+  set(6, u.map((x, k) => P("sm", ["left:5cqw;top:9cqw;rotate:-5deg", "left:61cqw;top:8cqw;rotate:-2deg", "left:33cqw;top:31cqw;rotate:3deg"][k] + `;--dl:-${k * 2}s`, `<span class="t2">◂ ▸</span>${im(x)}<span class="t">CHROME 100 · 0${k + 4}</span>`)).join(""), "light");
+  u = await devs([["beach", "vivid50"], ["tokyo", "night800t"], ["sled", "frost160"]], 300);
+  set(7, u.map((x, k) => P("stp", ["left:7cqw;top:15cqw;rotate:-4deg", "left:37cqw;top:24cqw;rotate:3deg", "left:66cqw;top:12cqw;rotate:-3deg"][k] + `;--dl:-${k * 2}s`, im(x) + `<span class="v">${["45", "90", "45"][k]}</span>`)).join("") + `<div class="pm" style="left:27cqw;top:18cqw;rotate:-8deg">${postmark}</div>`, "paper");
+  u = await devs([["tokyo", "night800t"], ["car", "reel500t"]]);
+  set(8, P("tk", "left:5cqw;top:9cqw;rotate:-5deg;--dl:-1s", `<div class="ph">${im(u[0])}</div><div class="stub"><b>ADMIT ONE</b><small>No 0024</small></div>`) + P("tk", "left:27cqw;top:37cqw;rotate:4deg;--dl:-3s", `<div class="ph">${im(u[1])}</div><div class="stub"><b>ADMIT ONE</b><small>No 0025</small></div>`), "velvet");
+  u = await devs([["nanas", "sunset1974"], ["picnic", "sunset1974"], ["jump", "sunset1974"]], 300);
+  set(9, u.map((x, k) => `<div class="prt" style="${["left:6cqw;top:12cqw;rotate:-6deg", "left:52cqw;top:9cqw;rotate:5deg", "left:28cqw;top:35cqw;rotate:-1deg"][k]};--dl:-${k * 2}s;box-shadow:none;filter:drop-shadow(0 1.2cqw 1.6cqw rgba(0,0,0,.5))"><div class="dk" style="clip-path:${deckle()}">${im(x)}</div></div>`).join(""), "wood");
+  u = await devs([["coffee", "portrait400"], ["frisbee", "honey200"], ["skate", "sunny100"]], 300);
+  set(10, u.map((x, k) => P("tp", ["left:6cqw;top:15cqw;rotate:-3deg", "left:35cqw;top:23cqw;rotate:2deg", "left:63cqw;top:12cqw;rotate:-4deg"][k] + ";animation:none", im(x))).join(""), "wall");
+  u = await devs([["jump", "sunny100"]], 480);
+  set(11, `<img class="full" src="${u[0]}" alt="">${camOv}`);
+  u = await devs([["ocean", "honey200"]], 480);
+  set(12, P("pc", "left:11cqw;top:12cqw;rotate:-3deg", `<div class="in">${im(u[0])}<span class="g hand">Greetings from</span><span class="pl">LISBON</span></div>`), "wood");
+  u = await devs([["campfire", "hearth800t"], ["sled", "frost160"], ["dog", "honey200"]], 300);
+  set(13, u.map((x, k) => P("sbk", ["left:6cqw;top:8cqw;rotate:-3deg", "left:54cqw;top:13cqw;rotate:4deg", "left:25cqw;top:41cqw;rotate:-1deg"][k] + ";animation:none", im(x) + "<i></i><i></i><i></i><i></i>")).join("") + `<span class="hand" style="left:66cqw;top:53cqw">winter '26 ♡</span><span class="hand" style="left:8cqw;top:44cqw;rotate:6deg">cabin!</span>`, "kraft");
+}
+async function buildScreens() {
+  const fp = [...document.querySelectorAll("#fScreens .fp")], set = (i, html, st) => { fp[i].innerHTML = html; if (st) fp[i].setAttribute("style", st); };
+  set(0, `<div class="gate">${vid("sparkle")}</div><span class="gperf"></span><span class="flick"></span>`, "background:#050404");
+  set(1, `<div class="tv"><div class="crt">${vid("beach")}</div><div class="pan"><span class="knob"></span><span class="knob"></span><span class="grill"></span></div></div>`, "background:radial-gradient(90% 90% at 50% 30%,#3a2f28,#120d0a)");
+  set(2, `<div class="scrn">${vid("drive")}</div><span class="cur l"></span><span class="cur r"></span><span class="val"></span><span class="seats"></span>`); fp[2].classList.add("cine");
+  set(3, vid("splash", "full") + camOv);
+  const side = await devs([["dog", "reel500t"], ["frisbee", "reel500t"]]);
+  set(4, `<div class="fs c35"><div class="track" style="animation:none;transform:translateX(-9cqw)"><div class="fc">${im(side[0])}<span class="snd"></span></div><div class="fc">${vid("dog")}<span class="snd"></span></div><div class="fc">${im(side[1])}<span class="snd"></span></div></div></div>`);
+  fp[4].style.setProperty("--wave", wave);
+  set(5, `<div class="fs px" style="top:0;bottom:0;translate:none;padding:7cqw 0"><canvas class="pxc" width="40" height="22" style="height:61cqw"></canvas>${vid("beach")}</div>`);
+  fp[5].querySelector("video").style.display = "none";
+  set(6, P("ins", "left:28cqw;top:8cqw;rotate:-3deg;width:44cqw", vid("drive") + `<span class="hand">the drive up</span>`), "");
+  fp[6].classList.add("wood"); fp[6].querySelector("video").setAttribute("style", "width:100%;aspect-ratio:1;object-fit:cover");
+  set(7, `<div class="vhs" style="position:absolute;inset:0">${vid("splash", "full")}<span class="lines"></span><span class="trk"></span><div class="ov"><span class="a">PLAY ▶</span><span class="b">SP</span><span class="c">JUL. 02 1998</span></div></div>`);
+  set(8, `<span class="stars"></span><div class="big">${vid("sparkle")}</div><span class="post a"></span><span class="post b"></span><span class="hill"></span><span class="car"></span><span class="mir"></span>`); fp[8].classList.add("drv");
+  // a still from the same scene shows until each clip arrives
+  const POST = { sparkle: "sparkle", beach: "beach", drive: "car", splash: "picnic", dog: "dog" };
+  for (const v of fp.map(f => f.querySelector("video")).filter(Boolean)) { const k = Object.keys(CLIPS).find(c => CLIPS[c] === v.dataset.src); frameURL(POST[k], "portrait400", { w: 360, h: 240 }).then(u => v.poster = u); }
+  // play clips only while their card is on screen
+  const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector("video"); if (!v) return;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: .2 });
+  fp.forEach(f => vo.observe(f));
+  // the pixel gate redraws its clip into a 64×36 canvas
+  const pcv = fp[5].querySelector("canvas"), pcx = pcv.getContext("2d"), pvid = fp[5].querySelector("video"); let pl = 0;
+  (function pixLoop(t) { requestAnimationFrame(pixLoop); if (pvid.paused || pvid.readyState < 2 || t - pl < 100) return; pl = t;
+    const r = Math.max(40 / pvid.videoWidth, 22 / pvid.videoHeight); pcx.drawImage(pvid, (40 - pvid.videoWidth * r) / 2, (22 - pvid.videoHeight * r) / 2, pvid.videoWidth * r, pvid.videoHeight * r); })(0);
+}
+let tcN = 12 * 60 * 25 + 47 * 25;
+setInterval(() => { const els = document.querySelectorAll("[data-tc]"); if (!els.length || document.hidden) return; tcN += 2; const f = tcN % 25, s = Math.floor(tcN / 25) % 60, m = Math.floor(tcN / 1500) % 60;
+  const t = `00:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}:${String(f).padStart(2, "0")}`; els.forEach(e => e.textContent = t); }, 80);
+new IntersectionObserver((es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect(); buildScreens(); buildFrames(); }, { rootMargin: "900px 0px" }).observe($("#soon"));
 
 /* ---------- reveals ---------- */
 const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { threshold: .12 });

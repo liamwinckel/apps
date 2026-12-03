@@ -111,11 +111,26 @@
   const FREE = ["honey200", "portrait400", "night800t", "chrome100", "mono400", "expired98"];
 
   const base = {};
+  // Real photographs can stand in for the painted scenes: register them with photos(),
+  // then await ready(id) before developing. If a photo can't load, its fallback scene is used.
+  const PH = {};
+  function photos(map) {
+    for (const id in map) if (!PH[id]) {
+      const [url, fb] = map[id]; const e = PH[id] = { img: null, fb: fb || "hills", p: null };
+      e.p = new Promise(res => { const im = new Image(); im.crossOrigin = "anonymous"; im.decoding = "async";
+        im.onload = () => { e.img = im; res(true); }; im.onerror = () => res(false); im.src = url; });
+    }
+  }
+  const ready = id => PH[id] ? PH[id].p : Promise.resolve(true);
   function sceneCanvas(id, t = 0, w = W, h = H) {
-    const key = id + t + w;
+    const key = id + "|" + t + "|" + w + "|" + h;
     if (base[key]) return base[key];
     const c = document.createElement("canvas"); c.width = w; c.height = h;
-    const ctx = c.getContext("2d"); ctx.save(); ctx.scale(w / W, h / H); SCENES[id](ctx, W, H, t); ctx.restore();
+    const ctx = c.getContext("2d"), ph = PH[id];
+    if (ph && ph.img) {
+      const im = ph.img, r = Math.max(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * r, dh = im.naturalHeight * r;
+      ctx.imageSmoothingQuality = "high"; ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    } else { const sid = SCENES[id] ? id : (ph ? ph.fb : "hills"); ctx.save(); ctx.scale(w / W, h / H); SCENES[sid](ctx, W, H, t); ctx.restore(); }
     if (t === 0) base[key] = c;
     return c;
   }
@@ -178,5 +193,5 @@
   /** A canvas → an object URL, so the same frame can be reused in many <img> tags cheaply. */
   function toURL(c) { return new Promise(res => c.toBlob(b => res(URL.createObjectURL(b)), "image/jpeg", .86)); }
 
-  window.CineFilm = { SCENES: SCENE_IDS, STOCKS, FREE, develop, toURL, sceneCanvas, W, H };
+  window.CineFilm = { SCENES: SCENE_IDS, STOCKS, FREE, develop, toURL, sceneCanvas, photos, ready, W, H };
 })();
