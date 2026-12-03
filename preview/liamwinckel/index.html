@@ -7,7 +7,7 @@
 <meta name="description" content="Liam Winckel makes films and marketing with Trifocal Media, iPhone apps like Lull, Bars, Stamped and CineWidge, and music as Yung Shmi and Winks Beats.">
 <meta property="og:title" content="Liam Winckel">
 <meta property="og:description" content="Films with Trifocal Media. iPhone apps. Songs and beats.">
-<meta property="og:image" content="assets/img/reel.jpg">
+<meta property="og:image" content="https://liamwinckel.com/assets/img/reel.jpg">
 <meta name="theme-color" content="#0d0c0b">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg">
@@ -149,6 +149,29 @@ nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:cent
 footer{border-top:1px solid var(--line);padding:28px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dim);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
+
+/* the album */
+.album{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:40px;margin-top:90px;align-items:start}
+.np{position:sticky;top:90px}
+.np .art{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 120px rgba(198,255,61,.12)}
+.np .art img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.np .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.7))}
+.np .meta{position:absolute;left:22px;right:22px;bottom:18px;z-index:2}
+.np .meta b{display:block;font-size:clamp(26px,3vw,40px);font-stretch:125%;font-weight:800;line-height:1;letter-spacing:-.03em}
+.np iframe{display:block;width:100%;height:150px;border:0;border-radius:12px;margin-top:14px;background:#111}
+.np .ph{height:150px;margin-top:14px;border-radius:12px;background:#151413;display:grid;place-items:center;color:var(--dim)}
+.tracks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tracks li button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:34px 48px 1fr auto;gap:14px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s}
+.tracks li button:hover{background:rgba(244,241,236,.05)}
+.tracks .n{font-family:"JB",monospace;font-size:12px;color:var(--dim);text-align:right}
+.tracks img{width:48px;height:48px;border-radius:5px;object-fit:cover}
+.tracks .t{font-weight:700;font-size:17px;line-height:1.2}
+.tracks .pl{font-family:"JB",monospace;font-size:11px;letter-spacing:.14em;color:var(--dim)}
+.tracks li.on .t,.tracks li.on .pl{color:var(--mus)}
+.tracks li.on .n::before{content:"▶ "}
+.alhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+.alhead h3{font-size:clamp(40px,5vw,72px);font-stretch:125%;letter-spacing:-.04em}
+@media (max-width:900px){.album{grid-template-columns:1fr;gap:28px}.np{position:static}}
 @media (max-width:900px){
   .tile{width:calc(var(--w) * 1.8)}
   .links a{padding:7px 10px;font-size:10.5px;letter-spacing:.1em}.mark span{display:none}
@@ -254,13 +277,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="sec" id="music"><div class="wrap">
   <div class="kicker mono rv"><b>03</b>Music</div>
   <h2 class="rv">Songs at night,<br><span class="serif">beats by day.</span></h2>
-  <p class="lead rv">Two names, two sounds. Songs made with Suno as Yung Shmi, and beats as Winks.</p>
+  <p class="lead rv">Two names, two sounds. Songs made with Suno as Yung Shmi, and beats as Winks. Start with the album.</p>
   <div class="sleeves">
     <div class="sleeve" style="--lab:var(--mus)">
       <div class="cover c-shmi"><div class="mono">Songs · on Suno</div><h3>Yung<br>Shmi</h3>
         <div><div class="eqs"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.45s"></i></div>
         <p style="margin:14px 0 16px;font-weight:600">"It's Ya Boi."</p>
-        <div class="row"><a href="https://suno.com/@yungshmi">Listen on Suno ↗</a></div></div></div>
+        <div class="row"><a href="#album">Play Doom Scroll ↓</a><a href="https://suno.com/@yungshmi">Suno ↗</a></div></div></div>
       <div class="disc"></div>
     </div>
     <div class="sleeve" style="--lab:var(--tri)">
@@ -269,6 +292,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <p style="margin:14px 0 16px;font-weight:600;color:var(--dim)">@winksbeats</p>
         <div class="row"><a href="https://www.beatstars.com/winksbeats">BeatStars ↗</a><a href="https://www.youtube.com/@winksbeats">YouTube ↗</a><a href="https://www.instagram.com/winksbeats/">Instagram ↗</a></div></div></div>
       <div class="disc"></div>
+    </div>
+  </div>
+  <div class="album" id="album">
+    <div class="np rv">
+      <div class="art"><img id="npArt" src="https://cdn2.suno.ai/image_0629dd1d-fcd7-45e9-a839-6d01d1da2251.jpeg?width=720" alt=""><div class="meta"><div class="mono" style="color:var(--mus)">Now playing · Yung Shmi</div><b id="npT">Doom Scroll</b></div></div>
+      <div id="npSlot" class="ph mono">Loading the player…</div>
+    </div>
+    <div class="rv">
+      <div class="alhead"><div><div class="mono" style="color:var(--dim)">The album · 16 songs</div><h3>Doom <span class="serif" style="color:var(--mus)">Scroll</span></h3></div><a class="mono" href="https://suno.com/playlist/46cc883a-d249-43b2-997a-acccad4ac9ec" style="color:var(--mus)">Open on Suno ↗</a></div>
+      <ol class="tracks" id="tracks"><li data-id="edea1180-54ef-4444-b5dd-63f8cb077f3d"><button><span class="n">01</span><img src="https://cdn2.suno.ai/image_edea1180-54ef-4444-b5dd-63f8cb077f3d.jpeg?width=100" alt="" loading="lazy"><span class="t">Freelance</span><span class="pl">PLAY</span></button></li><li data-id="99bc9ad6-dc7e-450d-ada8-257c710e2810"><button><span class="n">02</span><img src="https://cdn2.suno.ai/image_99bc9ad6-dc7e-450d-ada8-257c710e2810.jpeg?width=100" alt="" loading="lazy"><span class="t">not mAI fault</span><span class="pl">PLAY</span></button></li><li data-id="0629dd1d-fcd7-45e9-a839-6d01d1da2251"><button><span class="n">03</span><img src="https://cdn2.suno.ai/image_0629dd1d-fcd7-45e9-a839-6d01d1da2251.jpeg?width=100" alt="" loading="lazy"><span class="t">Doom Scroll</span><span class="pl">PLAY</span></button></li><li data-id="355e5e2e-7df2-40be-b3b1-f0bae59872ca"><button><span class="n">04</span><img src="https://cdn2.suno.ai/image_355e5e2e-7df2-40be-b3b1-f0bae59872ca.jpeg?width=100" alt="" loading="lazy"><span class="t">Introverted</span><span class="pl">PLAY</span></button></li><li data-id="b84b2c37-1b4b-48d1-8a7d-960b59e27e62"><button><span class="n">05</span><img src="https://cdn2.suno.ai/image_b84b2c37-1b4b-48d1-8a7d-960b59e27e62.jpeg?width=100" alt="" loading="lazy"><span class="t">Disconnected</span><span class="pl">PLAY</span></button></li><li data-id="40fb1537-20a6-4a6a-b748-79604a94fb7e"><button><span class="n">06</span><img src="https://cdn2.suno.ai/image_40fb1537-20a6-4a6a-b748-79604a94fb7e.jpeg?width=100" alt="" loading="lazy"><span class="t">True</span><span class="pl">PLAY</span></button></li><li data-id="642078ea-6959-4087-8e74-0994b746c581"><button><span class="n">07</span><img src="https://cdn2.suno.ai/image_642078ea-6959-4087-8e74-0994b746c581.jpeg?width=100" alt="" loading="lazy"><span class="t">Spinning Beach Ball of Death</span><span class="pl">PLAY</span></button></li><li data-id="18941822-d5f4-403f-9a41-d678cd59a485"><button><span class="n">08</span><img src="https://cdn2.suno.ai/image_18941822-d5f4-403f-9a41-d678cd59a485.jpeg?width=100" alt="" loading="lazy"><span class="t">Gravity</span><span class="pl">PLAY</span></button></li><li data-id="3a363904-604d-4f1b-86db-a868f149267c"><button><span class="n">09</span><img src="https://cdn2.suno.ai/image_3a363904-604d-4f1b-86db-a868f149267c.jpeg?width=100" alt="" loading="lazy"><span class="t">Marketplace</span><span class="pl">PLAY</span></button></li><li data-id="03f3247d-a39e-44d1-a56b-17dd96e6eb20"><button><span class="n">10</span><img src="https://cdn2.suno.ai/image_03f3247d-a39e-44d1-a56b-17dd96e6eb20.jpeg?width=100" alt="" loading="lazy"><span class="t">Blackout</span><span class="pl">PLAY</span></button></li><li data-id="1641a498-7385-4c57-9bd2-fa5c75dc45ac"><button><span class="n">11</span><img src="https://cdn2.suno.ai/image_1641a498-7385-4c57-9bd2-fa5c75dc45ac.jpeg?width=100" alt="" loading="lazy"><span class="t">Shortcut</span><span class="pl">PLAY</span></button></li><li data-id="b9488472-1b7e-4a97-b8c7-be83548ba43b"><button><span class="n">12</span><img src="https://cdn2.suno.ai/image_b9488472-1b7e-4a97-b8c7-be83548ba43b.jpeg?width=100" alt="" loading="lazy"><span class="t">The Man Not in the Mirror</span><span class="pl">PLAY</span></button></li><li data-id="d0d95bec-7f46-4de5-ab45-a365b8c670a1"><button><span class="n">13</span><img src="https://cdn2.suno.ai/image_d0d95bec-7f46-4de5-ab45-a365b8c670a1.jpeg?width=100" alt="" loading="lazy"><span class="t">Imposter</span><span class="pl">PLAY</span></button></li><li data-id="aabc2649-1b77-43be-9e29-e0ab4975983b"><button><span class="n">14</span><img src="https://cdn2.suno.ai/image_aabc2649-1b77-43be-9e29-e0ab4975983b.jpeg?width=100" alt="" loading="lazy"><span class="t">Left Me On Read</span><span class="pl">PLAY</span></button></li><li data-id="86d05b5e-da05-4da9-8586-7d564d9cdc31"><button><span class="n">15</span><img src="https://cdn2.suno.ai/image_86d05b5e-da05-4da9-8586-7d564d9cdc31.jpeg?width=100" alt="" loading="lazy"><span class="t">Pink Eye</span><span class="pl">PLAY</span></button></li><li data-id="948b2085-5ed0-4b7f-b5a3-56ee65a98a39"><button><span class="n">16</span><img src="https://cdn2.suno.ai/image_948b2085-5ed0-4b7f-b5a3-56ee65a98a39.jpeg?width=100" alt="" loading="lazy"><span class="t">Cigarette</span><span class="pl">PLAY</span></button></li></ol>
     </div>
   </div>
 </div></section>
@@ -339,6 +372,17 @@ new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!vid.src) vid.s
 /* reveals */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
 document.querySelectorAll(".rv,.sleeve").forEach(el => io.observe(el));
+
+/* Doom Scroll: one Suno player, swapped as you pick songs */
+(() => { const slot = $("#npSlot"), art = $("#npArt"), tt = $("#npT"), list = $("#tracks"); let id = "0629dd1d-fcd7-45e9-a839-6d01d1da2251", loaded = false;
+  const mount = () => { slot.outerHTML = `<iframe id="npSlot" src="https://suno.com/embed/${id}" title="Suno player" allow="autoplay; encrypted-media" loading="lazy"></iframe>`; loaded = true; };
+  const mark = () => list.querySelectorAll("li").forEach(li => li.classList.toggle("on", li.dataset.id === id));
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); mount(); } }, { rootMargin: "400px 0px" }).observe($("#album"));
+  list.addEventListener("click", e => { const li = e.target.closest("li"); if (!li) return; id = li.dataset.id;
+    art.src = `https://cdn2.suno.ai/image_${id}.jpeg?width=720`; tt.textContent = li.querySelector(".t").textContent; mark();
+    const f = $("#npSlot"); if (f.tagName === "IFRAME") f.src = `https://suno.com/embed/${id}`; else mount();
+    if (innerWidth < 900) $("#album").scrollIntoView({ behavior: "smooth" }); });
+  mark(); })();
 kick();
 })();
 </script>
