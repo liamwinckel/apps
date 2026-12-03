@@ -130,8 +130,8 @@ section{position:relative}
 .sizes button{height:42px;padding:0 20px;border-radius:10px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);transition:background .35s var(--out),color .35s}
 .sizes button.on{background:var(--ink);color:#1a0f05}
 .szinfo{position:relative;margin-top:30px;min-height:190px}
-.szinfo div{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(12px);transition:opacity .5s var(--out),transform .5s var(--out);pointer-events:none}
-.szinfo div.on{opacity:1;transform:none;pointer-events:auto}
+.szinfo>div{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(12px);transition:opacity .5s var(--out),transform .5s var(--out);pointer-events:none}
+.szinfo>div.on{opacity:1;transform:none;pointer-events:auto}
 .szinfo b{display:block;font-family:var(--disp);font-size:clamp(40px,5vw,64px);text-transform:uppercase;line-height:.95}
 .szinfo b em{font-style:normal;color:var(--ink)}
 .szinfo small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-top:10px}
@@ -166,6 +166,15 @@ section{position:relative}
 .ps .track{gap:6px}.ps img{height:var(--h);width:auto;aspect-ratio:3/2;border-radius:2px;object-fit:cover}
 .wl.l .ps{translate:none}.wl.l .ps:nth-child(1){top:26px}.wl.l .ps:nth-child(2){top:auto;bottom:26px}
 .wl.s .track{transition:transform .7s cubic-bezier(.6,.05,.2,1)}
+.phcol{display:grid;justify-items:center;gap:18px}
+.scr[data-mode=video] .wl:not(.v){opacity:0!important;transition-delay:0s!important}
+.scr[data-mode=video] .wl.v{opacity:1;transition-delay:.25s}
+.vg{position:absolute;inset:0;background:#0b0a09}
+.vw{position:absolute;left:30px;right:12px;top:12px;bottom:12px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 3px #050404,0 0 26px rgba(255,190,120,.28);transition:left .75s var(--out)}
+.vw video{width:100%;height:100%;object-fit:cover;filter:sepia(.35) saturate(1.25) contrast(1.06) brightness(1.04)}
+.vw::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 22px rgba(0,0,0,.6)}
+.vp{position:absolute;left:9px;width:10px;height:16px;border-radius:3px;background:#e9dfcf;opacity:.85}.vp.a{top:calc(50% - 30px)}.vp.b{top:calc(50% + 14px)}
+.ve{position:absolute;left:5px;bottom:14px;writing-mode:vertical-rl;rotate:180deg;font-family:var(--mono);font-size:7px;letter-spacing:.2em;color:var(--ink);opacity:.8;white-space:nowrap}
 .dots{position:absolute;left:0;right:0;top:708px;display:flex;justify-content:center;gap:8px}
 .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}.dots i:first-child{background:#fff}
 .dock{position:absolute;left:12px;right:12px;bottom:12px;height:96px;border-radius:38px;display:flex;justify-content:space-around;align-items:center;padding:0 14px;
@@ -494,25 +503,30 @@ footer a:hover{color:var(--ink)}
   <div class="center reveal">
     <div class="edge">On your Home Screen</div>
     <h2>The film <em>keeps running.</em></h2>
-    <p class="lead">Small, medium and large. Let the strip roll on by itself, or wind it on a frame at a time with a tap. Large shows two strips, like a contact sheet.</p>
+    <p class="lead">Photo widgets and video widgets, in small, medium and large. Let the strip roll on by itself, wind it on a frame at a time with a tap, or loop a Super 8 clip in the projector gate.</p>
   </div>
   <div class="phx">
     <div class="phside reveal">
       <div class="sizes" id="sizes" role="tablist" aria-label="Widget size"><button class="on" data-sz="s" role="tab" aria-selected="true">Small</button><button data-sz="m" role="tab" aria-selected="false">Medium</button><button data-sz="l" role="tab" aria-selected="false">Large</button></div>
       <div class="szinfo" id="szinfo">
-        <div class="on" data-sz="s"><b>Small · <em>the gate</em></b><small>2 × 2 · tap to wind</small><p>One frame sits in the gate. Tap it to wind on to the next photo, or let a timer wind it for you.</p></div>
-        <div data-sz="m"><b>Medium · <em>the strip</em></b><small>4 × 2 · always rolling</small><p>The whole roll travels across your Home Screen, sprockets and all, a frame at a time.</p></div>
-        <div data-sz="l"><b>Large · <em>contact sheet</em></b><small>4 × 4 · two strips</small><p>Two strips running in opposite directions, like a contact sheet on the light table.</p></div>
+        <div class="on" data-sz="s" data-mode="photo"><b>Small · <em>the gate</em></b><small>Photo · 2 × 2 · tap to wind</small><p>One frame sits in the gate. Tap it to wind on to the next photo, or let a timer wind it for you.</p></div>
+        <div data-sz="m" data-mode="photo"><b>Medium · <em>the strip</em></b><small>Photo · 4 × 2 · always rolling</small><p>The whole roll travels across your Home Screen, sprockets and all.</p></div>
+        <div data-sz="l" data-mode="photo"><b>Large · <em>contact sheet</em></b><small>Photo · 4 × 4 · two strips</small><p>Two strips running in opposite directions, like a contact sheet on the light table.</p></div>
+        <div data-sz="s" data-mode="video"><b>Small · <em>the gate</em></b><small>Video · 2 × 2 · Super 8</small><p>A clip from your phone loops in the projector gate, stuttering along at 18 frames a second.</p></div>
+        <div data-sz="m" data-mode="video"><b>Medium · <em>the screen</em></b><small>Video · 4 × 2 · Super 8</small><p>The same clip, wider: lamp glow, flicker and the perforation beside the gate.</p></div>
+        <div data-sz="l" data-mode="video"><b>Large · <em>the projector</em></b><small>Video · 4 × 4 · Super 8</small><p>The full gate. Swap the projector for an old TV, a drive-in or a VHS tape with Pro.</p></div>
       </div>
     </div>
-    <div class="phbox reveal" id="phbox"><div class="phone" id="phone"><span class="sb a"></span><span class="sb b"></span><span class="sb c"></span><span class="sb d"></span><div class="bz">
+    <div class="phcol reveal"><div class="modes sizes" id="modes" role="tablist" aria-label="Widget type"><button class="on" data-mode="photo" role="tab" aria-selected="true">Photo widget</button><button data-mode="video" role="tab" aria-selected="false">Video widget</button></div>
+    <div class="phbox" id="phbox"><div class="phone" id="phone"><span class="sb a"></span><span class="sb b"></span><span class="sb c"></span><span class="sb d"></span><div class="bz">
       <div class="scr" id="scr" data-sz="s">
         <div class="sbar"><span>9:41</span><span class="r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.5 1.5a4.3 4.3 0 0 0-6 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.5 1.5a7.5 7.5 0 0 0-10.6 0z" fill="#fff"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#fff"/><path d="M25 4v4a2 2 0 0 0 0-4z" fill="#fff" fill-opacity=".4"/></svg></span></div>
         <div class="isl"></div>
         <div class="wid" id="wid">
           <div class="wl s"><div class="ps" style="--h:84px"><div class="track" id="pS"></div></div></div>
-          <div class="wl m"><div class="ps" style="--h:92px"><div class="track run" id="pM" style="--d:44s"></div></div></div>
-          <div class="wl l"><div class="ps" style="--h:112px"><div class="track run" id="pL1" style="--d:58s"></div></div><div class="ps" style="--h:112px"><div class="track run rev" id="pL2" style="--d:66s"></div></div></div>
+          <div class="wl m"><div class="ps" style="--h:92px"><div class="track" id="pM"></div></div></div>
+          <div class="wl l"><div class="ps" style="--h:112px"><div class="track" id="pL1"></div></div><div class="ps" style="--h:112px"><div class="track" id="pL2"></div></div></div>
+          <div class="wl v"><div class="vg"><div class="vw"><video id="wVid" muted loop playsinline preload="none" crossorigin="anonymous"></video><span class="flick"></span></div><span class="vp a"></span><span class="vp b"></span><span class="ve">◂ CNW SUPER 8 ▸ 18 FPS</span></div></div>
         </div>
         <div class="wlab">CineWidget</div>
         <div id="icons"></div>
@@ -521,6 +535,7 @@ footer a:hover{color:var(--ink)}
         <div class="hbar"></div>
       </div>
     </div></div></div>
+  </div>
   </div>
   <div class="wnotes">
     <div class="wnote reveal"><b>A roll per widget <span class="pro">PRO</span></b><p>Put a different roll on every widget: the beach trip on one, the dog on another.</p></div>
@@ -718,17 +733,20 @@ addEventListener("resize", () => { scenes.forEach(s => s.cur = null); kick(); })
 
 /* ---------- frames: develop once, reuse everywhere ---------- */
 /* real photographs (Unsplash) and clips (Pexels), developed on the page; each photo has a painted scene to fall back on */
-const U = id => `https://images.unsplash.com/photo-${id}?w=960&h=640&fit=crop&crop=faces,entropy&q=72&auto=format`;
-const PHOTOS = { sunset: ["1590767602124-234d1714ed92", "coast"], ocean: ["1763420164089-10b47cc3c7c2", "coast"], tokyo: ["1601042879364-f3947d3f9c16", "city"], car: ["1657222214001-2819cece6490", "road"],
-  trail: ["1490578474895-699cd4e2cf59", "peaks"], selfie: ["1751666494641-a395a2366c83", "palms"], dock: ["1756409845423-507f4a8c9b08", "lake"], skate: ["1784881212828-58c62d83873b", "road"],
-  beach: ["1536869338989-e7ffd2297454", "coast"], sparkle: ["1720850532034-34f7f6bce317", "city"], picnic: ["1763901326436-256ad090a6c9", "hills"], cake: ["1545696563-af8f6ec2295a", "city"],
-  nanas: ["1795278789950-c742d0a5a91b", "road"], sled: ["1745701363769-74d07d4dd2da", "peaks"], coffee: ["1582298538104-fe2e74c27f59", "city"], dog: ["1633587376982-a9c3d1f4ce65", "hills"],
-  frisbee: ["1673058293144-bab64b1ee1db", "hills"], jump: ["1562609291-a27621d3f4a1", "lake"], campfire: ["1758272960336-e304478e50de", "desert"] };
-const PHOTO_IDS = Object.keys(PHOTOS);
-F.photos(Object.fromEntries(PHOTO_IDS.map(k => [k, [U(PHOTOS[k][0]), PHOTOS[k][1]]])));
+const U = id => `https://images.unsplash.com/photo-${id}?w=960&h=640&fit=crop&q=72&auto=format`;
+// every photo on the page is used exactly once: take() hands out the next unused one, pick() claims a specific one
+const POOL = {"0":"1578158335529-27b8d78cfea5","1":"1564415051543-cb73a7468103","2":"1603881669207-82be1849d585","3":"1676504516355-acf93a96b387","4":"1657222214001-2819cece6490","8":"1552235743-ba02eafa3ebd","9":"1516370873344-fb7c61054fa9","10":"1590767602124-234d1714ed92","11":"1536869338989-e7ffd2297454","12":"1611083517823-b432dc3b7320","13":"1530541930197-ff16ac917b0e","14":"1496275068113-fff8c90750d1","15":"1655240030867-d8c5816022fd","16":"1617270602159-b567b11fed3b","17":"1626816900590-962998cc5776","18":"1680795082050-28f6495af899","19":"1536809188428-e8ecf663d0be","20":"1596653048881-dc30d5b20b00","21":"1760530327971-f8523426c60a","22":"1514479425649-0981aca9fe41","23":"1655993825004-f7ec683a75f4","24":"1758789789912-4c100697bbc0","25":"1597595735637-05a49627ee29","26":"1795980264197-9e1804fe0929","27":"1606092195730-5d7b9af1efc5","28":"1502086223501-7ea6ecd79368","29":"1776243773206-a29b683c97fb","30":"1440288736878-766bd5839edb","31":"1599376672737-bd66af54c8f5","33":"1517164850305-99a3e65bb47e","34":"1638202951770-2240942c7d1c","35":"1761839262867-af53d08b0eb5","36":"1546615128-c0675675e61c","37":"1773000583303-60d7aeaaf0c5","38":"1569392172570-40916438c201","40":"1743635562441-12dd602fa169","41":"1500499284653-0db5113b0388","42":"1554230410-cd6f2b9be2b8","44":"1608733435665-41d27bc242e5","47":"1765947383401-87cfa7d3e568","48":"1527529482837-4698179dc6ce","51":"1628336707631-68131ca720c3","52":"1631857455684-a54a2f03665f","54":"1478131143081-80f7f84ca84d","56":"1573111651692-39ec7f38fec9","59":"1530046653187-118937de7646","60":"1633431305705-c2438b770dbc","61":"1619537904870-1ca5dfb34cce","62":"1633431305692-00a2f1a5c3d5","64":"1705578875333-60a523dad834","65":"1687178949804-86105ab29192","70":"1788820194463-08c442c7396c","71":"1708578120987-79ff2d6ce4d6","72":"1613109040830-ffdd96756f5e","73":"1630371223444-708db033c7c6","74":"1657735794340-b1ee5512ee89","75":"1601325561150-3102333057f5","76":"1513420901937-0b9c3ddb6b49","77":"1622495966349-2857f74777a0","79":"1601325561142-cd22050033e3","81":"1593100126453-19b562a800c1","82":"1689782243186-ac0da84bb1ff","83":"1654321247660-611000f17f30","84":"1655070748916-75871ab03c87","86":"1577897113051-1a0395bfc3e2","87":"1662987619545-1844207dedac","88":"1585813597616-63e881759e9d","89":"1556025414-a9a870d05014","91":"1603739421258-4aa79ad860df","92":"1544655952-f05bd46f86e5","93":"1612297561428-6ca218aec064","94":"1520891601894-dedf729f78f8","95":"1613766933735-56b79febf0df","96":"1582548962758-37fbb26b973c","98":"1571210917553-8509b1db9322","99":"1534177616072-ef7dc120449d","101":"1783119548884-62ac580ceba6","102":"1530062845289-9109b2c9c868","103":"1560749003-f4b1e17e2dff","105":"1523301343968-6a6ebf63c672","106":"1621112904887-419379ce6824","108":"1517699418036-fb5d179fef0c","109":"1613450861177-c281f178b920","113":"1526485641275-3b11a42acd44","114":"1569611566310-44d14cc8ed86","115":"1659107734893-218d909bf2d4","116":"1568278168565-0a3403dc9225","117":"1650947616344-d1e84b47bc8b","119":"1790306816506-4bb326cf997c","120":"1761162840849-4c1fa8aa3e83","121":"1775658503287-96d73e618c8f","122":"1769534808400-461584320f35","124":"1775658503296-d6206e41b048","125":"1597858274576-cc6e96ee971d","126":"1530047139082-5435ca3c4614","127":"1539635278303-d4002c07eae3","128":"1761839256602-0e28a5ab928d","129":"1511988617509-a57c8a288659","130":"1536010305525-f7aa0834e2c7","131":"1761839256545-4268b03606c0","132":"1681641095463-b4d3693a0ee3","133":"1491438590914-bc09fcaaf77a","134":"1761839257349-037aea1d94de","135":"1542037104857-ffbb0b9155fb","136":"1529180979161-06b8b6d6f2be","137":"1786594910954-707048f99aba","138":"1475503572774-15a45e5d60b9","139":"1622610607501-32ac9c927216","140":"1772305436753-e308844ecda2","141":"1531983412531-1f49a365ffed","143":"1761839258568-fd466a93f68b","144":"1459749411175-04bf5292ceea","147":"1429962714451-bb934ecdc4ec","149":"1787169143208-455decfe5da7","150":"1501386761578-eac5c94b800a","153":"1787240663846-598e1033a919","154":"1490578474895-699cd4e2cf59","155":"1548957175-84f0f9af659e","156":"1758599669009-5a9002c09487","157":"1536607961765-592e80bcc19e","159":"1770563182273-e9030a5f24df","161":"1520880867055-1e30d1cb001c","162":"1466378284817-a6b7fd50cc68","163":"1606438472743-ba3403ac13f1","164":"1619334910286-c613d0d1a4d1","166":"1590595156335-f7d057878a24","167":"1790699590970-158ce32151da","168":"1785582192237-e6cbc21fe32b","169":"1785631906219-360cf294c7ab","170":"1778145241562-08537f24ee8e","171":"1490723186985-6d7672633c86","173":"1530789253388-582c481c54b0","174":"1501631259223-89d4e246ed23","175":"1539576776193-2c07122e5fee","176":"1523225918988-00624e6d8fee","177":"1541268944410-5b020609992d","178":"1682686578842-00ba49b0a71a","179":"1494137319847-a9592a0e73ed","180":"1583939411023-14783179e581","182":"1758810409996-583f3bad7d51","183":"1714972383570-44ddc9738355","189":"1537211790624-e6f568af4b13","190":"1616425642460-8496b486ad05","191":"1600671673011-f874cb620a91","192":"1795278789950-c742d0a5a91b","193":"1791399130494-2494b0c8050c","194":"1626541296924-98d6d42c04dc","195":"1769754709707-66dfcf9544f2","196":"1652567626041-dfb3cfbd7cc4","198":"1587300003388-59208cc962cb","199":"1718877399241-bec408ac6606","201":"1614077595151-abeb2550c49c","202":"1594922009922-d1665ed9ce44","203":"1778272364550-520219b07f52","204":"1567644495368-82cb64d087f4","205":"1613857807652-2e70ca92cd1f","206":"1704361296813-51c6f3ed9fca","207":"1739080662561-74acabd779de","211":"1729544091518-636c9849e22b","212":"1729544091528-a08e7dae4e79","222":"1762595537091-9164799c729a","224":"1752650143889-2ac819371ca1","225":"1602206547625-ac025cf82000","227":"1489710437720-ebb67ec84dd2","228":"1600653019010-b6d824f90843","229":"1506432499555-221afc0fa13a","230":"1561525139-24b6a1a9378a","231":"1637082060997-26ab06a34d8d","232":"1595539635926-275a55e57129","233":"1556815798-86e1fc06afc4","234":"1613098462616-c87fc6b3e578","236":"1564485986486-06f447a399d8","241":"1542727568-395b760e571d","244":"1564947876491-cc3d00cd86ae","245":"1472653816316-3ad6f10a6592","246":"1472653431158-6364773b2a56","247":"1500293669-115211273e5c","248":"1469488865564-c2de10f69f96","249":"1484494789010-20fc1a011197","251":"1595239095139-6aa95ea7c620","252":"1562065320-2076f5c62760","253":"1723743809861-0e035898de75","254":"1511632765486-a01980e01a18","256":"1506869640319-fe1a24fd76dc","257":"1495837174058-628aafc7d610","259":"1510018407610-ec28c7890e6d","261":"1618720646037-fafa9f92fdc7","262":"1507539989371-99615e449486"};
+const FB = ["coast", "hills", "city", "road", "peaks", "palms", "lake", "desert"];
+F.photos(Object.fromEntries(Object.entries(POOL).map(([k, id], i) => ["p" + k, [U(id), FB[i % FB.length]]])));
+const RESERVED = new Set([12, 64, 48, 198, 173, 92, 93, 176, 144, 147].map(k => "p" + k)), USED = new Set(), ORDER = Object.keys(POOL).map(k => "p" + k);
+let tp = 0;
+const take = () => { while (RESERVED.has(ORDER[tp]) || USED.has(ORDER[tp])) tp++; USED.add(ORDER[tp]); return ORDER[tp++]; };
+const pick = k => { USED.add("p" + k); return "p" + k; };
 const PX = "https://videos.pexels.com/video-files/";
-const CLIPS = { beach: PX + "10495030/10495030-sd_640_338_25fps.mp4", dog: PX + "12130356/12130356-sd_640_360_30fps.mp4", sparkle: PX + "31948664/13612117_640_360_25fps.mp4",
-  drive: PX + "39925769/17035215_640_360_24fps.mp4", splash: PX + "8873128/8873128-sd_640_360_25fps.mp4" };
+const CLIPS = { sparkle: PX + "31948664/13612117_640_360_25fps.mp4", lake: PX + "38527501/16362838_640_360_24fps.mp4", birthday: PX + "7600586/7600586-sd_640_360_25fps.mp4",
+  snowdogs: PX + "10774275/10774275-sd_640_360_24fps.mp4", campfire: PX + "15327197/15327197-sd_640_270_24fps.mp4", splash: PX + "8873128/8873128-sd_640_360_25fps.mp4",
+  dog: PX + "12130356/12130356-sd_640_360_30fps.mp4", skate: PX + "4824428/4824428-sd_640_360_30fps.mp4", picnic: PX + "7670256/7670256-sd_640_360_25fps.mp4",
+  kidsbeach: PX + "11403981/11403981-sd_640_360_30fps.mp4", drive: PX + "39925769/17035215_640_360_24fps.mp4" };
 const frameCache = {};
 async function frameURL(scene, stock, o = {}) {
   await F.ready(scene);
@@ -745,8 +763,8 @@ async function fillTrack(el, combos, o = {}) {
 }
 
 /* hero strips */
-const HERO1 = [["sunset", "honey200"], ["ocean", "chrome100"], ["tokyo", "night800t"], ["car", "expired98", { leaks: true, date: "'98 7 02" }], ["trail", "reel50d"], ["selfie", "portrait400"], ["dock", "reel500t"], ["skate", "sunny100"]];
-const HERO2 = [["beach", "mono400"], ["sparkle", "violet400"], ["picnic", "instant600"], ["cake", "flash800"], ["nanas", "sunset1974"], ["sled", "frost160"], ["coffee", "pastel160"], ["dog", "vivid50"]];
+const HERO1 = [[take(), "honey200"], [take(), "chrome100"], [take(), "night800t"], [take(), "expired98", { leaks: true, date: "'98 7 02" }], [take(), "reel50d"], [take(), "portrait400"], [take(), "reel500t"], [take(), "sunny100"]];
+const HERO2 = [[take(), "mono400"], [take(), "violet400"], [take(), "instant600"], [take(), "flash800"], [take(), "sunset1974"], [take(), "frost160"], [take(), "pastel160"], [take(), "vivid50"]];
 fillTrack($("#hs1"), HERO1, { w: 390, labels: true }).then(() => fillTrack($("#hs2"), HERO2, { w: 300, labels: true }));
 const hstrips = $("#hstrips"), hcopy = $("#hcopy"), hint = $("#hint");
 scenes.push({ el: $("#top"), fn: p => {
@@ -790,6 +808,7 @@ function Dial(el, stops, opts = {}) {
   draw(); return d;
 }
 
+const DARK = pick(12);
 /* the darkroom preview */
 const DSTOCKS = ["honey200", "portrait400", "night800t", "chrome100", "mono400", "expired98", "reel500t", "instant600"];
 const GRAINS = [["Off", 0], ["Fine", .5], ["Medium", 1], ["Heavy", 1.75]];
@@ -799,7 +818,7 @@ let front = devA, back = devB, devToken = 0;
 async function redevelop() {
   const tok = ++devToken; devEl.classList.add("developing");
   const st = DSTOCKS[opts.stock];
-  const url = await frameURL("ocean", st, { w: 720, h: 480, grain: GRAINS[opts.grain][1], halation: opts.halation, leaks: opts.leaks, date: opts.date ? "'26 12 01" : null, seed: 3 });
+  const url = await frameURL(DARK, st, { w: 720, h: 480, grain: GRAINS[opts.grain][1], halation: opts.halation, leaks: opts.leaks, date: opts.date ? "'26 12 01" : null, seed: 3 });
   if (tok !== devToken) return;
   back.src = url; await (back.decode ? back.decode().catch(() => {}) : 0);
   if (tok !== devToken) return;
@@ -852,17 +871,35 @@ function setSize(sz) {
   curSz = sz; scr.dataset.sz = sz;
   slots(sz).forEach(([x, y, on], i) => { const e = icEls[i]; e.style.transform = `translate3d(${x.toFixed(1)}px,${y}px,0) scale(${on ? 1 : .6})`; e.classList.toggle("gone", !on); });
   document.querySelectorAll("#sizes button").forEach(b => { const on = b.dataset.sz === sz; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
-  document.querySelectorAll("#szinfo div").forEach(d => d.classList.toggle("on", d.dataset.sz === sz));
+  syncInfo();
 }
+let curMode = "photo";
+const syncInfo = () => document.querySelectorAll("#szinfo>div").forEach(d => d.classList.toggle("on", d.dataset.sz === curSz && d.dataset.mode === curMode));
+const wVid = $("#wVid");
+function playWidgetVid() { const on = phoneVis && curMode === "video" && !document.hidden;
+  if (on) { if (!wVid.src) wVid.src = CLIPS.lake; const p = wVid.play(); if (p) p.catch(() => {}); } else wVid.pause(); }
+function setMode(m) { curMode = m; scr.dataset.mode = m; syncInfo(); playWidgetVid();
+  document.querySelectorAll("#modes button").forEach(b => { const on = b.dataset.mode === m; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); }); }
+document.querySelectorAll("#modes button").forEach(b => b.addEventListener("click", () => { audio(); click(1.1); setMode(b.dataset.mode); }));
 setSize("s");
 let userPicked = false, phoneVis = false;
 document.querySelectorAll("#sizes button").forEach(b => b.addEventListener("click", () => { userPicked = true; audio(); click(1.1); setSize(b.dataset.sz); }));
-new IntersectionObserver(es => phoneVis = es[0].isIntersecting, { threshold: .35 }).observe(phbox);
+new IntersectionObserver(es => { phoneVis = es[0].isIntersecting; playWidgetVid(); if (phoneVis) requestAnimationFrame(stripTick); }, { threshold: .2 }).observe(phbox);
+// the strips in the medium and large widgets roll at a steady speed, driven here rather than by CSS
+const ROLL = [["#pM", 34], ["#pL1", 30], ["#pL2", -30]].map(([sel, v]) => ({ el: $(sel), v, x: 0 }));
+let rollT = 0;
+function stripTick(t) {
+  if (!phoneVis) { rollT = 0; return; }
+  requestAnimationFrame(stripTick);
+  const dt = rollT ? Math.min(.05, (t - rollT) / 1000) : 0; rollT = t;
+  for (const r of ROLL) { const half = r.el.scrollWidth / 2; if (!half) continue;
+    r.x -= r.v * dt; if (r.x <= -half) r.x += half; if (r.x > 0) r.x -= half; r.el.style.transform = `translate3d(${r.x.toFixed(2)}px,0,0)`; }
+}
 setInterval(() => { if (phoneVis && !userPicked && !document.hidden) setSize({ s: "m", m: "l", l: "s" }[curSz]); }, 4600);
 idle(async () => {
-  await fillTrack($("#pM"), [["sunset", "honey200"], ["dog", "portrait400"], ["ocean", "chrome100"], ["tokyo", "night800t"], ["trail", "reel50d"], ["car", "expired98", { leaks: true }]], { w: 300 });
+  await fillTrack($("#pM"), [[take(), "honey200"], [take(), "portrait400"], [take(), "chrome100"], [take(), "night800t"], [take(), "reel50d"], [take(), "expired98", { leaks: true }]], { w: 300 });
   // small: one frame in the gate, winding on
-  const pS = $("#pS"), combos = [["selfie", "portrait400"], ["dock", "honey200"], ["cake", "flash800"], ["picnic", "instant600"], ["skate", "sunny100"]];
+  const pS = $("#pS"), combos = [[take(), "portrait400"], [take(), "honey200"], [take(), "flash800"], [take(), "instant600"], [take(), "sunny100"]];
   const urls = []; for (const [sc, st] of combos) urls.push(await frameURL(sc, st, { w: 260, h: 260 * 2 / 3 }));
   pS.innerHTML = urls.concat(urls[0]).map(u => cellHTML(u)).join(""); pS.style.marginLeft = ((155 - 126) / 2) + "px";
   let n = 0;
@@ -870,8 +907,8 @@ idle(async () => {
     if (n === urls.length) setTimeout(() => { pS.style.transition = "none"; n = 0; pS.style.transform = "translate3d(0,0,0)"; void pS.offsetWidth; pS.style.transition = ""; }, 760); };
   $("#wid").addEventListener("click", () => { if (curSz === "s") { audio(); wind(); } });
   setInterval(() => { if (phoneVis && curSz === "s" && !document.hidden) wind(); }, 1500);
-  await fillTrack($("#pL1"), [["beach", "mono400"], ["coffee", "mono400"], ["jump", "mono400"], ["nanas", "mono400"], ["frisbee", "mono400"]], { w: 320 });
-  await fillTrack($("#pL2"), [["campfire", "mono400"], ["trail", "mono400"], ["sled", "silk100"], ["sparkle", "grit400"], ["car", "mono400"]], { w: 320 });
+  await fillTrack($("#pL1"), [[take(), "mono400"], [take(), "mono400"], [take(), "mono400"], [take(), "mono400"], [take(), "mono400"]], { w: 320 });
+  await fillTrack($("#pL2"), [[take(), "mono400"], [take(), "mono400"], [take(), "silk100"], [take(), "grit400"], [take(), "mono400"]], { w: 320 });
 });
 
 /* ---------- projector: a real clip, run at 18 frames a second ---------- */
@@ -893,14 +930,14 @@ new IntersectionObserver(es => { const on = es[0].isIntersecting;
   if (on) { if (!pv.src) pv.src = CLIPS.sparkle; const p = pv.play(); if (p) p.catch(() => {}); if (!projOn) { projOn = true; requestAnimationFrame(projLoop); } }
   else { projOn = false; pv.pause(); stopHum(); } }, { rootMargin: "100px 0px" }).observe($("#screen"));
 /* ---------- burns ---------- */
-frameURL("tokyo", "reel500t", { w: 960, h: 540, seed: 2 }).then(u => $("#burnUnder").src = u);
+frameURL(pick(64), "reel500t", { w: 960, h: 540, seed: 2 }).then(u => $("#burnUnder").src = u);
 const bv = $("#burnVid");
 new IntersectionObserver(es => { if (es[0].isIntersecting) { if (bv.preload !== "auto") { bv.preload = "auto"; } const p = bv.play(); if (p) p.catch(() => {}); }
   else bv.pause(); }, { threshold: .35 }).observe($("#bframe"));
 bv.addEventListener("playing", () => { const on = () => bv.classList.add("on"); bv.requestVideoFrameCallback ? bv.requestVideoFrameCallback(on) : setTimeout(on, 120); });
 
 /* ---------- stock room ---------- */
-const STOCK_ORDER = Object.keys(ST), SCN = PHOTO_IDS;
+const STOCK_ORDER = Object.keys(ST), SCN = null;
 const srows = $("#srows");
 (async () => {
   const half = Math.ceil(STOCK_ORDER.length / 2), rows = [STOCK_ORDER.slice(0, half), STOCK_ORDER.slice(half)];
@@ -908,7 +945,7 @@ const srows = $("#srows");
   const rowEls = [...srows.children];
   for (let r = 0; r < 2; r++) {
     let html = "";
-    for (let i = 0; i < rows[r].length; i++) { const id = rows[r][i], s = ST[id]; const u = await frameURL(SCN[(i * 2 + r * 7) % SCN.length], id, { w: 300, h: 200 });
+    for (let i = 0; i < rows[r].length; i++) { const id = rows[r][i], s = ST[id]; const u = await frameURL(take(), id, { w: 300, h: 200 });
       html += `<div class="box"><img src="${u}" alt="" decoding="async"><div class="bt"><div class="nm"><b>${s.name}</b><span>${s.speed}</span></div><div class="cd">${s.code}${s.pack ? " · " + s.pack.toUpperCase() : ""}${F.FREE.includes(id) ? "" : ' <span class="pro">PRO</span>'}</div><p>${s.blurb}</p></div></div>`;
       await new Promise(res => idle(res)); }
     rowEls[r].innerHTML = html + html;
@@ -918,8 +955,8 @@ const srows = $("#srows");
 const FILTERS = [["Straight", 0], ["Bleach Bypass", 0], ["Cross Process", 0], ["Sepia", 0], ["Teal & Orange", 1], ["Golden Print", 1], ["Matte", 1], ["Split Tone", 1], ["Cyanotype", 1], ["Infrared", 1], ["Day for Night", 1], ["Redscale", 1], ["Snow Day", 1], ["Fireside", 1]];
 $("#filters").innerHTML = FILTERS.map(([n, p]) => `<span class="${p ? "pr" : ""}">${n}</span>`).join("");
 const PRESETS = [["Golden Hour", "Warm 35mm, gentle grain, a glow on the highlights"], ["Night Drive", "Tungsten blues, pushed grain, glowing lights"], ["Home Movie", "Faded Super 8 feel with weave and leaks"], ["Contact Sheet", "Black and white, still, tap through each frame"], ["Slide Show", "Punchy slide film in square frames, unhurried"], ["Studio Portrait", "Soft pastel skin tones on medium format"], ["Summer '98", "A found roll: faded, light-leaked, date-stamped"], ["Noir", "Hard black and white, heavy grain, fixed gate"], ["Blockbuster", "Cinema tungsten stock, teal and orange grade"], ["Lab Accident", "Slide film cross-processed: wild yellows and cyans"], ["Moonlight", "Day for night on cinema stock, gate fixed"], ["Pink World", "Infrared colour: trees turn candy pink"], ["Blueprint", "Silky black and white, printed as a cyanotype"], ["First Snow", "Winter '26: pale snow light, cool and quiet"], ["Fireside", "Winter '26: candle-lit amber, glowing lights"], ["Backwards Roll", "Redscale: the roll loaded the wrong way round"]];
-const PRESET_SHOTS = [["sunset", "honey200"], ["tokyo", "night800t"], ["dock", "expired98", { leaks: true }], ["trail", "mono400"], ["beach", "chrome100"], ["selfie", "pastel160"], ["car", "expired98", { leaks: true, date: "'98 7 02" }], ["coffee", "grit400"],
-  ["skate", "reel500t"], ["picnic", "vivid50"], ["ocean", "night800t"], ["frisbee", "violet400"], ["jump", "silk100"], ["sled", "frost160"], ["campfire", "hearth800t"], ["nanas", "sunset1974"]];
+const PRESET_SHOTS = [[take(), "honey200"], [take(), "night800t"], [take(), "expired98", { leaks: true }], [take(), "mono400"], [take(), "chrome100"], [take(), "pastel160"], [take(), "expired98", { leaks: true, date: "'98 7 02" }], [take(), "grit400"],
+  [take(), "reel500t"], [take(), "vivid50"], [take(), "night800t"], [take(), "violet400"], [take(), "silk100"], [take(), "frost160"], [take(), "hearth800t"], [take(), "sunset1974"]];
 $("#presets").innerHTML = PRESETS.map(([n, b], i) => `<div class="slate reveal"><img alt="${n} preset" decoding="async"><div class="no">PRESET ${String(i + 1).padStart(2, "0")}</div><b>${n}</b><p>${b}</p></div>`).join("");
 new IntersectionObserver(async (es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect();
   const imgs = [...document.querySelectorAll("#presets img")];
@@ -927,7 +964,7 @@ new IntersectionObserver(async (es, ob) => { if (!es[0].isIntersecting) return; 
 }, { rootMargin: "700px 0px" }).observe($("#presets"));
 
 /* ---------- shared rolls ---------- */
-const SHARED = [["selfie", "portrait400"], ["dog", "honey200"], ["beach", "chrome100"], ["campfire", "reel500t"]];
+const SHARED = [[take(), "portrait400"], [take(), "honey200"], [take(), "chrome100"], [take(), "reel500t"]];
 (async () => {
   const urls = []; for (const [sc, st] of SHARED) urls.push(await frameURL(sc, st, { w: 300, h: 200 }));
   const A = $("#slotA"), B = $("#slotB"), link = $("#link"); let i = 0, vis = false;
@@ -940,8 +977,8 @@ const SHARED = [["selfie", "portrait400"], ["dog", "honey200"], ["beach", "chrom
     put(A, urls[i], true); await sleep(1300); link.classList.remove("go"); void link.offsetWidth; link.classList.add("go"); await sleep(900); put(B, urls[i], true); }
 })();
 idle(async () => {
-  await fillTrack($("#exS"), [["tokyo", "night800t"], ["selfie", "portrait400"], ["skate", "sunny100"]], { w: 180 });
-  await fillTrack($("#exQ"), [["car", "expired98"], ["sunset", "honey200"], ["trail", "mono400"]], { w: 180 });
+  await fillTrack($("#exS"), [[take(), "night800t"], [take(), "portrait400"], [take(), "sunny100"]], { w: 180 });
+  await fillTrack($("#exQ"), [[take(), "expired98"], [take(), "honey200"], [take(), "mono400"]], { w: 180 });
 });
 
 /* ---------- coming soon: every frame and screen, shown rather than listed ---------- */
@@ -971,55 +1008,52 @@ const vid = (clip, cls = "") => `<video class="${cls}" muted loop playsinline pr
 const postmark = `<svg viewBox="0 0 120 60"><g fill="none" stroke="#1c1c24" stroke-width="2.2"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="17" stroke-width="1"/><path d="M60 18c8-5 16 5 24 0s16 5 24 0M60 30c8-5 16 5 24 0s16 5 24 0M60 42c8-5 16 5 24 0s16 5 24 0"/></g><text x="30" y="28" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="8" fill="#1c1c24">LISBON</text><text x="30" y="38" text-anchor="middle" font-family="Courier New,monospace" font-size="6.5" fill="#1c1c24">3 DEC 26</text></svg>`;
 async function buildFrames() {
   const fp = [...document.querySelectorAll("#fFrames .fp")], set = (i, html, cls) => { fp[i].innerHTML = html; if (cls) fp[i].classList.add(cls); };
-  let u = await devs([["sunset", "honey200"], ["dog", "portrait400"], ["ocean", "chrome100"], ["tokyo", "night800t"]]);
+  let u = await devs([[take(), "honey200"], [take(), "portrait400"], [take(), "chrome100"], [take(), "night800t"]]);
   set(0, `<div class="fs"><span class="ep">◂ HNY 200-5 ▸ 12A &nbsp; LISBON · 2026</span><div class="track">${run2(u) + run2(u)}</div></div>`);
-  u = await devs([["skate", "sunny100"], ["picnic", "flash800"], ["beach", "chrome100"], ["cake", "flash800"]], 240); const pu = []; for (const x of u) pu.push(await pixelate(x));
+  u = await devs([[take(), "sunny100"], [take(), "flash800"], [take(), "chrome100"], [take(), "flash800"]], 240); const pu = []; for (const x of u) pu.push(await pixelate(x));
   set(1, `<div class="fs px"><span class="ep">▸ CINEWIDGET ▸ 8-BIT</span><div class="track" style="animation-timing-function:steps(240)">${run2(pu) + run2(pu)}</div></div>`);
-  u = await devs([["car", "reel500t"], ["tokyo", "reel500t"], ["trail", "reel50d"], ["ocean", "reel500t"]]);
+  u = await devs([[take(), "reel500t"], [take(), "reel500t"], [take(), "reel50d"], [take(), "reel500t"]]);
   const c35 = u.map(x => `<div class="fc">${im(x)}<span class="snd"></span></div>`).join("");
   set(2, `<div class="fs c35"><div class="track">${c35 + c35}</div></div>`);
-  u = await devs([["picnic", "portrait400"], ["selfie", "portrait400"], ["beach", "portrait400"], ["frisbee", "portrait400"]]);
+  u = await devs([[take(), "portrait400"], [take(), "portrait400"], [take(), "portrait400"], [take(), "portrait400"]]);
   set(3, `<div class="fs neg"><span class="ep">◂ CNW 400-2 ▸ 14 &nbsp;▸ 15 &nbsp;▸ 16</span><div class="track">${run2(u) + run2(u)}</div></div>`);
-  u = await devs([["dock", "expired98"], ["jump", "expired98", { leaks: true }], ["sparkle", "expired98"], ["car", "expired98"]]);
+  u = await devs([[take(), "expired98"], [take(), "expired98", { leaks: true }], [take(), "expired98"], [take(), "expired98"]]);
   const s8 = u.map(x => `<div class="fc">${im(x)}</div>`).join("");
   set(4, `<div class="fs s8"><div class="track" style="animation-duration:22s">${s8 + s8}</div></div>`);
-  u = await devs([["selfie", "instant600"], ["cake", "instant600"], ["dog", "instant600"]], 300);
-  set(5, P("ins", "left:7cqw;top:12cqw;rotate:-7deg;--dl:-1s", im(u[0]) + `<span class="hand">Lisbon '26</span>`) + P("ins", "left:58cqw;top:9cqw;rotate:5deg;--dl:-4s", im(u[2]) + `<span class="hand">Max!!</span>`) + P("ins", "left:33cqw;top:22cqw;rotate:-1deg;--dl:-2.5s", im(u[1]) + `<span class="hand">30 ♡</span>`), "wood");
-  u = await devs([["trail", "chrome100"], ["ocean", "chrome100"], ["nanas", "chrome100"]], 300);
+  u = await devs([[pick(173), "instant600"], [pick(48), "instant600"], [pick(198), "instant600"]], 300);
+  set(5, P("ins", "left:7cqw;top:12cqw;rotate:-7deg;--dl:-1s", im(u[0]) + `<span class="hand">summer '26</span>`) + P("ins", "left:58cqw;top:9cqw;rotate:5deg;--dl:-4s", im(u[2]) + `<span class="hand">Max!!</span>`) + P("ins", "left:33cqw;top:22cqw;rotate:-1deg;--dl:-2.5s", im(u[1]) + `<span class="hand">30 ♡</span>`), "wood");
+  u = await devs([[take(), "chrome100"], [take(), "chrome100"], [take(), "chrome100"]], 300);
   set(6, u.map((x, k) => P("sm", ["left:5cqw;top:9cqw;rotate:-5deg", "left:61cqw;top:8cqw;rotate:-2deg", "left:33cqw;top:31cqw;rotate:3deg"][k] + `;--dl:-${k * 2}s`, `<span class="t2">◂ ▸</span>${im(x)}<span class="t">CHROME 100 · 0${k + 4}</span>`)).join(""), "light");
-  u = await devs([["beach", "vivid50"], ["tokyo", "night800t"], ["sled", "frost160"]], 300);
+  u = await devs([[take(), "vivid50"], [take(), "night800t"], [take(), "frost160"]], 300);
   set(7, u.map((x, k) => P("stp", ["left:7cqw;top:15cqw;rotate:-4deg", "left:37cqw;top:24cqw;rotate:3deg", "left:66cqw;top:12cqw;rotate:-3deg"][k] + `;--dl:-${k * 2}s`, im(x) + `<span class="v">${["45", "90", "45"][k]}</span>`)).join("") + `<div class="pm" style="left:27cqw;top:18cqw;rotate:-8deg">${postmark}</div>`, "paper");
-  u = await devs([["tokyo", "night800t"], ["car", "reel500t"]]);
+  u = await devs([[pick(144), "night800t"], [pick(147), "reel500t"]]);
   set(8, P("tk", "left:5cqw;top:9cqw;rotate:-5deg;--dl:-1s", `<div class="ph">${im(u[0])}</div><div class="stub"><b>ADMIT ONE</b><small>No 0024</small></div>`) + P("tk", "left:27cqw;top:37cqw;rotate:4deg;--dl:-3s", `<div class="ph">${im(u[1])}</div><div class="stub"><b>ADMIT ONE</b><small>No 0025</small></div>`), "velvet");
-  u = await devs([["nanas", "sunset1974"], ["picnic", "sunset1974"], ["jump", "sunset1974"]], 300);
+  u = await devs([[take(), "sunset1974"], [take(), "sunset1974"], [take(), "sunset1974"]], 300);
   set(9, u.map((x, k) => `<div class="prt" style="${["left:6cqw;top:12cqw;rotate:-6deg", "left:52cqw;top:9cqw;rotate:5deg", "left:28cqw;top:35cqw;rotate:-1deg"][k]};--dl:-${k * 2}s;box-shadow:none;filter:drop-shadow(0 1.2cqw 1.6cqw rgba(0,0,0,.5))"><div class="dk" style="clip-path:${deckle()}">${im(x)}</div></div>`).join(""), "wood");
-  u = await devs([["coffee", "portrait400"], ["frisbee", "honey200"], ["skate", "sunny100"]], 300);
+  u = await devs([[take(), "portrait400"], [take(), "honey200"], [take(), "sunny100"]], 300);
   set(10, u.map((x, k) => P("tp", ["left:6cqw;top:15cqw;rotate:-3deg", "left:35cqw;top:23cqw;rotate:2deg", "left:63cqw;top:12cqw;rotate:-4deg"][k] + ";animation:none", im(x))).join(""), "wall");
-  u = await devs([["jump", "sunny100"]], 480);
+  u = await devs([[take(), "sunny100"]], 480);
   set(11, `<img class="full" src="${u[0]}" alt="">${camOv}`);
-  u = await devs([["ocean", "honey200"]], 480);
+  u = await devs([[pick(176), "honey200"]], 480);
   set(12, P("pc", "left:11cqw;top:12cqw;rotate:-3deg", `<div class="in">${im(u[0])}<span class="g hand">Greetings from</span><span class="pl">LISBON</span></div>`), "wood");
-  u = await devs([["campfire", "hearth800t"], ["sled", "frost160"], ["dog", "honey200"]], 300);
-  set(13, u.map((x, k) => P("sbk", ["left:6cqw;top:8cqw;rotate:-3deg", "left:54cqw;top:13cqw;rotate:4deg", "left:25cqw;top:41cqw;rotate:-1deg"][k] + ";animation:none", im(x) + "<i></i><i></i><i></i><i></i>")).join("") + `<span class="hand" style="left:66cqw;top:53cqw">winter '26 ♡</span><span class="hand" style="left:8cqw;top:44cqw;rotate:6deg">cabin!</span>`, "kraft");
+  u = await devs([[pick(92), "frost160"], [pick(93), "frost160"], [take(), "hearth800t"]], 300);
+  set(13, u.map((x, k) => P("sbk", ["left:6cqw;top:8cqw;rotate:-3deg", "left:54cqw;top:13cqw;rotate:4deg", "left:25cqw;top:41cqw;rotate:-1deg"][k] + ";animation:none", im(x) + "<i></i><i></i><i></i><i></i>")).join("") + `<span class="hand" style="left:66cqw;top:53cqw">winter '26 ♡</span><span class="hand" style="left:8cqw;top:44cqw;rotate:6deg">snow day!</span>`, "kraft");
 }
 async function buildScreens() {
   const fp = [...document.querySelectorAll("#fScreens .fp")], set = (i, html, st) => { fp[i].innerHTML = html; if (st) fp[i].setAttribute("style", st); };
-  set(0, `<div class="gate">${vid("sparkle")}</div><span class="gperf"></span><span class="flick"></span>`, "background:#050404");
-  set(1, `<div class="tv"><div class="crt">${vid("beach")}</div><div class="pan"><span class="knob"></span><span class="knob"></span><span class="grill"></span></div></div>`, "background:radial-gradient(90% 90% at 50% 30%,#3a2f28,#120d0a)");
-  set(2, `<div class="scrn">${vid("drive")}</div><span class="cur l"></span><span class="cur r"></span><span class="val"></span><span class="seats"></span>`); fp[2].classList.add("cine");
+  set(0, `<div class="gate">${vid("birthday")}</div><span class="gperf"></span><span class="flick"></span>`, "background:#050404");
+  set(1, `<div class="tv"><div class="crt">${vid("snowdogs")}</div><div class="pan"><span class="knob"></span><span class="knob"></span><span class="grill"></span></div></div>`, "background:radial-gradient(90% 90% at 50% 30%,#3a2f28,#120d0a)");
+  set(2, `<div class="scrn">${vid("campfire")}</div><span class="cur l"></span><span class="cur r"></span><span class="val"></span><span class="seats"></span>`); fp[2].classList.add("cine");
   set(3, vid("splash", "full") + camOv);
-  const side = await devs([["dog", "reel500t"], ["frisbee", "reel500t"]]);
+  const side = await devs([[take(), "reel500t"], [take(), "reel500t"]]);
   set(4, `<div class="fs c35"><div class="track" style="animation:none;transform:translateX(-9cqw)"><div class="fc">${im(side[0])}<span class="snd"></span></div><div class="fc">${vid("dog")}<span class="snd"></span></div><div class="fc">${im(side[1])}<span class="snd"></span></div></div></div>`);
   fp[4].style.setProperty("--wave", wave);
-  set(5, `<div class="fs px" style="top:0;bottom:0;translate:none;padding:7cqw 0"><canvas class="pxc" width="40" height="22" style="height:61cqw"></canvas>${vid("beach")}</div>`);
+  set(5, `<div class="fs px" style="top:0;bottom:0;translate:none;padding:7cqw 0"><canvas class="pxc" width="40" height="22" style="height:61cqw"></canvas>${vid("skate")}</div>`);
   fp[5].querySelector("video").style.display = "none";
-  set(6, P("ins", "left:28cqw;top:8cqw;rotate:-3deg;width:44cqw", vid("drive") + `<span class="hand">the drive up</span>`), "");
+  set(6, P("ins", "left:28cqw;top:8cqw;rotate:-3deg;width:44cqw", vid("picnic") + `<span class="hand">picnic day</span>`), "");
   fp[6].classList.add("wood"); fp[6].querySelector("video").setAttribute("style", "width:100%;aspect-ratio:1;object-fit:cover");
-  set(7, `<div class="vhs" style="position:absolute;inset:0">${vid("splash", "full")}<span class="lines"></span><span class="trk"></span><div class="ov"><span class="a">PLAY ▶</span><span class="b">SP</span><span class="c">JUL. 02 1998</span></div></div>`);
-  set(8, `<span class="stars"></span><div class="big">${vid("sparkle")}</div><span class="post a"></span><span class="post b"></span><span class="hill"></span><span class="car"></span><span class="mir"></span>`); fp[8].classList.add("drv");
-  // a still from the same scene shows until each clip arrives
-  const POST = { sparkle: "sparkle", beach: "beach", drive: "car", splash: "picnic", dog: "dog" };
-  for (const v of fp.map(f => f.querySelector("video")).filter(Boolean)) { const k = Object.keys(CLIPS).find(c => CLIPS[c] === v.dataset.src); frameURL(POST[k], "portrait400", { w: 360, h: 240 }).then(u => v.poster = u); }
+  set(7, `<div class="vhs" style="position:absolute;inset:0">${vid("kidsbeach", "full")}<span class="lines"></span><span class="trk"></span><div class="ov"><span class="a">PLAY ▶</span><span class="b">SP</span><span class="c">JUL. 02 1998</span></div></div>`);
+  set(8, `<span class="stars"></span><div class="big">${vid("drive")}</div><span class="post a"></span><span class="post b"></span><span class="hill"></span><span class="car"></span><span class="mir"></span>`); fp[8].classList.add("drv");
   // play clips only while their card is on screen
   const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector("video"); if (!v) return;
     if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: .2 });

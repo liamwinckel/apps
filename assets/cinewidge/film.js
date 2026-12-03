@@ -115,13 +115,12 @@
   // then await ready(id) before developing. If a photo can't load, its fallback scene is used.
   const PH = {};
   function photos(map) {
-    for (const id in map) if (!PH[id]) {
-      const [url, fb] = map[id]; const e = PH[id] = { img: null, fb: fb || "hills", p: null };
-      e.p = new Promise(res => { const im = new Image(); im.crossOrigin = "anonymous"; im.decoding = "async";
-        im.onload = () => { e.img = im; res(true); }; im.onerror = () => res(false); im.src = url; });
-    }
+    for (const id in map) if (!PH[id]) { const [url, fb] = map[id]; PH[id] = { url, img: null, fb: fb || "hills", p: null }; }
   }
-  const ready = id => PH[id] ? PH[id].p : Promise.resolve(true);
+  // photos load the first time they're needed
+  const ready = id => { const e = PH[id]; if (!e) return Promise.resolve(true);
+    return e.p || (e.p = new Promise(res => { const im = new Image(); im.crossOrigin = "anonymous"; im.decoding = "async";
+      im.onload = () => { e.img = im; res(true); }; im.onerror = () => res(false); im.src = e.url; })); };
   function sceneCanvas(id, t = 0, w = W, h = H) {
     const key = id + "|" + t + "|" + w + "|" + h;
     if (base[key]) return base[key];
