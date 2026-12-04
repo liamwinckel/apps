@@ -213,6 +213,46 @@
     .rv{opacity:1;transform:none;transition:none}
     .cue i{animation:none}
   }
+.arsec{padding:110px 0 40px}
+.ar{position:relative;margin:46px auto 0;max-width:1060px;aspect-ratio:16/10;border-radius:30px;overflow:hidden;background:#140a06;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06);cursor:pointer}
+.ar img{position:absolute;max-width:none;pointer-events:none}
+.ar-bg{filter:brightness(.5) saturate(.85) blur(1.5px)}
+.ar-tip{position:absolute;left:50%;top:16px;translate:-50% 0;z-index:5;display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:20px;background:rgba(10,4,3,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:13px;font-weight:600;color:#ffe2cc;pointer-events:none;transition:opacity .6s}
+.ar-tip i{width:9px;height:9px;border-radius:50%;background:#ffb070;box-shadow:0 0 0 0 rgba(255,176,112,.7);animation:arp 1.6s infinite}
+@keyframes arp{70%{box-shadow:0 0 0 10px rgba(255,176,112,0)}100%{box-shadow:0 0 0 0 rgba(255,176,112,0)}}
+.ar.touched .ar-tip{opacity:0}
+.ar-phone{position:absolute;left:0;top:0;z-index:4;touch-action:none;cursor:grab;will-change:transform;border-radius:13.6%/6.3%;padding:.9%;
+  background:linear-gradient(135deg,#8c857d,#3b3733 9%,#1e1c1a 30%,#2a2724 62%,#47423d 86%,#958d84);box-shadow:0 50px 100px rgba(0,0,0,.6),0 18px 36px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.28)}
+.ar-phone:active{cursor:grabbing}
+.ar-btn{position:absolute;width:1.2%;border-radius:2px;background:linear-gradient(90deg,#2b2825,#6e675f 60%,#2b2825)}
+.ar-btn.a{left:-.9%;top:17%;height:4%}.ar-btn.b{left:-.9%;top:24%;height:7%}.ar-btn.c{right:-.9%;top:28%;height:11%}
+.ar-bz{width:100%;height:100%;border-radius:13%/6%;background:#030303;padding:2.6%}
+.ar-scr{position:relative;width:100%;height:100%;border-radius:11.5%/5.3%;overflow:hidden;background:#000;container-type:inline-size;isolation:isolate}
+.ar-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.ar-world img{filter:brightness(.74) saturate(.95) contrast(1.05)}
+.ar-world div{position:absolute;border-radius:50%;pointer-events:none}
+.ar-wall{background:radial-gradient(closest-side,rgba(255,140,90,.5),rgba(255,140,90,.18) 50%,rgba(255,140,90,0));mix-blend-mode:screen}
+.ar-halo{background:radial-gradient(closest-side,rgba(255,150,110,.3),rgba(255,150,110,0));mix-blend-mode:screen}
+.ar-pool{background:radial-gradient(closest-side,rgba(255,170,110,.65),rgba(255,140,90,.22) 50%,rgba(255,140,90,0));mix-blend-mode:screen}
+.ar-shadow{background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0))}
+.ar-lamp{position:absolute;filter:brightness(1.1) saturate(1.1)}
+.ar-ui{position:absolute;inset:0;pointer-events:none;font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;color:#fff}
+.ar-ui>span{position:absolute}
+.ar-isl{left:50%;top:2.6cqw;width:31cqw;height:9cqw;translate:-50% 0;border-radius:5cqw;background:#000}
+.ar-c{top:15cqw;width:11cqw;height:11cqw;border-radius:50%;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center}
+.ar-c svg{width:45%;height:45%}.ar-c.x{left:4cqw}.ar-c.r{right:4cqw}
+.ar-hint{left:50%;bottom:43cqw;translate:-50% 0;width:max-content;max-width:86cqw;padding:2cqw 3.4cqw;border-radius:3.4cqw;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:3.4cqw;font-weight:500;line-height:1.3;text-align:center}
+.ar-sl{left:8cqw;right:8cqw;bottom:34cqw;height:1cqw;border-radius:1cqw;background:rgba(255,255,255,.3)}
+.ar-sl i{position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:1cqw;background:#ffa866}.ar-sl b{position:absolute;left:38%;top:50%;width:7cqw;height:7cqw;margin:-3.5cqw;border-radius:50%;background:#fff;box-shadow:0 .5cqw 2cqw rgba(0,0,0,.3)}
+.ar-shot{left:50%;bottom:12cqw;width:16cqw;height:16cqw;translate:-50% 0;border-radius:50%;border:.5cqw solid #fff;background:rgba(0,0,0,.35);display:grid;place-items:center}
+.ar-shot svg{width:42%}
+.ar-move{right:5cqw;bottom:14.5cqw;height:11cqw;padding:0 4cqw;border-radius:5.5cqw;background:rgba(0,0,0,.42);display:flex;align-items:center;gap:1.6cqw;font-size:4cqw;font-weight:600}
+.ar-move svg{width:3.4cqw}
+.ar-home{left:50%;bottom:2cqw;width:34cqw;height:1.2cqw;translate:-50% 0;border-radius:1cqw;background:rgba(255,255,255,.85)}
+.arfeat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1060px;margin:22px auto 0;text-align:left}
+.arfeat div{padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.arfeat b{display:block;font-size:16px;font-weight:700}.arfeat span{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:rgba(255,240,234,.72)}
+@media (max-width:620px){.ar{aspect-ratio:4/5;border-radius:24px;margin-top:30px}.arfeat{grid-template-columns:1fr}.arsec{padding-top:80px}}
 .newsec{padding:120px 0;text-align:center}
 .nfeat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px;text-align:left}
 .nf{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:22px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -351,6 +391,33 @@
 </div></section>
 
 
+<section class="arsec" id="room" data-pal="#ffb070,#ff5a2a,#2a0e08,#0a0403"><div class="in-wrap center">
+  <div class="eyebrow rv">New in Lull 1.2</div>
+  <h2 class="big rv d1">Your lamp,<br><b>in your room</b></h2>
+  <p class="body rv d2">Set Lull on any table with AR, then walk around it. Move the phone around this room, and swirl or tap the lava right through the screen.</p>
+  <div class="ar rv" id="arStage">
+    <img class="ar-bg" src="https://images.unsplash.com/photo-1642657547271-722df15ce6d6?w=2000&amp;q=80&amp;auto=format" alt="A living room with a sofa and a coffee table" decoding="async">
+    <div class="ar-tip"><i></i>Drag the phone around the room</div>
+    <div class="ar-phone"><span class="ar-btn a"></span><span class="ar-btn b"></span><span class="ar-btn c"></span><div class="ar-bz"><div class="ar-scr">
+      <div class="ar-world"><img src="https://images.unsplash.com/photo-1642657547271-722df15ce6d6?w=2000&amp;q=80&amp;auto=format" alt="" decoding="async"><div class="ar-wall"></div><div class="ar-shadow"></div><div class="ar-pool"></div><canvas class="ar-lamp" aria-label="Lava lamp on the table"></canvas><div class="ar-halo"></div></div>
+      <div class="ar-ui">
+        <span class="ar-isl"></span>
+        <span class="ar-c x"><svg viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="ar-c r"><svg viewBox="0 0 20 20"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M5.6 2.6v3.8h3.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="ar-hint">Drag through the lamp to stir · tap a blob to split it</span>
+        <span class="ar-sl"><i></i><b></b></span>
+        <span class="ar-shot"><svg viewBox="0 0 26 22"><path d="M3 6.5a2 2 0 0 1 2-2h3l2-2.5h6l2 2.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><circle cx="13" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.9"/></svg></span>
+        <span class="ar-move"><svg viewBox="0 0 14 17"><rect x="1" y="7" width="12" height="9.5" rx="2.2" fill="#fff"/><path d="M3.6 7.5V5a3.4 3.4 0 0 1 6.8 0v2.5" fill="none" stroke="#fff" stroke-width="2"/></svg>Move</span>
+        <span class="ar-home"></span>
+      </div>
+    </div></div></div>
+  </div>
+  <div class="arfeat">
+    <div class="rv"><b>Stands on any table</b><span>Finds the surface and sets the lamp down, lit, with its glow on the room.</span></div>
+    <div class="rv d1"><b>Move, twist and size</b><span>Drag it, turn it, and make it up to five times bigger.</span></div>
+    <div class="rv d2"><b>Film it</b><span>Hold the shutter to record the lamp in your room, saved to Photos.</span></div>
+  </div>
+</div></section>
 <section class="newsec" data-pal="#ff9a3d,#ff3d7f,#3d0d3a,#0d0314"><div class="in-wrap">
   <div class="eyebrow rv">New in Lull</div>
   <h2 class="big rv d1">A lamp with a room,<br>and <b>always on</b></h2>
@@ -373,7 +440,6 @@
   <h2 class="big rv d1">Coming <b>soon</b></h2>
   <p class="body rv d2" style="margin:0 auto">What's being built and tested for the next updates.</p>
   <div class="nfeat">
-    <div class="nf rv"><i>⌂</i><h3>View in your room <span class="pm cs">Testing</span></h3><p>Place your lamp on a real table through the camera, then walk around it.</p></div>
     <div class="nf rv d1"><i>≋</i><h3>Real wax physics <span class="pm cs">Testing</span></h3><p>Fluid wax that rises, stretches and melts like the real thing, with light passing through it.</p></div>
     <div class="nf rv d2"><i>◌</i><h3>Glass and glow <span class="pm cs">Testing</span></h3><p>A curved glass lens over the lamp, and a glow that spills onto the room around it.</p></div>
     <div class="nf rv"><i>▦</i><h3>More rooms <span class="pm cs">Testing</span></h3><p>Textured rooms, tables with reflections and a library of backdrops for your lamp.</p></div>
@@ -659,5 +725,6 @@
   if (!touch) requestAnimationFrame(frame);
 })();
 </script>
+<script src="/assets/lull/ar-demo.js" defer></script>
 </body>
 </html>
