@@ -277,6 +277,7 @@ footer a:hover{color:#fff}
 .soonsec{padding:40px 0 120px}
 .soongrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
 .sc{border-radius:28px;padding:22px;background:var(--c1);box-shadow:inset 0 0 0 1px var(--c2);position:relative;overflow:hidden}
+.sc .tag.out{background:rgba(80,220,140,.16);color:#7ef0ad}
 .sc .tag{display:inline-block;padding:5px 10px;border-radius:99px;background:rgba(255,214,10,.14);color:var(--y);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .sc b{display:block;font-size:20px;margin:16px 0 6px;line-height:1.15}
 .sc p{margin:0;color:var(--dim);font-size:14.5px;line-height:1.45}
@@ -451,16 +452,22 @@ footer a:hover{color:#fff}
 </div></div></section>
 
 <!-- coming soon -->
-<section class="soonsec" id="soon"><div class="wrap">
-  <div class="eyebrow">In the works</div>
-  <h2>Coming <span>soon.</span></h2>
-  <p class="lead">Being built and tested now for the next updates.</p>
+<section class="soonsec" id="new"><div class="wrap">
+  <div class="eyebrow">New in Bars 1.2</div>
+  <h2>Out <span>now.</span></h2>
+  <p class="lead">Everything that was in the works is in Bars 1.2, on the App Store now.</p>
   <div class="soongrid">
-    <div class="sc"><span class="tag">Testing</span><b>Training blocks &amp; Autopilot</b><p>Periodized blocks that progress you toward a goal. Autopilot adjusts sets, reps and weights from your wellness check, watches for fatigue and reviews each block.</p><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
-    <div class="sc"><span class="tag">Testing</span><b>Your Focus</b><p>Set your goal, experience and training style once, with suggested macros, and every plan follows it.</p><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
-    <div class="sc"><span class="tag">Building</span><b>iPad, Mac and bigger screens</b><p>Two-pane workouts, side-by-side Progress and Goals, and logging from a keyboard.</p><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
-    <div class="sc"><span class="tag">Building</span><b>Apple Watch</b><p>Your workout on your wrist, so your phone can stay in the bag.</p><div class="meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+    <div class="sc"><span class="tag out">Out now</span><b>Training blocks &amp; Autopilot</b><p>Blocks plan each week, Autopilot adjusts your lifts from your past sets and schedules deloads, and every block ends with a review of what progressed, what stalled and what to try next.</p><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="sc"><span class="tag out">Out now</span><b>Goals &amp; your Focus</b><p>Set your goal, experience and style once. A Goals tab suggests calories and macros, or set your own.</p><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="sc"><span class="tag out">Out now</span><b>iPad, iPhone Duo and Mac</b><p>Side-by-side workouts and roomier layouts on bigger screens.</p><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="sc"><span class="tag out">Out now</span><b>Apple Watch</b><p>Log sets with the Digital Crown, feel a tap when rest is over, and see your heart rate live.</p><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
   </div>
+</div></section>
+<section class="soonsec devsec" id="devices"><div class="wrap">
+  <div class="eyebrow">Every screen</div>
+  <h2>Wherever you <span>train.</span></h2>
+  <p class="lead">Bars is built for each device it runs on, from the phone in your pocket to the watch on your wrist.</p>
+  <div id="barsDevices"></div>
 </div></section>
 
 <!-- 6 · home -->
@@ -799,5 +806,13 @@ if (document.fonts) document.fonts.ready.then(() => { layout(); for (const s of 
  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();sec.classList.add('in');const t0=performance.now(),to=84;
  (function f(t){const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);n.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.3}).observe(sec)})();
 </script>
+<script src="/assets/devices/devices.js"></script>
+<script>Devices.mount("#barsDevices", [
+  { kind: "iphone", label: "iPhone", status: "Available now", note: "Rest timer on the Lock Screen, Health and widgets.", img: "/assets/bars/session.jpg", pos: "50% 0%" },
+  { kind: "ipad", land: true, label: "iPad", status: "Available now", note: "Your exercise list and set logger side by side.", img: "/assets/devices/bars-ipad.jpg" },
+  { kind: "duo", label: "iPhone Duo", status: "Available now", note: "Unfold it for roomier, two-column layouts.", img: "/assets/devices/bars-duo.jpg", pos: "50% 0%" },
+  { kind: "mac", label: "Mac", status: "Available now", note: "The roomy layout on Apple silicon Macs.", img: "/assets/devices/bars-mac.jpg", pos: "50% 0%" },
+  { kind: "watch", label: "Apple Watch", status: "Available now", note: "Log sets with the Digital Crown, live heart rate.", img: "/assets/devices/bars-watch.jpg" }
+]);</script>
 </body>
 </html>

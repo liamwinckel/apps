@@ -183,6 +183,22 @@ section{position:relative}
 .hbar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#fff;z-index:8}
 
 /* ============ frames + screens gallery ============ */
+.devsec{padding:40px 0 110px}
+.devsec .dv-cap b{font-family:var(--disp);font-size:22px;text-transform:uppercase;letter-spacing:.02em;font-weight:400}
+.devsec .dv-cap span{color:var(--soft)}
+.cwd{position:absolute;inset:0;overflow:hidden;background:radial-gradient(70% 45% at 18% 12%,#ff9a52 0%,transparent 70%),radial-gradient(80% 55% at 100% 35%,#c2457a 0%,transparent 70%),radial-gradient(90% 60% at 10% 85%,#3a2f7a 0%,transparent 70%),linear-gradient(180deg,#2c1a2e,#120c18)}
+.cwd .wgt{position:absolute;border-radius:12px;background:#0b0a09;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.cwd .wgt .ps{--h:44px;padding:9px 0}.cwd .wgt .ps::before,.cwd .wgt .ps::after{height:4px;top:2.5px;background:repeating-linear-gradient(90deg,transparent 0 3px,#e9dfcf 3px 7px,transparent 7px 10px)}.cwd .wgt .ps::after{top:auto;bottom:2.5px}
+.cwd .ics{position:absolute;display:grid;grid-template-columns:repeat(4,1fr);gap:9px 8px}
+.cwd .ics i{aspect-ratio:1;border-radius:7px;background:rgba(255,255,255,.22)}
+.cwd.dark{background:#0d0b0a}
+.cwd .big{position:absolute;border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.cwd .big img{width:100%;height:100%;object-fit:cover}
+.cwd .chips{position:absolute;display:flex;flex-wrap:wrap;gap:4px}
+.cwd .chips span{font-family:var(--mono);font-size:6.5px;letter-spacing:.12em;padding:3px 5px;border-radius:5px;background:rgba(255,255,255,.08);color:var(--soft)}
+.cwd .chips span.on{background:var(--ink);color:#1a0f05}
+.cwd .sheet{position:absolute;inset:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:center;background:#0b0a09;padding:12px;border-radius:4px}
+.cwd .sheet img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:22px}
 .fcard{border-radius:18px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
 .fp{position:relative;aspect-ratio:4/3;container-type:inline-size;overflow:hidden;background:#0a0908}
@@ -584,12 +600,12 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<!-- coming soon -->
+<!-- new in 1.1 -->
 <section class="stocks soon" id="soon">
   <div class="wrap center reveal">
-    <div class="edge">Coming soon · CineWidget 1.2</div>
+    <div class="edge">New in CineWidget 1.1</div>
     <h2>New <em>frames.</em></h2>
-    <p class="lead">In the works for the next update: fourteen ways to frame a roll and nine screens for your Super 8 clips. The film strip and the projector gate stay free; the rest come with Pro.</p>
+    <p class="lead">Out now: fourteen ways to frame a roll and nine screens for your Super 8 clips. The film strip and the projector gate are free; the rest come with Pro.</p>
   </div>
   <div class="wrap">
     <div class="edge reveal" style="margin-top:46px;color:var(--dim)">Frames · for photo rolls</div>
@@ -625,6 +641,14 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <!-- pricing -->
+<section class="devsec" id="devices"><div class="wrap">
+  <div class="center reveal">
+    <div class="edge">Coming soon · bigger screens</div>
+    <h2>Every <em>screen.</em></h2>
+    <p class="lead">CineWidget is on iPhone now. Next it opens up to iPad, the iPhone Duo and the Mac, with the darkroom and your widget side by side.</p>
+  </div>
+  <div id="cwDevices" class="reveal"></div>
+</div></section>
 <section class="price" id="pricing"><div class="wrap">
   <div class="center reveal"><div class="edge">Free to start</div><h2>Develop for <em>free.</em></h2><p class="lead">The darkroom is free, with every dial and switch. CineWidget Pro opens the full stock room.</p></div>
   <div class="pgrid2">
@@ -655,6 +679,7 @@ footer a:hover{color:var(--ink)}
 <span><a href="/">All apps</a> · <a href="/cinewidge/support/">Support</a> · <a href="/cinewidge/privacy/">Privacy</a> · <a href="/cinewidge/terms/">Terms</a> · <a href="mailto:support@liamwinckel.com">support@liamwinckel.com</a></span></div></footer>
 
 <script src="/assets/cinewidge/film.js"></script>
+<script src="/assets/devices/devices.js"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
@@ -1067,6 +1092,31 @@ let tcN = 12 * 60 * 25 + 47 * 25;
 setInterval(() => { const els = document.querySelectorAll("[data-tc]"); if (!els.length || document.hidden) return; tcN += 2; const f = tcN % 25, s = Math.floor(tcN / 25) % 60, m = Math.floor(tcN / 1500) % 60;
   const t = `00:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}:${String(f).padStart(2, "0")}`; els.forEach(e => e.textContent = t); }, 80);
 new IntersectionObserver((es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect(); buildScreens(); buildFrames(); }, { rootMargin: "900px 0px" }).observe($("#soon"));
+
+
+/* ---------- every screen ---------- */
+const DV = {
+  iphone: `<div class="cwd"><div class="wgt" style="left:9px;right:9px;top:30px;height:66px"><div class="ps"><div class="track run" id="dv1" style="--d:40s"></div></div></div><div class="wgt" style="left:9px;top:104px;width:62px;height:62px"><div class="ps" style="--h:38px"><div class="track run" id="dv2" style="--d:30s"></div></div></div><div class="ics" style="left:80px;right:9px;top:104px"><i></i><i></i><i></i><i></i></div><div class="ics" style="left:9px;right:9px;top:178px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`,
+  duo: `<div class="cwd dark"><div class="big" style="left:12px;top:12px;width:58%;bottom:12px"><img id="dv3" alt=""></div><div class="chips" style="left:calc(58% + 22px);right:10px;top:14px"><span class="on">HONEY 200</span><span>CHROME 100</span><span>NIGHT 800T</span><span>MONO 400</span></div><div class="wgt" style="left:calc(58% + 22px);right:10px;bottom:14px;height:64px"><div class="ps"><div class="track run" id="dv4" style="--d:34s"></div></div></div></div>`,
+  ipad: `<div class="cwd dark"><div class="big" style="left:14px;top:14px;right:36%;bottom:84px"><img id="dv5" alt=""></div><div class="chips" style="left:67%;right:12px;top:16px"><span>PORTRAIT 400</span><span class="on">EXPIRED '98</span><span>SUNNY 100</span><span>REEL 500T</span><span>FLASH 800</span><span>FROST 160</span></div><div class="wgt" style="left:14px;right:14px;bottom:12px;height:62px"><div class="ps"><div class="track run" id="dv6" style="--d:46s"></div></div></div></div>`,
+  mac: `<div class="cwd dark"><div class="sheet" id="dv7"></div></div>`
+};
+Devices.mount("#cwDevices", [
+  { kind: "iphone", label: "iPhone", status: "Available now", note: "Widgets in three sizes, see-through and StandBy.", html: DV.iphone },
+  { kind: "ipad", land: true, label: "iPad", status: "Coming soon", soon: true, note: "The darkroom and your widget side by side.", html: DV.ipad },
+  { kind: "duo", label: "iPhone Duo", status: "Coming soon", soon: true, note: "Unfold it and the widget preview gets its own column.", html: DV.duo },
+  { kind: "mac", label: "Mac", status: "Coming soon", soon: true, note: "Develop rolls on the big screen of an Apple silicon Mac.", html: DV.mac }
+]);
+new IntersectionObserver(async (es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect();
+  await fillTrack($("#dv1"), [[take(), "honey200"], [take(), "chrome100"], [take(), "portrait400"], [take(), "sunny100"]], { w: 200 });
+  await fillTrack($("#dv2"), [[take(), "night800t"], [take(), "instant600"], [take(), "reel500t"]], { w: 160 });
+  $("#dv3").src = await frameURL(take(), "honey200", { w: 480, h: 320 });
+  await fillTrack($("#dv4"), [[take(), "honey200"], [take(), "honey200"], [take(), "honey200"]], { w: 200 });
+  $("#dv5").src = await frameURL(take(), "expired98", { w: 520, h: 347, leaks: true });
+  await fillTrack($("#dv6"), [[take(), "expired98"], [take(), "expired98"], [take(), "expired98"], [take(), "expired98"]], { w: 200 });
+  const sh = []; for (const st of ["mono400", "mono400", "mono400", "silk100", "grit400", "mono400"]) sh.push(await frameURL(take(), st, { w: 240, h: 160 }));
+  $("#dv7").innerHTML = sh.map(u => `<img src="${u}" alt="">`).join("");
+}, { rootMargin: "700px 0px" }).observe($("#cwDevices"));
 
 /* ---------- reveals ---------- */
 const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { threshold: .12 });

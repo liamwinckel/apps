@@ -254,6 +254,7 @@
 .arfeat b{display:block;font-size:16px;font-weight:700}.arfeat span{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:rgba(255,240,234,.72)}
 @media (max-width:620px){.ar{aspect-ratio:4/5;border-radius:24px;margin-top:30px}.arfeat{grid-template-columns:1fr}.arsec{padding-top:80px}}
 .newsec{padding:120px 0;text-align:center}
+.devsec .dv-cap span{color:rgba(255,240,234,.8)}
 .nfeat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px;text-align:left}
 .nf{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:22px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .nf i{font-style:normal;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ffd25a,#ff6a2a);color:#1a0610;font-size:18px;font-weight:800}
@@ -434,6 +435,12 @@
     <div class="nf rv d2"><i>☾</i><h3>A nightly nudge</h3><p>A gentle reminder at bedtime that opens straight into Drift to sleep.</p></div>
     <div class="nf rv"><i>♡</i><h3>Mindful Minutes</h3><p>Finished sessions can be saved to Apple Health.</p></div>
   </div>
+</div></section>
+<section class="newsec devsec" id="devices" data-pal="#ff9a3d,#ff5a7a,#2a0d22,#0a0308"><div class="in-wrap">
+  <div class="eyebrow rv">Lull 1.2 · every screen</div>
+  <h2 class="big rv d1">One lamp,<br><b>everywhere you are</b></h2>
+  <p class="body rv d2" style="margin:0 auto">Lull is coming to every Apple screen in 1.2, built for each one: a wider room on an unfolded iPhone Duo, native lava on Apple TV, and a little lamp on your wrist.</p>
+  <div id="lullDevices" class="rv"></div>
 </div></section>
 <section class="newsec soon" data-pal="#7a5cff,#ff3d7f,#1a0d3a,#07030f"><div class="in-wrap">
   <div class="eyebrow rv">In the works</div>
@@ -726,5 +733,15 @@
 })();
 </script>
 <script src="/assets/lull/ar-demo.js" defer></script>
+<script src="/assets/devices/devices.js"></script>
+<script>Devices.mount("#lullDevices", [
+  { kind: "iphone", label: "iPhone", status: "Available now", note: "Widgets, live wallpapers and the Dynamic Island.", video: "/assets/sims/blossom.mp4", poster: "/assets/sims/blossom.jpg" },
+  { kind: "duo", label: "iPhone Duo", status: "Coming in 1.2", soon: true, note: "Unfold it and the lamp gets a wider room.", img: "/assets/devices/lull-duo.jpg" },
+  { kind: "ipad", label: "iPad", status: "Coming in 1.2", soon: true, note: "A full-size lamp in any orientation.", img: "/assets/devices/lull-ipad.jpg" },
+  { kind: "mac", label: "Mac", status: "Coming in 1.2", soon: true, note: "Runs in a window on Apple silicon Macs.", video: "/assets/sims/ocean-bubbles.mp4", poster: "/assets/sims/ocean-bubbles.jpg" },
+  { kind: "vision", label: "Apple Vision Pro", status: "Coming in 1.2", soon: true, note: "A lamp window floating in your space.", video: "/assets/sims/cosmic-drift.mp4", poster: "/assets/sims/cosmic-drift.jpg" },
+  { kind: "tv", label: "Apple TV", status: "Coming in 1.2", soon: true, note: "Native lava on the big screen. Swipe for colours.", img: "/assets/devices/lull-tv.jpg" },
+  { kind: "watch", label: "Apple Watch", status: "Coming in 1.2", soon: true, note: "Lava on your wrist, in your iPhone's look.", img: "/assets/devices/lull-watch.jpg" }
+]);</script>
 </body>
 </html>
