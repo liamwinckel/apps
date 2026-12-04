@@ -304,9 +304,13 @@ footer a:hover{color:#fff}
 .pf b{display:block;font-size:16px}.pf small{display:block;color:var(--dim);font-size:14px;line-height:1.35}
 .protag2{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:99px;background:var(--y);color:#121212;font-size:12px;font-weight:800;letter-spacing:.08em;vertical-align:middle}
 @media (max-width:860px){.progrid{grid-template-columns:1fr;gap:34px}.prosec{padding:80px 0}.pf{border-radius:28px}}
+.edge-scrim{position:fixed;left:0;right:0;z-index:39;pointer-events:none}
+.edge-scrim.t{top:0;height:calc(84px + env(safe-area-inset-top));background:linear-gradient(180deg,var(--scrim,#000) 0%,var(--scrim,#000) 40%,transparent)}
+.edge-scrim.b{bottom:0;height:calc(110px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--scrim,#000) 0%,var(--scrim,#000) 35%,transparent)}
 </style>
 </head>
 <body>
+<div class="edge-scrim t" aria-hidden="true"></div><div class="edge-scrim b" aria-hidden="true"></div>
 
 <a class="toplink" href="/"><img src="/assets/bars/icon.png" alt="">All apps</a>
 

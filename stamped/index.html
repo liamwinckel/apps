@@ -320,9 +320,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   .gen,.year,.native,.plus{padding:80px 0}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+.edge-scrim{position:fixed;left:0;right:0;z-index:39;pointer-events:none}
+.edge-scrim.t{top:0;height:calc(84px + env(safe-area-inset-top));background:linear-gradient(180deg,var(--scrim,var(--bg,#0d1530)) 0%,var(--scrim,var(--bg,#0d1530)) 40%,transparent)}
+.edge-scrim.b{bottom:0;height:calc(110px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--scrim,var(--bg,#0d1530)) 0%,var(--scrim,var(--bg,#0d1530)) 35%,transparent)}
 </style>
 </head>
 <body>
+<div class="edge-scrim t" aria-hidden="true"></div><div class="edge-scrim b" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="inkdefs"></defs></svg>
 
 <div class="top"><a class="back" href="/"><img src="/assets/stamped/icon.png" alt="">All apps</a></div>
