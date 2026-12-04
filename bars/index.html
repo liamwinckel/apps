@@ -806,7 +806,7 @@ if (document.fonts) document.fonts.ready.then(() => { layout(); for (const s of 
  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();sec.classList.add('in');const t0=performance.now(),to=84;
  (function f(t){const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);n.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.3}).observe(sec)})();
 </script>
-<script src="/assets/devices/devices.js"></script>
+<script src="/assets/devices/devices.js?v=2"></script>
 <script>Devices.mount("#barsDevices", [
   { kind: "iphone", label: "iPhone", status: "Available now", note: "Rest timer on the Lock Screen, Health and widgets.", img: "/assets/bars/session.jpg", pos: "50% 0%" },
   { kind: "ipad", land: true, label: "iPad", status: "Available now", note: "Your exercise list and set logger side by side.", img: "/assets/devices/bars-ipad.jpg" },
