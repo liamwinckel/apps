@@ -463,13 +463,109 @@ footer a:hover{color:var(--ink)}
   .box{width:200px}.box .nm b,.box .nm span{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ============ darkroom: always fits the screen ============ */
+#darkroom .stage{padding-top:64px;box-sizing:border-box}
+#darkroom .lightbox{max-width:calc((100svh - 230px) * 1.5 + 44px);margin:0 auto;width:100%}
+.controls h2{font-size:clamp(40px,min(6vw,9.5svh),86px)}
+@media (min-width:901px) and (max-height:820px){.controls .lead{font-size:15px;line-height:1.5;margin:10px 0 0}.dnote{display:none}.dial{margin-top:14px}.drum{height:54px}.switches{margin-top:16px}}
+@media (min-width:901px) and (max-height:700px){.controls .lead{display:none}}
+
+/* ============ burns: a live home screen ============ */
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,6vw,96px);align-items:center}
+.bcopy h2{margin:8px 0 14px}
+.bctl{display:grid;gap:14px;margin-top:30px;max-width:420px}
+.bctl .sw{justify-self:start;cursor:pointer;font-size:12px;padding:11px 16px 11px 12px}
+.bint{padding:16px 18px 14px;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.bint .lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.bint .lbl b{color:var(--ink);font-weight:600}
+.bint input{width:100%;margin:14px 0 8px;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;outline:0;background:linear-gradient(90deg,#5a3a1c,#ff9e38 60%,#fff1d6)}
+.bint input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff7e6,#ffb25c 55%,#c45f12);box-shadow:0 0 0 3px #1a120c,0 0 16px rgba(255,150,50,.8);cursor:grab}
+.bint input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff7e6,#ffb25c 55%,#c45f12);box-shadow:0 0 0 3px #1a120c,0 0 16px rgba(255,150,50,.8)}
+.bint .ends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.bagain{justify-self:start;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:8px 2px;cursor:pointer}
+.bnotes2{margin-top:26px;display:grid;gap:12px;max-width:440px}
+.bnotes2 p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.55}.bnotes2 b{color:var(--paper)}
+.bstage{position:relative;width:min(380px,82vw);aspect-ratio:414/868}
+.bphone{position:absolute;left:0;top:0;width:414px;height:868px;transform-origin:0 0;border-radius:66px;background:linear-gradient(135deg,#9a938b,#3d3935 10%,#1c1a18 32%,#2a2724 68%,#a39b92);box-shadow:0 50px 100px rgba(0,0,0,.65),inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.bp-bz{position:absolute;inset:5px;border-radius:61px;background:#020202}
+.bp-isl{position:absolute;left:50%;top:23px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:5}
+.bp-s{position:absolute;left:12px;top:12px;width:390px;height:844px;border-radius:55px;overflow:hidden;background:#000;isolation:isolate}
+.bp-wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bp-sb{position:absolute;left:0;right:0;top:16px;height:22px;display:flex;justify-content:space-between;align-items:center;padding:0 30px 0 50px;color:#fff;font:600 17px/1 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;z-index:3}
+.bp-sb i{display:flex}
+.bp-w{position:absolute;left:26px;width:338px;height:158px;border-radius:22px}
+.bp-l{position:absolute;left:0;right:0;text-align:center;color:#fff;font:500 12px/1 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.bp-icons{position:absolute;left:26px;right:26px;top:458px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:22px;justify-items:center}
+.bp-icons div{display:grid;justify-items:center;gap:6px;color:#fff;font:500 12px/1 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.bp-icons i,.bp-dock i{display:block;width:62px;height:62px;background:url(/assets/keepstrip/icons.png) 0 0/744px 62px no-repeat;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.bp-search{position:absolute;left:50%;top:712px;transform:translateX(-50%);padding:7px 14px;border-radius:16px;background:rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font:600 13px/1 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
+.bp-dock{position:absolute;left:14px;right:14px;bottom:14px;height:92px;border-radius:38px;background:rgba(255,255,255,.2);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);display:flex;justify-content:space-around;align-items:center;padding:0 12px}
+.loupe{position:absolute;width:168px;height:168px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 5px #f4ead9,0 0 0 6px rgba(0,0,0,.4),0 24px 50px rgba(0,0,0,.6);z-index:6;background:#000;pointer-events:none;opacity:0;transition:opacity .5s}
+.loupe.on{opacity:1}
+.loupe canvas{width:100%;height:100%;display:block}
+.bline{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:6;opacity:0;transition:opacity .5s}
+.bline.on{opacity:1}
+.bline line{stroke:#f4ead9;stroke-width:1.5}.bline circle{fill:none;stroke:#f4ead9;stroke-width:1.5}
+.lpill{position:absolute;z-index:7;display:flex;align-items:center;gap:9px;padding:9px 15px 9px 12px;border-radius:20px;background:rgba(20,14,10,.92);box-shadow:inset 0 0 0 1px rgba(255,170,90,.35),0 10px 24px rgba(0,0,0,.5);font-family:var(--disp);font-weight:800;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:#fff3e2;white-space:nowrap;opacity:0;transition:opacity .5s;pointer-events:none}
+.lpill.on{opacity:1}
+.lpill i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff0d0 20%,#ff8a2a 60%,#b5400c);box-shadow:0 0 10px #ff8a2a}
+#bVid{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
+
+/* ============ every screen: one family ============ */
+.fam{margin-top:30px}
+.fam-stage{position:relative;width:100%}
+.fd{position:absolute;--w:300px;width:var(--w)}
+.fd .fsc{position:absolute;overflow:hidden;background:#000}
+.fd .fsc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fd.iphone{height:calc(var(--w)*2.07);border-radius:calc(var(--w)*.19);background:linear-gradient(135deg,#9a938b,#3d3935 10%,#1c1a18 32%,#2a2724 68%,#a39b92);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.28)}
+.fd.iphone .fsc{inset:calc(var(--w)*.04);border-radius:calc(var(--w)*.155);box-shadow:0 0 0 calc(var(--w)*.012) #020202}
+.fd.iphone .isl{position:absolute;left:50%;top:calc(var(--w)*.075);width:calc(var(--w)*.3);height:calc(var(--w)*.085);transform:translateX(-50%);border-radius:99px;background:#000;z-index:2}
+.fd.ipad{height:calc(var(--w)*1.4);border-radius:calc(var(--w)*.075);background:linear-gradient(135deg,#d8d4ce,#8f8b85 30%,#6c6965 70%,#d2cdc6);padding:0;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.fd.ipad::before{content:"";position:absolute;inset:calc(var(--w)*.012);border-radius:calc(var(--w)*.065);background:#050505}
+.fd.ipad .fsc{inset:calc(var(--w)*.05);border-radius:calc(var(--w)*.035)}
+.fd.duo{height:calc(var(--w)*.75);border-radius:calc(var(--w)*.075);background:linear-gradient(135deg,#9a938b,#3d3935 10%,#1c1a18 32%,#2a2724 68%,#a39b92);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.28)}
+.fd.duo::before{content:"";position:absolute;inset:calc(var(--w)*.01);border-radius:calc(var(--w)*.067);background:#030303}
+.fd.duo .fsc{inset:calc(var(--w)*.03);border-radius:calc(var(--w)*.05)}
+.fd.duo .crease{position:absolute;left:50%;top:0;bottom:0;width:calc(var(--w)*.03);transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.06) 40%,rgba(0,0,0,.22) 60%,transparent)}
+.fd.duo .cam{position:absolute;right:calc(var(--w)*.06);top:calc(var(--w)*.045);width:calc(var(--w)*.022);height:calc(var(--w)*.022);border-radius:50%;background:#000;box-shadow:0 0 0 1.5px #151515;z-index:2}
+.fd.mac{height:calc(var(--w)*.684)}
+.fd.mac .lid{position:absolute;left:0;right:0;top:0;height:calc(var(--w)*.655);border-radius:calc(var(--w)*.03) calc(var(--w)*.03) calc(var(--w)*.008) calc(var(--w)*.008);background:#0c0c0d;box-shadow:inset 0 0 0 calc(var(--w)*.003) #3a3a3e,0 40px 80px rgba(0,0,0,.55)}
+.fd.mac .fsc{left:calc(var(--w)*.026);right:calc(var(--w)*.026);top:calc(var(--w)*.026);bottom:calc(var(--w)*.026);border-radius:calc(var(--w)*.012)}
+.fd.mac .notch{position:absolute;left:50%;top:calc(var(--w)*.026);width:calc(var(--w)*.1);height:calc(var(--w)*.018);transform:translateX(-50%);border-radius:0 0 calc(var(--w)*.01) calc(var(--w)*.01);background:#0c0c0d}
+.fd.mac .base{position:absolute;left:-7%;right:-7%;bottom:0;height:calc(var(--w)*.03);border-radius:2px 2px calc(var(--w)*.03) calc(var(--w)*.03) / 2px 2px calc(var(--w)*.025) calc(var(--w)*.025);background:linear-gradient(180deg,#e2dfda,#b1ada7 40%,#76726c)}
+.fd.mac .base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:35%;transform:translateX(-50%);border-radius:0 0 calc(var(--w)*.01) calc(var(--w)*.01);background:#8f8b85}
+.fd.mac .mb{position:absolute;left:0;right:0;top:0;height:3.4%;display:flex;align-items:center;gap:2.4%;padding:0 2%;background:rgba(18,18,22,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:500 calc(var(--w)*.0155)/1 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;z-index:2}
+.fd.mac .mb b{font-weight:700}.fd.mac .mb em{margin-left:auto;font-style:normal}
+.fd.mac .win{position:absolute;right:5%;top:8%;height:86%;aspect-ratio:820/1182;border-radius:calc(var(--w)*.01);overflow:hidden;box-shadow:0 0 0 .5px rgba(255,255,255,.2),0 18px 40px rgba(0,0,0,.6);background:#1a0f0c}
+.fd.mac .win .tb{position:absolute;left:0;right:0;top:0;height:3.2%;display:flex;gap:1.6%;align-items:center;padding-left:3%;background:#241510;z-index:2}
+.fd.mac .win .tb i{width:2.4%;aspect-ratio:1;border-radius:50%;background:#ff5f57}.fd.mac .win .tb i:nth-child(2){background:#febc2e}.fd.mac .win .tb i:nth-child(3){background:#28c840}
+.fd.mac .win img{position:absolute;left:0;right:0;bottom:0;top:3.2%;width:100%;height:96.8%;object-fit:cover;object-position:top}
+.fam-leg{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:46px}
+.fam-leg div{display:grid;justify-items:center;text-align:center;gap:8px}
+.fam-leg b{font-family:var(--disp);font-size:26px;text-transform:uppercase;letter-spacing:.02em;font-weight:800;line-height:1}
+.fam-leg em{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:8px;background:rgba(255,190,90,.14);color:#ffc768}
+.fam-leg em.now{background:rgba(80,220,140,.15);color:#7ef0ad}
+.fam-leg span{font-size:14px;line-height:1.5;color:var(--soft);max-width:240px}
+@media (max-width:900px){
+  .bgrid{grid-template-columns:1fr;justify-items:center;gap:40px}
+  .bcopy{text-align:center}.bctl,.bnotes2{margin-left:auto;margin-right:auto}.bctl .sw,.bagain{justify-self:center}
+  .bstage{width:min(330px,78vw)}
+  .loupe{width:128px;height:128px}.lpill{font-size:14px;padding:7px 12px 7px 10px}
+  .fam-leg{grid-template-columns:1fr 1fr;gap:26px 14px}.fam-leg b{font-size:22px}.fam-leg span{font-size:13px}
+  #darkroom .stage{padding-top:76px}
+  #darkroom .lightbox{max-width:calc((100svh - 520px) * 1.5 + 28px)}
+  .switches{flex-wrap:nowrap}.switches .sw{padding:7px 8px 7px 7px;font-size:9.5px;letter-spacing:.05em;gap:6px;white-space:nowrap}.switches{gap:6px}.switches .sw .tog{width:28px;height:17px}.switches .sw .tog::after{width:11px;height:11px}.switches .sw.on .tog::after{transform:translateX(11px)}
+}
+.brand img.wm{width:auto;height:20px;border-radius:0;image-rendering:pixelated}
+.hcopy h1.wmh .wm{display:block;width:min(860px,84vw);height:auto;margin:clamp(10px,1.4vw,6px) auto 0;image-rendering:pixelated;filter:drop-shadow(0 0 40px rgba(255,150,60,.28))}
+@media (max-width:900px){.brand img.wm{height:16px}}
 </style>
 </head>
 <body>
 <div class="grain" id="grain" aria-hidden="true"></div>
 
 <header class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="/keepstrip/"><img src="/assets/cinewidge/icon-pixel-180.png" alt="">KeepStrip</a>
+  <a class="brand" href="/keepstrip/"><img src="/assets/cinewidge/icon-pixel-180.png" alt=""><img class="wm" src="/assets/keepstrip/wordmark.svg" alt="KeepStrip" width="51" height="8"></a>
   <div class="links"><a href="#darkroom" class="opt-hide">Darkroom</a><a href="#widgets" class="opt-hide">Widgets</a><a href="#pricing" class="opt-hide">Pro</a><a href="/">All apps</a>
     <button class="snd" id="snd" aria-pressed="false" aria-label="Dial clicks and projector sound"><i></i>SOUND</button></div>
 </div></header>
@@ -485,7 +581,7 @@ footer a:hover{color:var(--ink)}
   <div class="hcopy" id="hcopy"><div class="plate">
     <img class="icon" src="/assets/cinewidge/icon-pixel.png" alt="KeepStrip app icon">
     <div class="edge">◂ KST 400-1 &nbsp;▸ 1A &nbsp;· for iPhone</div>
-    <h1>Keep<em>Strip</em></h1>
+    <h1 class="wmh"><img class="wm" src="/assets/keepstrip/wordmark.svg" alt="KeepStrip" width="51" height="8"></h1>
     <p>Your photos, developed on film and running on your Home Screen.</p>
     <div class="cta"><a class="btn" href="https://apps.apple.com/app/cinewidge/id6841539859">Download on the App Store</a><a class="btn ghost" href="#darkroom">Step into the darkroom</a></div>
   </div></div>
@@ -574,15 +670,42 @@ footer a:hover{color:var(--ink)}
 
 <!-- burns -->
 <section class="burns" id="burns"><div class="wrap">
-  <div class="center reveal">
-    <div class="edge">Film burns <span class="pro">PRO</span></div>
-    <h2>Let it <em>burn.</em></h2>
-    <p class="lead">In the projector, the frame catches in the gate and burns through once per loop, from a small scorch to a hole right through the film. With see-through holes on, the burn opens up to the wallpaper behind your widget.</p>
-  </div>
-  <div class="bframe reveal" id="bframe"><img class="under" id="burnUnder" alt="A film frame on the projector"><video id="burnVid" src="/assets/cinewidge/burn.mp4" muted loop playsinline preload="none" poster="/assets/cinewidge/burn.jpg"></video><span class="cap">FRAME 24 ▸ HOLD</span></div>
-  <div class="bnotes">
-    <div class="wnote reveal"><b>Scorch to burn-through</b><p>Set how far it goes, from a light scorch at the edge to burning right through, and it plays out on every loop.</p></div>
-    <div class="wnote reveal"><b>See-through holes</b><p>Pick a screenshot of an empty Home Screen page, show KeepStrip where the widget sits, and the burned-out holes show your wallpaper.</p></div>
+  <div class="bgrid">
+    <div class="bcopy">
+      <div class="reveal">
+        <div class="edge">Film burns <span class="pro">PRO</span></div>
+        <h2>Let it <em>burn.</em></h2>
+        <p class="lead">In the projector, the frame catches in the gate and burns through once per loop, from a small scorch to a hole right through the film. With see-through holes on, the hole opens onto your own wallpaper, as if the film were sitting on your Home Screen.</p>
+      </div>
+      <div class="bctl reveal">
+        <button class="sw on" id="bSee" aria-pressed="true"><span class="tog"></span>See-through holes</button>
+        <div class="bint"><div class="lbl"><span>Burn</span><b id="bIntLbl">Burn-through</b></div>
+          <input type="range" id="bInt" min="0" max="1" step="0.01" value="0.62" aria-label="How far the film burns">
+          <div class="ends"><span>Scorch</span><span>Burn-through</span></div></div>
+        <button class="bagain" id="bAgain">↻ Burn it again</button>
+      </div>
+      <div class="bnotes2 reveal">
+        <p><b>Sprocket holes too.</b> With see-through on, the sprocket holes in every strip show the wallpaper, not black.</p>
+        <p><b>Set it once.</b> Pick a screenshot of an empty Home Screen page, show KeepStrip where the widget sits, and it lines the wallpaper up for you.</p>
+      </div>
+    </div>
+    <div class="bstage reveal" id="bStage">
+      <div class="bphone" id="bPhone"><div class="bp-bz"></div><div class="bp-isl"></div>
+        <div class="bp-s" id="bScr">
+          <img class="bp-wall" src="/assets/keepstrip/wall.jpg" alt="">
+          <div class="bp-sb"><b>9:41</b><i><svg viewBox="0 0 54 13" width="54" height="13" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3.5" width="3" height="8.5" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><path d="M28.5 3.2a8.6 8.6 0 0 1 6 2.4l1.1-1.1a10.2 10.2 0 0 0-14.2 0l1.1 1.1a8.6 8.6 0 0 1 6-2.4zm0 3.2a5.4 5.4 0 0 1 3.8 1.5l1.1-1.1a7 7 0 0 0-9.8 0l1.1 1.1a5.4 5.4 0 0 1 3.8-1.5zm0 3.2c.6 0 1.1.2 1.5.6l-1.5 1.5-1.5-1.5c.4-.4.9-.6 1.5-.6z"/><rect x="38.5" y="1" width="13" height="11" rx="3" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="40" y="2.5" width="10" height="8" rx="1.6"/><rect x="52.3" y="4.5" width="1.4" height="4" rx=".7" fill-opacity=".5"/></svg></i></div>
+          <canvas class="bp-w" id="bStrip" style="top:68px"></canvas><span class="bp-l" style="top:230px">KeepStrip</span>
+          <canvas class="bp-w" id="bProj" style="top:262px"></canvas><span class="bp-l" style="top:424px">KeepStrip</span>
+          <div class="bp-icons" id="bIcons"></div>
+          <div class="bp-search">⌕ Search</div>
+          <div class="bp-dock" id="bDock"></div>
+        </div>
+      </div>
+      <svg class="bline" id="bLine"><line/><circle r="4"/></svg>
+      <div class="loupe" id="bLoupe"><canvas></canvas></div>
+      <div class="lpill" id="bPill"><i></i><span id="bPillTxt">Your wallpaper</span></div>
+      <video id="bVid" muted loop playsinline preload="none" crossorigin="anonymous"></video>
+    </div>
   </div>
 </div></section>
 
@@ -645,9 +768,22 @@ footer a:hover{color:var(--ink)}
   <div class="center reveal">
     <div class="edge">Coming soon · bigger screens</div>
     <h2>Every <em>screen.</em></h2>
-    <p class="lead">KeepStrip is on iPhone now. Next it opens up to iPad, the iPhone Duo and the Mac, with the darkroom and your widget side by side.</p>
+    <p class="lead">KeepStrip is on iPhone now. Next it opens up to iPad, the iPhone Duo and the Mac: strips across every Home Screen and desktop, with the darkroom beside them.</p>
   </div>
-  <div id="cwDevices" class="reveal"></div>
+  <div class="fam reveal" id="fam">
+    <div class="fam-stage" id="famStage">
+      <div class="fd mac" data-k="mac"><div class="lid"><div class="fsc"><img class="desk" src="/assets/keepstrip/mac.jpg" alt="KeepStrip on a Mac desktop" loading="lazy" decoding="async"><div class="mb"><b>KeepStrip</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><em>Wed 2 Dec&nbsp;&nbsp;9:41</em></div><div class="win"><div class="tb"><i></i><i></i><i></i></div><img src="/assets/keepstrip/mac-window.jpg" alt="" loading="lazy" decoding="async"></div></div><div class="notch"></div></div><div class="base"></div></div>
+      <div class="fd ipad" data-k="ipad"><div class="fsc"><img src="/assets/keepstrip/ipad.jpg" alt="KeepStrip widgets on an iPad Home Screen" loading="lazy" decoding="async"></div></div>
+      <div class="fd duo" data-k="duo"><div class="fsc"><img src="/assets/keepstrip/duo.jpg" alt="KeepStrip unfolded on iPhone Duo" loading="lazy" decoding="async"><span class="crease"></span></div><span class="cam"></span></div>
+      <div class="fd iphone" data-k="iphone"><div class="fsc"><img src="/assets/keepstrip/iphone.jpg" alt="The KeepStrip library on iPhone" loading="lazy" decoding="async"></div></div>
+    </div>
+    <div class="fam-leg">
+      <div><b>iPhone</b><em class="now">Available now</em><span>Widgets in three sizes, see-through and StandBy.</span></div>
+      <div><b>Mac</b><em>Coming soon</em><span>Strips on the desktop, and the darkroom in a window.</span></div>
+      <div><b>iPhone Duo</b><em>Coming soon</em><span>Unfold it and your strip plays large beside the settings.</span></div>
+      <div><b>iPad</b><em>Coming soon</em><span>Big strips across the Home Screen, and the darkroom beside them.</span></div>
+    </div>
+  </div>
 </div></section>
 <section class="price" id="pricing"><div class="wrap">
   <div class="center reveal"><div class="edge">Free to start</div><h2>Develop for <em>free.</em></h2><p class="lead">The darkroom is free, with every dial and switch. KeepStrip Pro opens the full stock room.</p></div>
@@ -679,7 +815,6 @@ footer a:hover{color:var(--ink)}
 <span><a href="/">All apps</a> · <a href="/keepstrip/support/">Support</a> · <a href="/keepstrip/privacy/">Privacy</a> · <a href="/keepstrip/terms/">Terms</a> · <a href="mailto:support@liamwinckel.com">support@liamwinckel.com</a></span></div></footer>
 
 <script src="/assets/cinewidge/film.js"></script>
-<script src="/assets/devices/devices.js?v=2"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
@@ -954,12 +1089,199 @@ function projLoop(now) {
 new IntersectionObserver(es => { const on = es[0].isIntersecting;
   if (on) { if (!pv.src) pv.src = CLIPS.sparkle; const p = pv.play(); if (p) p.catch(() => {}); if (!projOn) { projOn = true; requestAnimationFrame(projLoop); } }
   else { projOn = false; pv.pause(); stopHum(); } }, { rootMargin: "100px 0px" }).observe($("#screen"));
-/* ---------- burns ---------- */
-frameURL(pick(64), "reel500t", { w: 960, h: 540, seed: 2 }).then(u => $("#burnUnder").src = u);
-const bv = $("#burnVid");
-new IntersectionObserver(es => { if (es[0].isIntersecting) { if (bv.preload !== "auto") { bv.preload = "auto"; } const p = bv.play(); if (p) p.catch(() => {}); }
-  else bv.pause(); }, { threshold: .35 }).observe($("#bframe"));
-bv.addEventListener("playing", () => { const on = () => bv.classList.add("on"); bv.requestVideoFrameCallback ? bv.requestVideoFrameCallback(on) : setTimeout(on, 120); });
+/* ---------- film burn: the app's ClipDeveloper.burn, drawn live on a Home Screen ---------- */
+(() => {
+  const DPR = Math.min(2, devicePixelRatio || 1);
+  const bStage = $("#bStage"), bPhone = $("#bPhone"), wall = $(".bp-wall");
+  const ICONS = [["Photos", 0], ["Calendar", 1], ["Maps", 2], ["Fitness", 3], ["Reminders", 4], ["Files", 5], ["Wallet", 6], ["Settings", 7]];
+  $("#bIcons").innerHTML = ICONS.map(([n, i]) => `<div><i style="background-position:${-i * 62}px 0"></i>${n}</div>`).join("");
+  $("#bDock").innerHTML = [8, 9, 10, 11].map(i => `<i style="background-position:${-i * 62}px 0"></i>`).join("");
+  let sc = 1;
+  const fit = () => { sc = bStage.clientWidth / 414; bPhone.style.transform = `scale(${sc})`; };
+  fit(); addEventListener("resize", () => { fit(); place(); });
+
+  // repeatable randomness, as in the app
+  const rng = seed => { let s = (seed >>> 0) || 0x9e3779b9; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; };
+  const R = (g, a, b) => a + (b - a) * g();
+  function Shape(seed, rough = 1, fine = true) {
+    const g = rng(seed), terms = [];
+    for (let k = 2; k <= 11; k++) terms.push([k, R(g, .35, 1) * .2 / Math.pow(k, .85) * rough, R(g, 0, 6.2832), R(g, -.012, .012)]);
+    if (fine) for (let k = 17; k <= 37; k += 4) terms.push([k, R(g, .012, .03) * rough, R(g, 0, 6.2832), R(g, -.05, .05)]);
+    const front = [[1, R(g, .08, .22), R(g, 0, 6.2832)], [2, R(g, .05, .18), R(g, 0, 6.2832)], [3, R(g, .03, .12), R(g, 0, 6.2832)]];
+    const radius = (a, t, sp) => { let v = 1; for (const [k, am, ph, dr] of terms) v += am * Math.sin(k * a + ph + dr * t);
+      let f = 1; for (const [k, am, ph] of front) f += am * Math.sin(k * a + ph); return Math.max(.3, v) * (1 + (f - 1) * sp); };
+    const path = (c, cx, cy, rho, t, sp, N = 72) => {
+      const P = i => { const a = (i % N) / N * 6.2832, r = rho * radius(a, t, sp); return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
+      const m = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+      const s = m(P(0), P(1)); c.moveTo(s[0], s[1]);
+      for (let i = 1; i <= N; i++) { const cp = P(i), e = m(P(i), P(i + 1)); c.quadraticCurveTo(cp[0], cp[1], e[0], e[1]); }
+      c.closePath(); };
+    return { radius, path };
+  }
+  const ss = x => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
+  const mix = (a, b, t, al) => { t = Math.max(0, Math.min(1, t)); return `rgba(${Math.round((a[0] + (b[0] - a[0]) * t) * 255)},${Math.round((a[1] + (b[1] - a[1]) * t) * 255)},${Math.round((a[2] + (b[2] - a[2]) * t) * 255)},${al})`; };
+
+  function stages(pops, i, W, H) {
+    return pops.filter(p => i >= p.start).map(p => {
+      const age = i - p.start, full = Math.max(1.5, p.radius * H), t = age / Math.max(1, p.ignite);
+      const melt = ss((t - .3) / .7), creep = 1 + .07 * Math.min(1, Math.max(0, age - p.ignite) / 36);
+      const hole = t < .3 ? 0 : Math.max(.8, full * Math.pow(melt, .75) * creep);
+      const blister = full * (.35 + .65 * ss(t / .45)) * creep;
+      const heat = age <= p.ignite ? Math.min(1, .35 + t * 1.4) * (t < .95 ? 1 : .9) : Math.max(0, .85 - (age - p.ignite) * .07);
+      if (!p.shape) { p.shape = Shape(p.seed); p.scorch = Shape(p.seed + 7, 1.2, false); }
+      return { p, age, cx: p.x * W, cy: p.y * H, full, hole, blister, spread: melt, heat };
+    });
+  }
+  // the six passes of ClipDeveloper.burn, on a canvas that already holds the frame
+  function burn(c, W, H, st, i) {
+    if (!st.length) return;
+    for (const s of st) if (s.heat > .05) {
+      c.save(); c.globalCompositeOperation = "screen";
+      const g = c.createRadialGradient(s.cx, s.cy, 0, s.cx, s.cy, Math.max(s.hole, s.blister) * 2.4 + 6);
+      g.addColorStop(0, `rgba(255,219,153,${.45 * s.heat})`); g.addColorStop(.45, `rgba(255,153,64,${.15 * s.heat})`); g.addColorStop(1, "rgba(255,128,51,0)");
+      c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore(); }
+    const far = 6000;
+    const soft = (s, rho, blur, col) => { c.save(); c.globalCompositeOperation = "multiply"; c.shadowOffsetX = far; c.shadowBlur = blur; c.shadowColor = col;
+      c.fillStyle = "#000"; c.beginPath(); s.p.scorch.path(c, s.cx - far, s.cy, rho, s.age, s.spread); c.fill(); c.restore(); };
+    for (const s of st) { const edge = Math.max(s.hole, s.blister * .5), reach = s.blister * .6 + s.full * .2 + 3;
+      soft(s, edge + reach * .45, reach * 1.1, "rgba(199,140,82,.6)"); soft(s, edge + reach * .12, reach * .4, "rgba(82,36,13,.8)"); }
+    for (const s of st) {
+      const g = rng(s.p.seed + 99), band = s.full * .4 + 2, n = Math.floor(Math.min(70, 10 + s.full * 1.1));
+      for (let k = 0; k < n; k++) {
+        const a = R(g, 0, 6.2832), u = g(), rb = Math.max(.7, s.full * R(g, .018, .07)), born = R(g, 0, .9);
+        const d = s.full * s.p.shape.radius(a, 0, 1) * .75 + band * u;
+        if (!(d < s.blister * 1.15 + 1 && s.age / Math.max(1, s.p.ignite) > born * .45)) continue;
+        const x = s.cx + Math.cos(a) * d, y = s.cy + Math.sin(a) * d;
+        c.save(); c.globalCompositeOperation = "multiply"; c.fillStyle = mix([.85, .6, .35], [.45, .22, .08], u, .55);
+        c.beginPath(); c.ellipse(x, y, rb, rb * .85, 0, 0, 6.2832); c.fill();
+        c.globalCompositeOperation = "source-over"; c.strokeStyle = "rgba(56,26,10,.55)"; c.lineWidth = Math.max(.4, rb * .22); c.stroke();
+        c.fillStyle = `rgba(255,230,184,${.35 + .35 * s.heat})`; c.beginPath(); c.ellipse(x - rb * .22, y - rb * .35, rb * .27, rb * .2, 0, 0, 6.2832); c.fill(); c.restore(); }
+    }
+    for (const s of st) if (s.hole > 0) { const rim = Math.max(1.2, s.full * .07 + .8);
+      c.fillStyle = mix([.1, .055, .03], [.95, .4, .06], s.heat * .85, .92); c.beginPath(); s.p.shape.path(c, s.cx, s.cy, s.hole + rim, s.age, s.spread); c.fill();
+      c.strokeStyle = mix([.55, .3, .12], [1, .75, .35], s.heat, .7); c.lineWidth = Math.max(.6, rim * .4); c.beginPath(); s.p.shape.path(c, s.cx, s.cy, s.hole + rim * .38, s.age, s.spread); c.stroke(); }
+    for (const s of st) if (s.heat > .08 && s.hole > 0) {
+      c.save(); c.globalCompositeOperation = "lighter"; c.shadowBlur = 3 + s.full * .18 * s.heat; c.shadowColor = `rgba(255,128,26,${s.heat})`;
+      c.strokeStyle = `rgba(255,${Math.round((.8 + .15 * s.heat) * 255)},${Math.round((.45 + .3 * s.heat) * 255)},${.9 * s.heat})`; c.lineWidth = Math.max(.7, s.full * .025);
+      c.beginPath(); s.p.shape.path(c, s.cx, s.cy, s.hole + .4, s.age, s.spread); c.stroke(); c.restore();
+      if (s.heat <= .3) continue;
+      const g = rng(s.p.seed + i * 31); c.save(); c.globalCompositeOperation = "lighter";
+      for (let k = 0; k < Math.floor(2 + 6 * s.heat); k++) { const a = R(g, 0, 6.2832), d = s.hole * s.p.shape.radius(a, s.age, s.spread) + R(g, 0, s.full * .35 + 3), e = Math.max(.5, s.full * R(g, .012, .04));
+        c.fillStyle = `rgba(255,${Math.round(R(g, .55, .85) * 255)},${Math.round(R(g, .15, .4) * 255)},${R(g, .5, 1) * s.heat})`; c.beginPath(); c.arc(s.cx + Math.cos(a) * d, s.cy + Math.sin(a) * d, e, 0, 6.2832); c.fill(); }
+      c.restore(); }
+    c.save(); c.globalCompositeOperation = "destination-out"; c.beginPath();
+    for (const s of st) if (s.hole > 0 && s.age >= 2) s.p.shape.path(c, s.cx, s.cy, s.hole, s.age, s.spread);
+    c.fill(); c.restore();
+    for (const s of st) if (s.hole > 0 && s.age < 2) { c.fillStyle = "#fff5d9"; c.beginPath(); s.p.shape.path(c, s.cx, s.cy, s.hole, s.age, s.spread); c.fill(); }
+  }
+
+  // one loop of the projector: 7 seconds at 18 frames a second
+  const FPS = 18, N = 126;
+  let k = +$("#bInt").value, see = true, plan = [], seedN = 7;
+  function makePlan() {
+    const g = rng(1234 + seedN * 977), pops = [];
+    const main = { start: 10, radius: .07 + .27 * k, x: .58, y: .5, seed: Math.floor(g() * 4e9) };
+    main.ignite = Math.round(8 + main.radius * 90); pops.push(main);
+    if (k > .2) { const ns = 1 + Math.round(k * 2); for (let j = 0; j < ns; j++) { const a = R(g, 0, 6.28), rad = main.radius * R(g, .22, .45);
+      pops.push({ start: main.start + Math.round(main.ignite * R(g, .3, .7)), radius: rad, x: main.x + Math.cos(a) * main.radius * 1.05 * (158 / 338) * 1.15, y: main.y + Math.sin(a) * main.radius * 1.05, seed: Math.floor(g() * 4e9), ignite: Math.round(6 + rad * 90) }); } }
+    const extra = Math.round(k * k * 3);
+    for (let j = 0; j < extra; j++) { const rad = .02 + .06 * k * g(); pops.push({ start: Math.round(R(g, 20, N - 30)), radius: rad, x: R(g, .1, .32), y: R(g, .2, .8), seed: Math.floor(g() * 4e9), ignite: Math.round(8 + rad * 90) }); }
+    plan = pops.sort((a, b) => a.start - b.start);
+  }
+  makePlan();
+
+  // widgets
+  const mk = id => { const cv = $(id); cv.width = 338 * DPR; cv.height = 158 * DPR; return [cv, cv.getContext("2d")]; };
+  const [sCv, sCx] = mk("#bStrip"), [pCv, pCx] = mk("#bProj");
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); };
+  const PW = 338 - 20, PH = 158 - 20;                         // the projector gate, inset 10
+  const pic = document.createElement("canvas"); pic.width = PW * DPR; pic.height = PH * DPR; const pc = pic.getContext("2d");
+  const film = document.createElement("canvas"); film.width = 338 * DPR; film.height = 158 * DPR; const fc = film.getContext("2d");
+
+  // photo strip: three frames, sprocket holes and two cooled burns, all open to the wallpaper
+  let photos = [];
+  function drawStrip() {
+    const c = fc, D = DPR; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, film.width, film.height); c.setTransform(D, 0, 0, D, 0, 0);
+    c.fillStyle = "#15100c"; rr(c, 0, 0, 338, 158, 22); c.fill();
+    const fh = 104, fw = Math.round(fh * 1.42), fy = 27, xs = [-fw + 74, 80, 80 + fw + 8];
+    xs.forEach((x, j) => { if (photos[j]) { c.save(); rr(c, x, fy, fw, fh, 2); c.clip(); const im = photos[j], r = Math.max(fw / im.width, fh / im.height);
+      c.drawImage(im, x + (fw - im.width * r) / 2, fy + (fh - im.height * r) / 2, im.width * r, im.height * r); c.restore(); } });
+    c.font = "600 7.5px 'IBM Plex Mono',monospace"; c.fillStyle = "#e9a356"; c.textBaseline = "alphabetic";
+    xs.forEach((x, j) => { c.fillText(["HNY 200-5", "HONEY 200", "HNY 200-5"][j], x + 8, fy - 4); c.fillText(["▸ 1A", "2      ▸ 2A", "3"][j], x + 8, fy + fh + 10); });
+    // the strip's own still burns, long cooled
+    const S = [{ x: .62, y: .46, radius: .17, seed: 991, start: 0, ignite: 23 }, { x: .2, y: .66, radius: .07, seed: 31337, start: 0, ignite: 14 }];
+    c.save(); c.translate(80, fy); c.beginPath(); c.rect(0, 0, fw, fh); c.clip();
+    const st = stages(S, 200, fw * D, fh * D); c.setTransform(D, 0, 0, D, 80 * D, fy * D); c.scale(1 / D, 1 / D); burn(c, fw * D, fh * D, st, 200); c.restore();
+    c.setTransform(D, 0, 0, D, 0, 0);
+    c.save(); c.globalCompositeOperation = "destination-out"; c.beginPath();
+    for (let x = 6; x < 338; x += 20.5) { c.roundRect ? (c.roundRect(x, 7, 12, 10, 2.5), c.roundRect(x, 141, 12, 10, 2.5)) : (c.rect(x, 7, 12, 10), c.rect(x, 141, 12, 10)); }
+    c.fill(); c.restore();
+    sCx.setTransform(1, 0, 0, 1, 0, 0); sCx.clearRect(0, 0, sCv.width, sCv.height);
+    if (!see) { sCx.fillStyle = "#000"; rr(sCx, 0, 0, sCv.width, sCv.height, 22 * DPR); sCx.fill(); }
+    sCx.drawImage(film, 0, 0);
+  }
+  Promise.all([take(), take(), take()].map((p, j) => frameURL(p, ["honey200", "honey200", "honey200"][j], { w: 420, h: 296 })))
+    .then(us => Promise.all(us.map(u => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.src = u; })))).then(ims => { photos = ims; drawStrip(); });
+  drawStrip();
+
+  // projector: a clip in the gate, burning through once a loop
+  const vid = $("#bVid"); let fi = 0, last = 0, running = false;
+  function frame() {
+    const D = DPR, W = PW * D, H = PH * D;
+    pc.globalCompositeOperation = "source-over"; pc.clearRect(0, 0, W, H);
+    if (vid.readyState >= 2) { const r = Math.max(W / vid.videoWidth, H / vid.videoHeight); pc.drawImage(vid, (W - vid.videoWidth * r) / 2, (H - vid.videoHeight * r) / 2, vid.videoWidth * r, vid.videoHeight * r); }
+    else { const g = pc.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#c98d4e"); g.addColorStop(1, "#4b2c18"); pc.fillStyle = g; pc.fillRect(0, 0, W, H); }
+    pc.globalCompositeOperation = "soft-light"; pc.fillStyle = "rgba(255,170,90,.35)"; pc.fillRect(0, 0, W, H);
+    pc.globalCompositeOperation = "source-over";
+    const vg = pc.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .62); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(20,8,0,.45)"); pc.fillStyle = vg; pc.fillRect(0, 0, W, H);
+    burn(pc, W, H, stages(plan, fi, W, H), fi);
+    const c = pCx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, pCv.width, pCv.height);
+    if (!see) { c.fillStyle = "#000"; rr(c, 0, 0, pCv.width, pCv.height, 22 * D); c.fill(); }
+    c.setTransform(D, 0, 0, D, 0, 0);
+    c.fillStyle = "#120d0a"; c.beginPath(); c.roundRect ? c.roundRect(0, 0, 338, 158, 22) : c.rect(0, 0, 338, 158); c.roundRect ? c.roundRect(10, 10, PW, PH, 7) : c.rect(10, 10, PW, PH); c.fill("evenodd");
+    c.save(); rr(c, 10, 10, PW, PH, 7); c.clip(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(pic, 10 * D, 10 * D); c.restore();
+    c.setTransform(D, 0, 0, D, 0, 0); c.font = "600 7px 'IBM Plex Mono',monospace"; c.fillStyle = "rgba(233,163,86,.9)";
+    c.save(); c.translate(6, 120); c.rotate(-Math.PI / 2); c.fillText("KEEPSTRIP 8 ▸ 18 FPS", 0, 0); c.restore();
+    loupe();
+  }
+  // the loupe: a close look at the main burn, wallpaper and all
+  const lp = $("#bLoupe"), lcv = lp.querySelector("canvas"), lc = lcv.getContext("2d"), line = $("#bLine"), pill = $("#bPill");
+  let LS = 168, Z = 1.8, lx = 0, ly = 0, px = 0, py = 0;
+  function place() {
+    LS = lp.offsetWidth || 168; lcv.width = lcv.height = LS * DPR;
+    const m = plan[0]; px = (26 + 10 + m.x * PW) * sc + 12 * sc; py = (262 + 10 + m.y * PH) * sc + 12 * sc;
+    const wide = innerWidth > 900;
+    lx = wide ? -LS * .95 : bStage.clientWidth * .5 - LS * .5 - bStage.clientWidth * .18; ly = wide ? py + 70 * sc : py + 150 * sc;
+    lp.style.left = lx + "px"; lp.style.top = ly + "px";
+    pill.style.left = (lx + LS / 2) + "px"; pill.style.top = (ly + LS + 14) + "px"; pill.style.transform = "translateX(-50%)";
+    const ln = line.querySelector("line"), cx = lx + LS / 2, cy = ly + LS / 2, dx = px - cx, dy = py - cy, dl = Math.hypot(dx, dy);
+    ln.setAttribute("x1", cx + dx / dl * LS / 2); ln.setAttribute("y1", cy + dy / dl * LS / 2); ln.setAttribute("x2", px); ln.setAttribute("y2", py);
+    const ci = line.querySelector("circle"); ci.setAttribute("cx", px); ci.setAttribute("cy", py); ci.setAttribute("r", 26 * sc);
+  }
+  function loupe() {
+    const m = plan[0], st = stages([m], fi, PW, PH)[0]; const open = st && st.hole > 4;
+    lp.classList.toggle("on", !!open); line.classList.toggle("on", !!open); pill.classList.toggle("on", !!open);
+    if (!open) return;
+    const D = DPR, sx = 26 + 10 + m.x * PW, sy = 262 + 10 + m.y * PH, half = LS / 2 / Z;    // screen px, centre of the burn
+    lc.setTransform(1, 0, 0, 1, 0, 0); lc.fillStyle = "#000"; lc.fillRect(0, 0, lcv.width, lcv.height);
+    const k2 = wall.naturalWidth / 390;
+    if (wall.complete && wall.naturalWidth) lc.drawImage(wall, (sx - half) * k2, (sy - half) * k2, half * 2 * k2, half * 2 * k2, 0, 0, lcv.width, lcv.height);
+    lc.drawImage(pCv, (sx - 26 - half) * D, (sy - 262 - half) * D, half * 2 * D, half * 2 * D, 0, 0, lcv.width, lcv.height);
+  }
+  function loop(t) {
+    if (!running) return; requestAnimationFrame(loop);
+    if (t - last < 1000 / FPS) return; last = t; fi = (fi + 1) % N; frame();
+  }
+  new IntersectionObserver(es => { const on = es[0].isIntersecting;
+    if (on) { if (!vid.src) vid.src = CLIPS.dog; const p = vid.play(); if (p) p.catch(() => {}); if (!running) { running = true; fit(); place(); requestAnimationFrame(loop); } }
+    else { running = false; vid.pause(); } }, { rootMargin: "80px 0px" }).observe(bStage);
+  $("#bSee").onclick = () => { see = !see; $("#bSee").classList.toggle("on", see); $("#bSee").setAttribute("aria-pressed", see);
+    $("#bPillTxt").textContent = see ? "Your wallpaper" : "See-through off"; drawStrip(); frame(); };
+  const lbl = () => $("#bIntLbl").textContent = k < .25 ? "Light scorch" : k < .55 ? "Scorch & burn" : "Burn-through";
+  $("#bInt").oninput = e => { k = +e.target.value; lbl(); makePlan(); place(); fi = 0; frame(); };
+  $("#bAgain").onclick = () => { seedN++; makePlan(); place(); fi = 0; frame(); };
+  lbl(); frame();
+})();
 
 /* ---------- stock room ---------- */
 const STOCK_ORDER = Object.keys(ST), SCN = null;
@@ -1094,29 +1416,20 @@ setInterval(() => { const els = document.querySelectorAll("[data-tc]"); if (!els
 new IntersectionObserver((es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect(); buildScreens(); buildFrames(); }, { rootMargin: "900px 0px" }).observe($("#soon"));
 
 
-/* ---------- every screen ---------- */
-const DV = {
-  iphone: `<div class="cwd"><div class="wgt" style="left:9px;right:9px;top:30px;height:66px"><div class="ps"><div class="track run" id="dv1" style="--d:40s"></div></div></div><div class="wgt" style="left:9px;top:104px;width:62px;height:62px"><div class="ps" style="--h:38px"><div class="track run" id="dv2" style="--d:30s"></div></div></div><div class="ics" style="left:80px;right:9px;top:104px"><i></i><i></i><i></i><i></i></div><div class="ics" style="left:9px;right:9px;top:178px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`,
-  duo: `<div class="cwd dark"><div class="big" style="left:12px;top:12px;width:58%;bottom:12px"><img id="dv3" alt=""></div><div class="chips" style="left:calc(58% + 22px);right:10px;top:14px"><span class="on">HONEY 200</span><span>CHROME 100</span><span>NIGHT 800T</span><span>MONO 400</span></div><div class="wgt" style="left:calc(58% + 22px);right:10px;bottom:14px;height:64px"><div class="ps"><div class="track run" id="dv4" style="--d:34s"></div></div></div></div>`,
-  ipad: `<div class="cwd dark"><div class="big" style="left:14px;top:14px;right:36%;bottom:84px"><img id="dv5" alt=""></div><div class="chips" style="left:67%;right:12px;top:16px"><span>PORTRAIT 400</span><span class="on">EXPIRED '98</span><span>SUNNY 100</span><span>REEL 500T</span><span>FLASH 800</span><span>FROST 160</span></div><div class="wgt" style="left:14px;right:14px;bottom:12px;height:62px"><div class="ps"><div class="track run" id="dv6" style="--d:46s"></div></div></div></div>`,
-  mac: `<div class="cwd dark"><div class="sheet" id="dv7"></div></div>`
-};
-Devices.mount("#cwDevices", [
-  { kind: "iphone", label: "iPhone", status: "Available now", note: "Widgets in three sizes, see-through and StandBy.", html: DV.iphone },
-  { kind: "ipad", land: true, label: "iPad", status: "Coming soon", soon: true, note: "The darkroom and your widget side by side.", html: DV.ipad },
-  { kind: "duo", label: "iPhone Duo", status: "Coming soon", soon: true, note: "Unfold it and the widget preview gets its own column.", html: DV.duo },
-  { kind: "mac", label: "Mac", status: "Coming soon", soon: true, note: "Develop rolls on the big screen of an Apple silicon Mac.", html: DV.mac }
-]);
-new IntersectionObserver(async (es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect();
-  await fillTrack($("#dv1"), [[take(), "honey200"], [take(), "chrome100"], [take(), "portrait400"], [take(), "sunny100"]], { w: 200 });
-  await fillTrack($("#dv2"), [[take(), "night800t"], [take(), "instant600"], [take(), "reel500t"]], { w: 160 });
-  $("#dv3").src = await frameURL(take(), "honey200", { w: 480, h: 320 });
-  await fillTrack($("#dv4"), [[take(), "honey200"], [take(), "honey200"], [take(), "honey200"]], { w: 200 });
-  $("#dv5").src = await frameURL(take(), "expired98", { w: 520, h: 347, leaks: true });
-  await fillTrack($("#dv6"), [[take(), "expired98"], [take(), "expired98"], [take(), "expired98"], [take(), "expired98"]], { w: 200 });
-  const sh = []; for (const st of ["mono400", "mono400", "mono400", "silk100", "grit400", "mono400"]) sh.push(await frameURL(take(), st, { w: 240, h: 160 }));
-  $("#dv7").innerHTML = sh.map(u => `<img src="${u}" alt="">`).join("");
-}, { rootMargin: "700px 0px" }).observe($("#cwDevices"));
+/* ---------- every screen: the family, laid out for wide and narrow screens ---------- */
+(() => {
+  const st = $("#famStage"), els = Object.fromEntries([...st.children].map(e => [e.dataset.k, e]));
+  const L = {
+    wide: { W: 1200, H: 640, mac: [300, 22, 600], ipad: [856, 214, 290], duo: [468, 380, 340], iphone: [150, 246, 180] },
+    narrow: { W: 400, H: 820, mac: [36, 0, 328], ipad: [8, 262, 200], iphone: [238, 280, 128], duo: [40, 580, 320] }
+  };
+  function lay() {
+    const l = innerWidth > 760 ? L.wide : L.narrow, s = st.clientWidth / l.W;
+    st.style.height = (l.H * s) + "px";
+    for (const k in els) { const [x, y, w] = l[k]; Object.assign(els[k].style, { left: x * s + "px", top: y * s + "px", "--w": w * s + "px" }); els[k].style.setProperty("--w", w * s + "px"); }
+  }
+  lay(); addEventListener("resize", lay);
+})();
 
 /* ---------- reveals ---------- */
 const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { threshold: .12 });
