@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TMXB3PHSKJ.com.liamwinckel.lull"],
+        "components": [
+          { "/": "/lull/l/*", "comment": "shared lamps" },
+          { "/": "/lull/l", "comment": "shared lamps" }
+        ]
+      }
+    ]
+  }
+}

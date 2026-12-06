@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A lamp for you · Lull</title>
+<meta name="description" content="Someone sent you a lava lamp they made in Lull. Open it in the app to turn it on.">
+<meta property="og:title" content="A lamp for you 🪔">
+<meta property="og:description" content="Someone sent you a lava lamp they made in Lull. Tap to turn it on.">
+<meta property="og:image" content="https://app.liamwinckel.com/assets/lull-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="apple-itunes-app" content="app-id=6841068147">
+<meta name="theme-color" content="#0c0207"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+:root{--hot:#ffc24a;--cool:#ff4d1a;--bot:#4a0a12;--top:#12020a}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%;background:#0c0207;color:#fff;font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;padding:32px 22px calc(28px + env(safe-area-inset-bottom));text-align:center;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 70% at 50% 100%,color-mix(in srgb,var(--bot) 80%,transparent),transparent 70%),var(--top);transition:background .6s}
+.lamp{position:relative;width:150px;height:300px;margin:0 auto 26px}
+.glass{position:absolute;left:18px;right:18px;top:46px;bottom:62px;border-radius:44% 44% 22% 22%/30% 30% 14% 14%;overflow:hidden;
+  background:linear-gradient(var(--top),var(--bot));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),0 0 70px color-mix(in srgb,var(--hot) 45%,transparent);filter:saturate(1.1)}
+.cap{position:absolute;left:38px;right:38px;top:6px;height:44px;border-radius:40px 40px 6px 6px;background:linear-gradient(90deg,#2a2a30,#9a9aa3 40%,#3a3a42)}
+.base{position:absolute;left:8px;right:8px;bottom:0;height:66px;clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);background:linear-gradient(90deg,#2a2a30,#a5a5ae 42%,#33333a)}
+.wax{position:absolute;inset:0;filter:url(#goo)}
+.wax i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--hot),var(--cool));animation:rise var(--d) ease-in-out infinite alternate}
+@keyframes rise{from{transform:translateY(var(--a))}to{transform:translateY(var(--b))}}
+.from{font-size:13px;letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+h1{font-size:30px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px;overflow-wrap:anywhere}
+.sub{opacity:.7;max-width:320px;margin:0 auto 26px}
+.btn{display:block;width:100%;max-width:340px;margin:0 auto 12px;padding:16px 20px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;color:#1a0600;
+  background:linear-gradient(90deg,var(--cool),var(--hot));box-shadow:0 10px 40px color-mix(in srgb,var(--hot) 35%,transparent)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.small{font-size:13px;opacity:.5;margin-top:14px;max-width:320px}
+.small a{color:inherit}
+.brand{position:fixed;top:calc(16px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;gap:8px;align-items:center;font-weight:600;opacity:.85;text-decoration:none;color:#fff}
+.brand img{width:26px;height:26px;border-radius:7px}
+</style></head><body><div class="bg"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
+<a class="brand" href="/lull/"><img src="/assets/lull-icon.png" alt="">Lull</a>
+<div class="lamp" aria-hidden="true"><div class="cap"></div><div class="glass"><div class="wax" id="wax"></div></div><div class="base"></div></div>
+<div class="from" id="from">A lamp for you</div>
+<h1 id="name">Someone sent you a lamp</h1>
+<p class="sub" id="sub">Open it in Lull to turn it on. It'll be waiting in Presets › Shared.</p>
+<a class="btn" id="open" href="lull://look">Open in Lull</a>
+<a class="btn ghost" href="https://apps.apple.com/app/id6841068147">Get Lull on the App Store</a>
+<p class="small">New to Lull? Get the app, then come back and tap <b>Open in Lull</b>.<br><a href="/lull/">What's Lull?</a></p>
+<script>
+// Lull share links carry the whole look after the # (never sent to the server):
+// "j" + base64url(JSON) or "z" + base64url(deflate-raw JSON), JSON = {v, n: name, f: from, s: settings}
+addEventListener("hashchange", () => location.reload());
+const PAL = {"classic":["#ffc24a","#ff4d1a","#4a0a12","#12020a"],"ocean":["#5ff5d8","#2a6bff","#06284a","#010714"],"sunset":["#ffb86b","#ff3d7f","#3d0d3a","#0d0314"],"midnight":["#d6a8ff","#6a5cff","#17123a","#03020a"],"forest":["#d4f55f","#14b38a","#0c2e20","#020a06"],"rose":["#ffd1dc","#ff6f9c","#3a1424","#0c0308"],"mono":["#f2f2f2","#8a9099","#202226","#050506"],"neon":["#ff5fd8","#7a3cff","#160838","#03010c"],"gold":["#ffe08a","#d98a1c","#2a1604","#080401"],"jelly":["#9ff7c4","#3fc6ff","#0a3446","#01090f"],"ember":["#ff9a3d","#b3130a","#1e0402","#050101"],"citrus":["#fff36b","#ff8a1f","#0d2b3a","#020a10"],"arctic":["#e8fbff","#7fc8ff","#0a3150","#020b14"],"cola":["#ff5a40","#8a0f18","#2a1408","#080301"],"toxic":["#d4ff3d","#2fe07a","#0b2610","#020803"],"cosmic":["#9ad0ff","#b04dff","#120a3a","#02010a"],"sorbet":["#ffe0b8","#ff8f9a","#4a2236","#12060d"],"mermaid":["#6ff0e0","#6a5cff","#0b2848","#02070f"],"smoke":["#d6d0c8","#5f5852","#1a1a1d","#040405"],"lib:groovy":["#ffd23f","#ff6b1a","#3b0f4a","#0d0314"],"lib:avocadokitchen":["#e6d36a","#8a9a2b","#3a2a0c","#0c0802"],"lib:disco":["#ff6ad5","#6a7bff","#1a0830","#050010"],"lib:rocketage":["#fff4e0","#e5322d","#0b2a55","#020a18"],"lib:shagcarpet":["#ffb347","#a0461e","#2a140a","#080302"],"lib:bluehawaii":["#7ff3ff","#1f8fe0","#0a1f3a","#02070f"],"lib:jukebox":["#fff1d6","#e0283a","#0c3a3a","#021010"],"lib:bioluminescence":["#7fffe8","#1a8cff","#02141c","#000206"],"lib:tidepool":["#ff8a6a","#2fbfb0","#0b2a33","#02090c"],"lib:stormysky":["#c9d6e3","#46566b","#1a222e","#05070a"],"lib:coralreef":["#ff9a7a","#ff4f6d","#0a3a4a","#02101a"],"lib:sunrise":["#ffe6a8","#ff7a9a","#3a4a7a","#0c1430"],"lib:nebula":["#ff7ad9","#5a6bff","#14082e","#030108"],"lib:supernova":["#fff6d8","#ff6a1a","#1a0608","#040102"],"lib:blackhole":["#8a5cff","#1a0a3a","#050208","#000000"],"lib:aurora":["#7dffb3","#8a5cff","#061a26","#01060a"],"lib:moondust":["#f2f0ea","#9aa0ab","#1c1e24","#050608"],"lib:mars":["#ff9a5a","#a8320f","#1e0806","#050101"],"lib:starlight":["#fffbea","#ffd36a","#0a0c1c","#010206"],"lib:honey":["#ffd36a","#d98a1c","#3a2006","#0c0601"],"lib:cherryblossom":["#ffe3ec","#ff8fb1","#2a1a2e","#08050a"],"lib:autumn":["#ffb02e","#b3260e","#2a1206","#070301"],"lib:limesoda":["#e8ff6a","#4fd14a","#0f2a1a","#020a05"],"lib:matcha":["#d9f2b0","#6aa84f","#1e2a14","#060a04"],"lib:lavenderfield":["#e6d6ff","#9a6ad6","#241a3a","#08050f"],"lib:synthwave":["#ff4fd8","#2ee6ff","#1a0636","#04010c"],"lib:candyshop":["#fff28a","#ff7ab8","#3a1a4a","#0e0414"],"lib:electric":["#fffb7a","#2f6bff","#050a2a","#000106"],"lib:lasertag":["#6aff4a","#ff2a5a","#06060e","#000000"],"lib:miami":["#ff6ab8","#2ee6c8","#0a1a3a","#020512"],"lib:midnight":["#6a8cff","#1e2a6b","#070a1c","#010205"],"lib:lullaby":["#ffd6e6","#c9a2ff","#22182e","#07050c"],"lib:embers":["#ff8a3a","#8a1a0a","#160402","#030000"],"lib:rain":["#b8c9dc","#4a5d7a","#141a24","#040507"],"lib:candlelight":["#ffd08a","#c25a14","#1a0c04","#040201"],"lib:champagne":["#fff2c8","#e2c27a","#2a2416","#080704"],"lib:ink":["#2a2a30","#0a0a0c","#e8e4dc","#b8b2a6"],"lib:marble":["#ffffff","#8c8c94","#121214","#030304"],"lib:emerald":["#7dffc0","#0f7a4a","#06180f","#010503"],"lib:sapphire":["#a8c8ff","#1a3aa8","#060a20","#010208"],"lib:lavaoverload":["#ffcf4a","#ff2a1a","#2a0404","#060000"],"lib:popcorn":["#fff8e0","#ffcf6a","#3a1a08","#0a0402"],"lib:rainbowroad":["#ff4a4a","#4a7bff","#0c0c1a","#020205"],"lib:gravitywell":["#b3a6ff","#3a2a8a","#0a0618","#010003"],"lib:ghost":["#ffffff","#cfd8ff","#0c0f18","#020305"],"lib:shaken":["#ff6ad5","#ffcf3a","#1a0a26","#050108"],"lib:jellyfish":["#ffb3f0","#8a6aff","#060a1e","#000106"],"lib:hyperdrive":["#ffffff","#3a8aff","#02040e","#000000"],"lib:xmasstar":["#ffe6a0","#e0282e","#0f5a32","#03140c"],"lib:silentnight":["#ffffff","#9cc8ff","#0b1f40","#020612"],"lib:sweetheart":["#ffd0dc","#ff2d55","#4a0820","#12020a"],"lib:lovepotion":["#ffb3e6","#a020f0","#2a0a3a","#08020e"],"lib:cabana":["#fff07a","#ff5fa2","#0a4a5a","#021418"],"lib:poolparty":["#7ff3ff","#ff6ab8","#16207a","#040820"],"lib:heatwave":["#fff3a0","#ff8a1f","#0e5a9a","#021226"],"lib:beachsunset":["#ffd36a","#ff4f6d","#2a0f3a","#08030e"],"lib:jackolantern":["#ffd04a","#ff6a00","#1a0a20","#050208"],"lib:witchinghour":["#c6ff5a","#7a2cff","#0c0618","#010003"]};
+const d = location.hash.slice(1);
+const ok = /^[zj][A-Za-z0-9_-]{8,6000}$/.test(d);
+const clean = (t, n) => String(t || "").replace(/[<>&"'`\\\u0000-\u001f\u007f]/g, "").trim().slice(0, n);
+const hex = c => /^#[0-9a-f]{6}$/i.test(c || "") ? c : null;
+function b64(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+async function decode(d) {
+  let bytes = b64(d.slice(1));
+  if (d[0] === "z") bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function wax() {
+  const w = document.getElementById("wax");
+  [[46, 22, 70, "0%", "-120%", 9], [30, 60, 120, "0%", "-260%", 11], [38, 30, 170, "-80%", "-330%", 13], [24, 66, 60, "40%", "-200%", 8], [70, 18, 172, "0%", "-30%", 10]]
+    .forEach(([s, x, y, a, b, t]) => { const i = document.createElement("i"); Object.assign(i.style, { width: s + "px", height: s + "px", left: x + "px", top: y + "px" });
+      i.style.setProperty("--a", a); i.style.setProperty("--b", b); i.style.setProperty("--d", t + "s"); i.style.animationDelay = (-t * Math.random()) + "s"; w.appendChild(i); });
+}
+wax();
+if (ok) {
+  document.getElementById("open").href = "lull://look#" + d;
+  decode(d).then(o => {
+    const s = o && o.s || {};
+    let c = PAL[s.theme] || null;
+    if (s.theme === "custom" && s.custom && hex(s.custom.hot) && hex(s.custom.cool) && hex(s.custom.liq)) c = [s.custom.hot, s.custom.cool, s.custom.liq, "#07020a"];
+    if (c) { const r = document.documentElement.style; r.setProperty("--hot", c[0]); r.setProperty("--cool", c[1]); r.setProperty("--bot", c[2]); r.setProperty("--top", c[3]); }
+    const n = clean(o.n, 40), f = clean(o.f, 24);
+    if (n) { document.getElementById("name").textContent = n; document.title = n + " · Lull"; }
+    document.getElementById("from").textContent = f ? f + " sent you a lamp" : "A lamp for you";
+  }).catch(() => {});
+} else {
+  document.getElementById("name").textContent = "This lamp link looks broken";
+  document.getElementById("sub").textContent = "Ask your friend to send it again, or grab Lull and make your own.";
+  document.getElementById("open").style.display = "none";
+}
+</script></body></html>
