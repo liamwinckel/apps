@@ -2,9 +2,9 @@
    Facebook takes the Page's username or its numeric Page ID. */
 (() => {
   const SOCIAL = {
-    bars:      { name: "Bars",      instagram: "barsworkout.app",  facebook: "1482021411665263", tiktok: null },
+    bars:      { name: "Bars",      instagram: "barsworkout.app",  facebook: "1482021411665263", tiktok: "barsworkoutapp" },
     lull:      { name: "Lull",      instagram: "lulllavalamp.app", facebook: "1519420564583806", tiktok: null },
-    keepstrip: { name: "KeepStrip", instagram: null,               facebook: null,               tiktok: null }
+    keepstrip: { name: "KeepStrip", instagram: "keepstrip.app",    facebook: "1549143488276083", tiktok: "keepstrip.app" }
   };
   const ICON = {
     instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
