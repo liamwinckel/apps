@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ounce · Calorie & Macro Tracker for iPhone</title>
+<meta name="description" content="Ounce is a fast, private calorie and macro tracker for iPhone. Scan a barcode, say what you ate, hit your protein. No account, no ads. Coming soon to the App Store.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="Ounce · Calorie & Macro Tracker for iPhone">
+<meta property="og:description" content="Ounce is a fast, private calorie and macro tracker for iPhone. Scan a barcode, say what you ate, hit your protein. No account, no ads. Coming soon to the App Store.">
+<meta property="og:image" content="https://app.liamwinckel.com/assets/ounce/icon.png">
+<link rel="icon" href="/assets/ounce/icon.png">
+<link rel="apple-touch-icon" href="/assets/ounce/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--ink:#fff;--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.38);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.28);--card:#151517;--acc:#FFD60A;--onacc:#121212;--disp:Inter,system-ui,sans-serif;--dispw:900}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,100% - 40px);margin:0 auto}
+nav.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.brand img{width:30px;height:30px;border-radius:8px}
+nav.top .links{display:flex;gap:22px;font-size:14px;color:var(--dim)}
+nav.top .links a:hover{color:var(--ink)}
+.eyebrow{font-family:"DM Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+h1{font-family:var(--disp);font-weight:var(--dispw);font-size:clamp(46px,7vw,92px);line-height:.95;letter-spacing:-.035em}
+h2{font-family:var(--disp);font-weight:var(--dispw);font-size:clamp(34px,4.6vw,58px);line-height:1;letter-spacing:-.03em}
+h1 em,h2 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--dim);max-width:560px}
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(40px,6vw,70px);overflow-x:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.hero h1{margin:16px 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 24px;border-radius:99px;font-weight:700;font-size:15.5px;transition:transform .3s cubic-bezier(.2,.9,.25,1.2),opacity .2s}
+.btn:active{transform:scale(.96)}
+.btn.solid{background:var(--acc);color:var(--onacc)}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px var(--line2);color:var(--ink)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:16px;height:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{font-size:13px;padding:7px 12px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
+section{position:relative}
+.sec{padding:clamp(60px,9vw,120px) 0}
+.center{text-align:center}.center .lead{margin:16px auto 0}
+.center h2{margin-top:14px}
+/* phones */
+.phone{position:relative;width:var(--pw,280px);aspect-ratio:1206/2622;border-radius:calc(var(--pw,280px)*.16);padding:calc(var(--pw,280px)*.03);
+  background:linear-gradient(145deg,#4a4744,#1b1a19 22%,#111 60%,#3a3734);box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.16)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:calc(var(--pw,280px)*.13);background:#000}
+.duo{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:560px}
+.duo .phone:nth-child(1){--pw:min(290px,62vw);z-index:2}
+.duo .phone:nth-child(2){--pw:min(250px,52vw);margin-left:-90px;transform:translateY(-40px) rotate(4deg);z-index:1;opacity:.92}
+/* feature rows */
+.rows{display:grid;gap:clamp(70px,10vw,130px)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.row.flip .txt{order:2}
+.row .txt h2{margin:12px 0 16px}
+.row .pic{display:flex;justify-content:center}
+.row .pic .phone{--pw:min(300px,70vw)}
+.ticks{list-style:none;margin-top:22px;display:grid;gap:10px}
+.ticks li{display:flex;gap:11px;color:var(--dim);font-size:15.5px}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.ticks b{color:var(--ink);font-weight:600}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px}
+.card{padding:24px 22px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.card i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);font-style:normal;font-size:20px;margin-bottom:16px}
+.card h3{font-size:18px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+.card p{font-size:14.5px;color:var(--dim)}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:46px;align-items:stretch}
+.plan{position:relative;padding:24px 20px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
+.plan.hi{box-shadow:inset 0 0 0 2px var(--acc)}
+.plan .tag{position:absolute;top:-11px;left:20px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:4px 9px;border-radius:99px}
+.plan small{font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.plan b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;margin:10px 0 2px}
+.plan span{font-size:13.5px;color:var(--dim)}
+.plan ul{list-style:none;margin-top:16px;display:grid;gap:7px;font-size:14px;color:var(--dim)}
+.plan li::before{content:"✓  ";color:var(--acc);font-weight:700}
+.fine{margin-top:18px;font-size:13px;color:var(--faint);text-align:center}
+/* family band */
+.family{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.family a{display:flex;gap:14px;align-items:center;padding:18px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
+.family a:hover{transform:translateY(-3px)}
+.family img{width:54px;height:54px;border-radius:13px}
+.family b{display:block;font-size:17px}
+.family span{font-size:13.5px;color:var(--dim)}
+.family .me{box-shadow:inset 0 0 0 2px var(--acc)}
+/* privacy band */
+.priv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.priv div{padding:20px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.priv b{display:block;font-size:16px;margin-bottom:4px}
+.priv span{font-size:14px;color:var(--dim)}
+/* notify */
+.notify{text-align:center;padding:clamp(70px,10vw,130px) 0}
+.notify .icon{width:108px;height:108px;margin:0 auto 26px;border-radius:24px;box-shadow:0 24px 60px color-mix(in srgb,var(--acc) 35%,transparent)}
+.notify .cta{justify-content:center}
+.soon{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;padding:7px 13px;border-radius:99px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+  nav.top .links a:not(.keep){display:none}
+  .hero .wrap,.row{grid-template-columns:minmax(0,1fr)}
+  .duo .phone:nth-child(1){--pw:min(230px,56vw)}
+  .duo .phone:nth-child(2){--pw:min(196px,46vw);margin-left:-70px;transform:translateY(-26px) rotate(4deg)}
+  .row.flip .txt{order:0}
+  .hero{text-align:center}.hero .lead{margin:0 auto}.cta,.chips{justify-content:center}
+  .grid,.family{grid-template-columns:1fr}
+  .plans,.priv{grid-template-columns:1fr 1fr}
+  .duo{min-height:0;margin-top:10px}
+}
+@media (max-width:560px){.plans,.priv{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+
+.hero h1 em{color:var(--acc)}
+.ring{position:absolute;width:min(560px,90vw);aspect-ratio:1;border-radius:50%;left:50%;top:50%;translate:-50% -50%;
+  background:conic-gradient(from 210deg,#FFD60A 0 32%,transparent 32% 38%,#fff 38% 50%,transparent 50% 56%,#FFD60A 56% 82%,transparent 82%);
+  -webkit-mask:radial-gradient(closest-side,transparent 82%,#000 83%);mask:radial-gradient(closest-side,transparent 82%,#000 83%);opacity:.14;animation:spin 60s linear infinite}
+@keyframes spin{to{rotate:1turn}}
+.macro{display:flex;gap:8px;margin-top:22px}
+.macro span{flex:1;height:10px;border-radius:9px;background:#2a2a2d;overflow:hidden}
+.macro span i{display:block;height:100%;border-radius:9px;background:var(--acc);width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.macro span:nth-child(2) i{background:#fff}.macro span:nth-child(3) i{background:#ffb02e}
+.in .macro span:nth-child(1) i{width:78%}.in .macro span:nth-child(2) i{width:64%;transition-delay:.15s}.in .macro span:nth-child(3) i{width:52%;transition-delay:.3s}
+.lock .phone img{object-position:center}
+
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="/ounce/"><img src="/assets/ounce/icon.png" alt="">Ounce</a>
+  <div class="links"><a href="#features">Features</a><a href="#pro">Pro</a><a href="/">All apps</a><a class="keep" href="/ounce/support/">Support</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="rv">
+    <span class="soon">Coming soon · iPhone &amp; Apple Watch</span>
+    <h1>Eat to your plan. <em>Ounce</em> keeps count.</h1>
+    <p class="lead">A calorie and macro tracker that's fast enough to actually use. Scan a barcode, point at a label, or just say what you ate. Ounce does the maths and tells you what's left.</p>
+    <div class="macro" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    <div class="cta"><a class="btn solid" href="#notify"><svg viewBox="0 0 17 20" fill="currentColor"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 1.9 5.9 1 7.5c-1.9 3.3-.5 8.1 1.3 10.8.9 1.3 2 2.7 3.3 2.7 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.9-4.2M11.6 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5"/></svg>Coming soon to the App Store</a><a class="btn ghost" href="#features">See what it does</a></div>
+    <div class="chips"><span>No account</span><span>No ads</span><span>Works offline</span><span>Apple Health</span></div>
+  </div>
+  <div class="duo rv"><div class="phone"><img src="/assets/ounce/today.jpg" alt="Ounce Today screen: 448 kcal left with protein, carbs and fat bars" decoding="async"></div><div class="phone"><img src="/assets/ounce/dash.jpg" alt="Ounce weekly dashboard" decoding="async"></div><div class="ring" aria-hidden="true"></div></div>
+</div></header>
+
+<section class="sec" id="features"><div class="wrap rows">
+  <div class="row rv"><div class="txt"><div class="eyebrow">Log it in seconds</div><h2>Scan. Snap. <em>Say it.</em></h2>
+    <p class="lead">Logging is the whole game, so Ounce makes it quick.</p>
+    <ul class="ticks"><li><span><b>Barcodes, back to back.</b> Rapid scan logs item after item, then saves them all at once.</span></li>
+    <li><span><b>Label scanner.</b> Point at a nutrition label, Canadian or US, and Ounce reads it.</span></li>
+    <li><span><b>Say it.</b> "Two eggs and toast with butter" becomes a logged breakfast, right on your iPhone.</span></li>
+    <li><span><b>Saved meals and recipes.</b> Your usual breakfast is one tap.</span></li></ul></div>
+    <div class="pic"><div class="phone"><img src="/assets/ounce/add.jpg" alt="Add food: barcode, label, say it, quick add, recipes" loading="lazy" decoding="async"></div></div></div>
+
+  <div class="row flip rv"><div class="txt"><div class="eyebrow">Targets that fit you</div><h2>Your numbers, <em>worked out.</em></h2>
+    <p class="lead">Tell Ounce your goal and pace. It sets calories, protein, carbs and fat, then learns your real maintenance from what you eat and weigh.</p>
+    <ul class="ticks"><li><span><b>A weekly check-in</b> tunes your targets to your actual results, not a guess.</span></li>
+    <li><span><b>Training days</b> get more carbs, rest days less. Same weekly total.</span></li>
+    <li><span><b>A coach line</b> tells you the one thing worth doing next.</span></li></ul></div>
+    <div class="pic"><div class="phone"><img src="/assets/ounce/targets.jpg" alt="Your daily targets: 1,950 kcal a day" loading="lazy" decoding="async"></div></div></div>
+
+  <div class="row rv"><div class="txt"><div class="eyebrow">See the trend</div><h2>Progress you can <em>read.</em></h2>
+    <p class="lead">Weight trends, streaks, days on target and the patterns behind them: weekend creep, your weakest protein meal, the foods you lean on.</p>
+    <ul class="ticks"><li><span><b>Weight trend</b> from Apple Health or your own weigh-ins.</span></li>
+    <li><span><b>Patterns</b> spotted from your log, with no AI and nothing sent anywhere.</span></li>
+    <li><span><b>Food spend.</b> Add a price and see your cheapest protein.</span></li></ul></div>
+    <div class="pic"><div class="phone"><img src="/assets/ounce/weight.jpg" alt="Bodyweight trend and days on target" loading="lazy" decoding="async"></div></div></div>
+
+  <div class="row flip rv"><div class="txt"><div class="eyebrow">Plan ahead</div><h2>Shop it. <em>Plan it.</em></h2>
+    <p class="lead">Plan tomorrow's meals, then fill a grocery list from your plan. Planned food stays dimmed until you tick "Ate it".</p>
+    <ul class="ticks"><li><span><b>Up to 14 days ahead</b>, with meal times that fit around your day in Tempo.</span></li>
+    <li><span><b>Eating out?</b> See what fits at the chains near you.</span></li></ul></div>
+    <div class="pic"><div class="phone"><img src="/assets/ounce/grocery.jpg" alt="Grocery list filled from your plan" loading="lazy" decoding="async"></div></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="center rv"><div class="eyebrow">Everywhere you look</div><h2>On your wrist. <em>On your Lock Screen.</em></h2>
+  <p class="lead">Calories left on Apple Watch, widgets for the Home and Lock Screen, a Live Activity while you fast, and Siri: "How many calories do I have left in Ounce?"</p></div>
+  <div class="grid rv">
+    <div class="card"><i>⌚</i><h3>Apple Watch</h3><p>Calories left, macro bars, quick add with the crown, and your saved meals.</p></div>
+    <div class="card"><i>▦</i><h3>Widgets</h3><p>Small and medium Home Screen widgets, Lock Screen rings and a scan shortcut.</p></div>
+    <div class="card"><i>◔</i><h3>Fasting</h3><p>A Live Activity counts your fasting window down on the Lock Screen.</p></div>
+    <div class="card"><i>♥</i><h3>Apple Health</h3><p>Food, macros, fibre, sodium and weigh-ins saved to Health. Workouts count toward your day.</p></div>
+    <div class="card"><i>⌘</i><h3>Siri &amp; Shortcuts</h3><p>"Log my usual breakfast in Ounce." Control Center buttons too.</p></div>
+    <div class="card"><i>☁</i><h3>Your iCloud, your copy</h3><p>Sync and daily backups go to your own iCloud and Files, never to a server of ours.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="center rv"><div class="eyebrow">Yours, and only yours</div><h2>Private <em>by design.</em></h2></div>
+  <div class="priv rv"><div><b>No account</b><span>No sign-up, no email, no password. Open it and log.</span></div>
+  <div><b>No ads, no tracking</b><span>Nothing to sell you, and nobody else sees what you eat.</span></div>
+  <div><b>Works offline</b><span>Everyday and Canadian foods are built in.</span></div>
+  <div><b>No AI bills</b><span>Everything smart runs on your iPhone.</span></div></div>
+</div></section>
+
+<section class="sec" id="pro" style="padding-top:0"><div class="wrap">
+  <div class="center rv"><div class="eyebrow">Ounce Pro</div><h2>Free to log. <em>Pro</em> for the smart stuff.</h2>
+  <p class="lead">Logging, barcodes, Apple Health, water, weight and streaks stay free, always. Pro adds the coach, your whole history, the label scanner, Say it, Apple Watch and widgets.</p></div>
+  <div class="rv"><div class="plans"><div class="plan"><small>Free</small><b>$0</b><span>forever</span><ul><li>Logging and search</li><li>Barcodes and rapid scan</li><li>Apple Health, water, weight</li><li>3 saved meals and 3 recipes</li></ul></div><div class="plan"><small>Monthly</small><b>CA$3.99</b><span>a month</span><ul><li>Everything in Pro</li><li>Cancel anytime</li></ul></div><div class="plan hi"><span class="tag">7 days free</span><small>Yearly</small><b>CA$24.99</b><span>a year · just CA$2.08/mo</span><ul><li>7 days free</li><li>Everything in Pro</li></ul></div><div class="plan"><span class="tag">Founders</span><small>Lifetime</small><b>CA$49.99</b><span>once</span><ul><li>Pro for good</li><li>Founders price</li></ul></div></div><p class="fine">Prices in Canadian dollars. Apple sets the price in your country. Family Sharing included.</p></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap rv">
+  <div class="center"><div class="eyebrow">Better together</div><h2>Bars, Ounce <em>&amp;</em> Tempo.</h2>
+  <p class="lead">Ounce reads your plan and training days from Bars, and your meal times land on your day in Tempo. Each app works perfectly on its own.</p></div>
+  <div class="family"><a class="" href="/bars/"><img src="/assets/bars/icon.png" alt=""><div><b>Bars</b><span>Training</span></div></a><a class="me" href="/ounce/"><img src="/assets/ounce/icon.png" alt=""><div><b>Ounce</b><span>Nutrition</span></div></a><a class="" href="/tempo/"><img src="/assets/tempo/icon.png" alt=""><div><b>Tempo</b><span>Your day</span></div></a></div>
+</div></section>
+<section class="notify" id="notify"><div class="wrap rv">
+  <img class="icon" src="/assets/ounce/icon.png" alt="Ounce app icon">
+  <span class="soon">Coming soon to the App Store</span>
+  <h2 style="margin-top:18px">Every ounce <em>counts.</em></h2>
+  <p class="lead" style="margin:16px auto 0">Ounce is on its way to the App Store. Want a heads-up the day it's out? Send a quick email and I'll let you know.</p>
+  <div class="cta"><a class="btn solid" href="mailto:support@liamwinckel.com?subject=Ounce%20launch&body=Let%20me%20know%20when%20Ounce%20is%20out!">Tell me when it's out</a>
+  <a class="btn ghost" href="/ounce/support/">Questions? Support →</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Liam Winckel · Trifocal Media · Made in Canada</span>
+<span><a href="/ounce/support/">Support</a> · <a href="/ounce/privacy/">Privacy</a> · <a href="/ounce/terms/">Terms</a> · <a href="/">All apps</a></span></div></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>

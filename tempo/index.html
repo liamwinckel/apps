@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tempo · Visual Day Planner for iPhone</title>
+<meta name="description" content="Tempo is a visual day planner for iPhone. Your tasks and calendar on one line, a focus timer, and plain-words quick add. Coming soon to the App Store.">
+<meta name="theme-color" content="#0c0c0c">
+<meta property="og:title" content="Tempo · Visual Day Planner for iPhone">
+<meta property="og:description" content="Tempo is a visual day planner for iPhone. Your tasks and calendar on one line, a focus timer, and plain-words quick add. Coming soon to the App Store.">
+<meta property="og:image" content="https://app.liamwinckel.com/assets/tempo/icon.png">
+<link rel="icon" href="/assets/tempo/icon.png">
+<link rel="apple-touch-icon" href="/assets/tempo/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0c;--ink:#fff;--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.38);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.28);--card:#161616;--acc:#FFD60A;--onacc:#111;--disp:Archivo,Inter,sans-serif;--dispw:900}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,100% - 40px);margin:0 auto}
+nav.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.brand img{width:30px;height:30px;border-radius:8px}
+nav.top .links{display:flex;gap:22px;font-size:14px;color:var(--dim)}
+nav.top .links a:hover{color:var(--ink)}
+.eyebrow{font-family:"DM Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+h1{font-family:var(--disp);font-weight:var(--dispw);font-size:clamp(46px,7vw,92px);line-height:.95;letter-spacing:-.035em}
+h2{font-family:var(--disp);font-weight:var(--dispw);font-size:clamp(34px,4.6vw,58px);line-height:1;letter-spacing:-.03em}
+h1 em,h2 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--dim);max-width:560px}
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(40px,6vw,70px);overflow-x:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.hero h1{margin:16px 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 24px;border-radius:99px;font-weight:700;font-size:15.5px;transition:transform .3s cubic-bezier(.2,.9,.25,1.2),opacity .2s}
+.btn:active{transform:scale(.96)}
+.btn.solid{background:var(--acc);color:var(--onacc)}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px var(--line2);color:var(--ink)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:16px;height:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{font-size:13px;padding:7px 12px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
+section{position:relative}
+.sec{padding:clamp(60px,9vw,120px) 0}
+.center{text-align:center}.center .lead{margin:16px auto 0}
+.center h2{margin-top:14px}
+/* phones */
+.phone{position:relative;width:var(--pw,280px);aspect-ratio:1206/2622;border-radius:calc(var(--pw,280px)*.16);padding:calc(var(--pw,280px)*.03);
+  background:linear-gradient(145deg,#4a4744,#1b1a19 22%,#111 60%,#3a3734);box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.16)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:calc(var(--pw,280px)*.13);background:#000}
+.duo{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:560px}
+.duo .phone:nth-child(1){--pw:min(290px,62vw);z-index:2}
+.duo .phone:nth-child(2){--pw:min(250px,52vw);margin-left:-90px;transform:translateY(-40px) rotate(4deg);z-index:1;opacity:.92}
+/* feature rows */
+.rows{display:grid;gap:clamp(70px,10vw,130px)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.row.flip .txt{order:2}
+.row .txt h2{margin:12px 0 16px}
+.row .pic{display:flex;justify-content:center}
+.row .pic .phone{--pw:min(300px,70vw)}
+.ticks{list-style:none;margin-top:22px;display:grid;gap:10px}
+.ticks li{display:flex;gap:11px;color:var(--dim);font-size:15.5px}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.ticks b{color:var(--ink);font-weight:600}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px}
+.card{padding:24px 22px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.card i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);font-style:normal;font-size:20px;margin-bottom:16px}
+.card h3{font-size:18px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+.card p{font-size:14.5px;color:var(--dim)}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:46px;align-items:stretch}
+.plan{position:relative;padding:24px 20px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
+.plan.hi{box-shadow:inset 0 0 0 2px var(--acc)}
+.plan .tag{position:absolute;top:-11px;left:20px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:4px 9px;border-radius:99px}
+.plan small{font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.plan b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;margin:10px 0 2px}
+.plan span{font-size:13.5px;color:var(--dim)}
+.plan ul{list-style:none;margin-top:16px;display:grid;gap:7px;font-size:14px;color:var(--dim)}
+.plan li::before{content:"✓  ";color:var(--acc);font-weight:700}
+.fine{margin-top:18px;font-size:13px;color:var(--faint);text-align:center}
+/* family band */
+.family{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.family a{display:flex;gap:14px;align-items:center;padding:18px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
+.family a:hover{transform:translateY(-3px)}
+.family img{width:54px;height:54px;border-radius:13px}
+.family b{display:block;font-size:17px}
+.family span{font-size:13.5px;color:var(--dim)}
+.family .me{box-shadow:inset 0 0 0 2px var(--acc)}
+/* privacy band */
+.priv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.priv div{padding:20px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.priv b{display:block;font-size:16px;margin-bottom:4px}
+.priv span{font-size:14px;color:var(--dim)}
+/* notify */
+.notify{text-align:center;padding:clamp(70px,10vw,130px) 0}
+.notify .icon{width:108px;height:108px;margin:0 auto 26px;border-radius:24px;box-shadow:0 24px 60px color-mix(in srgb,var(--acc) 35%,transparent)}
+.notify .cta{justify-content:center}
+.soon{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;padding:7px 13px;border-radius:99px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+  nav.top .links a:not(.keep){display:none}
+  .hero .wrap,.row{grid-template-columns:minmax(0,1fr)}
+  .duo .phone:nth-child(1){--pw:min(230px,56vw)}
+  .duo .phone:nth-child(2){--pw:min(196px,46vw);margin-left:-70px;transform:translateY(-26px) rotate(4deg)}
+  .row.flip .txt{order:0}
+  .hero{text-align:center}.hero .lead{margin:0 auto}.cta,.chips{justify-content:center}
+  .grid,.family{grid-template-columns:1fr}
+  .plans,.priv{grid-template-columns:1fr 1fr}
+  .duo{min-height:0;margin-top:10px}
+}
+@media (max-width:560px){.plans,.priv{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+
+.hero h1{font-stretch:105%}
+.hero h1 b{color:var(--acc)}
+.spine{position:absolute;left:50%;top:-30px;bottom:-30px;width:2px;background:linear-gradient(var(--line2),transparent);translate:-50% 0}
+.live{position:absolute;left:8%;right:8%;height:3px;border-radius:3px;background:var(--acc);box-shadow:0 0 18px var(--acc);top:48%;animation:live 9s ease-in-out infinite alternate;z-index:3;opacity:.85}
+@keyframes live{to{top:58%}}
+.typed{margin-top:26px;display:flex;align-items:center;gap:10px;height:52px;padding:0 8px 0 18px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);max-width:440px;font-size:16px}
+.typed .t{flex:1;white-space:nowrap;overflow:hidden}
+.typed .t::after{content:"";display:inline-block;width:2px;height:18px;background:var(--acc);margin-left:2px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.typed b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#111}
+.parsed{display:flex;gap:6px;margin-top:10px;min-height:26px}
+.parsed span{font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.08em;padding:5px 9px;border-radius:8px;background:#1f1f1f;color:var(--dim);opacity:0;transform:translateY(6px);transition:.4s}
+.parsed span.on{opacity:1;transform:none}.parsed span.y{background:var(--acc);color:#111}
+@media (max-width:900px){.typed{margin:26px auto 0}.parsed{justify-content:center}}
+
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="/tempo/"><img src="/assets/tempo/icon.png" alt="">Tempo</a>
+  <div class="links"><a href="#features">Features</a><a href="#pro">Pro</a><a href="/">All apps</a><a class="keep" href="/tempo/support/">Support</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="rv">
+    <span class="soon">Coming soon · iPhone</span>
+    <h1>Your whole day, <b>on one line.</b></h1>
+    <p class="lead">Tempo lays your tasks and your calendar along a single timeline, with a live bar riding the current time. See what's next, see what's free, and fill the gaps on purpose.</p>
+    <div class="typed" aria-hidden="true"><span class="t"></span><b>↑</b></div><div class="parsed" aria-hidden="true"></div>
+    <div class="cta"><a class="btn solid" href="#notify"><svg viewBox="0 0 17 20" fill="currentColor"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 1.9 5.9 1 7.5c-1.9 3.3-.5 8.1 1.3 10.8.9 1.3 2 2.7 3.3 2.7 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.9-4.2M11.6 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5"/></svg>Coming soon to the App Store</a><a class="btn ghost" href="#features">See what it does</a></div>
+  </div>
+  <div class="duo rv"><div class="phone"><img src="/assets/tempo/today.jpg" alt="Tempo day view: 2h 30m planned, the day as a timeline" decoding="async"></div><div class="phone"><img src="/assets/tempo/light.jpg" alt="Tempo in light mode: 7h 33m free, focus 25 min" decoding="async"></div></div>
+</div></header>
+
+<section class="sec" id="features"><div class="wrap rows">
+  <div class="row rv"><div class="txt"><div class="eyebrow">Just type it</div><h2>Plain words in. <em>A plan out.</em></h2>
+    <p class="lead">"Gym tomorrow 6pm for 1h." "Every Monday." Tempo works out the day, the time and how long, and drops it on your timeline.</p>
+    <ul class="ticks"><li><span><b>Icons and colours</b> picked from the words, so gym looks like gym.</span></li>
+    <li><span><b>Drag to move</b>, tap a free gap to fill it, and a To-Do tray for things without a time yet.</span></li>
+    <li><span><b>Repeats</b> that understand skips and one-off changes.</span></li></ul></div>
+    <div class="pic"><div class="phone"><img src="/assets/tempo/landed.jpg" alt="A typed task landing on Saturday at 6pm" loading="lazy" decoding="async"></div></div></div>
+
+  <div class="row flip rv"><div class="txt"><div class="eyebrow">Time, made visible</div><h2>Know what's <em>free.</em></h2>
+    <p class="lead">Tempo counts the open time between things, so you can see "7h 33m free" at a glance and decide what goes there, instead of losing it.</p>
+    <ul class="ticks"><li><span><b>Focus button</b> starts a 25-minute session right from the gap.</span></li>
+    <li><span><b>Clock view</b> curls your day into a 24-hour ring.</span></li>
+    <li><span><b>Rise and shine to Wind down</b>: your day starts and ends where you say.</span></li></ul></div>
+    <div class="pic"><div class="phone"><img src="/assets/tempo/free.jpg" alt="Today: 12h 2m free, then Wind down at 10:30pm" loading="lazy" decoding="async"></div></div></div>
+
+  <div class="row rv"><div class="txt"><div class="eyebrow">Your calendars, included</div><h2>Meetings and tasks, <em>side by side.</em></h2>
+    <p class="lead">Apple, Google and Outlook calendars show up next to your tasks. Tempo reads them, so nothing gets double-booked.</p>
+    <ul class="ticks"><li><span><b>Overlaps flagged</b> before they happen.</span></li>
+    <li><span><b>Reminders</b> come along too.</span></li>
+    <li><span><b>Leave-by alerts</b> with travel time, in Pro.</span></li></ul></div>
+    <div class="pic"><div class="phone"><img src="/assets/tempo/calendars.jpg" alt="Bring your calendar along: Apple, Google or Outlook" loading="lazy" decoding="async"></div></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="center rv"><div class="eyebrow">Made for iPhone</div><h2>Always one glance <em>away.</em></h2></div>
+  <div class="grid rv">
+    <div class="card"><i>◷</i><h3>Focus timer</h3><p>Classic 25/5, Deep 50/10 or Quick 15/3, with a live countdown on the Lock Screen and in the Dynamic Island.</p></div>
+    <div class="card"><i>▦</i><h3>Widgets</h3><p>Today, Next Up and the Day Dial on your Home and Lock Screen.</p></div>
+    <div class="card"><i>⏻</i><h3>Action Button</h3><p>A Quick Add control, so a new task is one press away.</p></div>
+    <div class="card"><i>⌘</i><h3>Siri &amp; Shortcuts</h3><p>"What's next in Tempo?" Add, complete and open tasks by voice.</p></div>
+    <div class="card"><i>☁</i><h3>iCloud sync</h3><p>Your plans backed up and in step on your devices, in your own iCloud.</p></div>
+    <div class="card"><i>☾</i><h3>Light and dark</h3><p>A bold black-and-yellow look, or a calm Classic palette.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="pro" style="padding-top:0"><div class="wrap">
+  <div class="center rv"><div class="eyebrow">Tempo Pro</div><h2>Keep time <em>with Pro.</em></h2>
+  <p class="lead">The planner, calendars, quick add and focus timer are free. Pro adds widgets, the Live Activity, iCloud sync, leave-by alerts, custom focus lengths and the Bars and Ounce link.</p></div>
+  <div class="rv"><div class="plans"><div class="plan"><small>Free</small><b>$0</b><span>forever</span><ul><li>Timeline and To-Do</li><li>Calendars and reminders</li><li>Quick add and focus timer</li></ul></div><div class="plan"><small>Monthly</small><b>CA$2.99</b><span>a month</span><ul><li>Everything in Pro</li><li>Cancel anytime</li></ul></div><div class="plan hi"><span class="tag">7 days free</span><small>Yearly</small><b>CA$19.99</b><span>a year · just CA$1.67/mo</span><ul><li>7 days free</li><li>Save 44%</li></ul></div><div class="plan"><span class="tag">Founders</span><small>Lifetime</small><b>CA$39.99</b><span>once</span><ul><li>Pro for good</li><li>Founders price</li></ul></div></div><p class="fine">Prices in Canadian dollars. Apple sets the price in your country. Family Sharing included.</p></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap rv">
+  <div class="center"><div class="eyebrow">Better together</div><h2>Bars, Ounce <em>&amp;</em> Tempo.</h2>
+  <p class="lead">Workouts from Bars and meals from Ounce show up on your timeline and tick themselves off when they're done. Each app works perfectly on its own.</p></div>
+  <div class="family"><a class="" href="/bars/"><img src="/assets/bars/icon.png" alt=""><div><b>Bars</b><span>Training</span></div></a><a class="" href="/ounce/"><img src="/assets/ounce/icon.png" alt=""><div><b>Ounce</b><span>Nutrition</span></div></a><a class="me" href="/tempo/"><img src="/assets/tempo/icon.png" alt=""><div><b>Tempo</b><span>Your day</span></div></a></div>
+</div></section>
+<section class="notify" id="notify"><div class="wrap rv">
+  <img class="icon" src="/assets/tempo/icon.png" alt="Tempo app icon">
+  <span class="soon">Coming soon to the App Store</span>
+  <h2 style="margin-top:18px">Keep <em>time.</em></h2>
+  <p class="lead" style="margin:16px auto 0">Tempo is on its way to the App Store. Want a heads-up the day it's out? Send a quick email and I'll let you know.</p>
+  <div class="cta"><a class="btn solid" href="mailto:support@liamwinckel.com?subject=Tempo%20launch&body=Let%20me%20know%20when%20Tempo%20is%20out!">Tell me when it's out</a>
+  <a class="btn ghost" href="/tempo/support/">Questions? Support →</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Liam Winckel · Trifocal Media · Made in Canada</span>
+<span><a href="/tempo/support/">Support</a> · <a href="/tempo/privacy/">Privacy</a> · <a href="/tempo/terms/">Terms</a> · <a href="/">All apps</a></span></div></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+<script>
+(() => { const T = ["Gym tomorrow 6pm for 1h", "Lunch with Sam Friday at noon", "Deep work every Monday 9am for 2h"],
+  P = [["TOMORROW","6:00PM","1H"],["FRI","12:00PM","LUNCH"],["EVERY MON","9:00AM","2H"]];
+  const el = document.querySelector('.typed .t'), ps = document.querySelector('.parsed'); if (!el) return;
+  let i = 0; const run = async () => { const s = T[i % T.length]; el.textContent = ''; ps.innerHTML = '';
+    for (const ch of s) { el.textContent += ch; await new Promise(r => setTimeout(r, 55)); }
+    P[i % P.length].forEach((p, k) => { const b = document.createElement('span'); b.textContent = p; if (k === 1) b.className = 'y'; ps.appendChild(b); setTimeout(() => b.classList.add('on'), 120 + k * 140); });
+    i++; setTimeout(run, 2600); };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) run(); else el.textContent = T[0]; })();
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Candor · See what your Mac is really doing</title>
+<meta name="description" content="Candor is a Mac app that cleans, protects and explains your Mac in plain English: what&#x27;s using your internet, what can see your screen, and what&#x27;s safe to clear. Coming soon to the Mac App Store.">
+<meta name="theme-color" content="#0b0e10">
+<meta property="og:title" content="Candor · See what your Mac is really doing">
+<meta property="og:description" content="Candor is a Mac app that cleans, protects and explains your Mac in plain English: what&#x27;s using your internet, what can see your screen, and what&#x27;s safe to clear. Coming soon to the Mac App Store.">
+<meta property="og:image" content="https://app.liamwinckel.com/assets/candor/icon.png">
+<link rel="icon" href="/assets/candor/icon.png">
+<link rel="apple-touch-icon" href="/assets/candor/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0e10;--ink:#eef6f5;--dim:rgba(225,240,238,.62);--faint:rgba(225,240,238,.38);--line:rgba(180,255,240,.09);--line2:rgba(200,255,245,.3);--card:#12171a;--acc:#5fe3cc;--onacc:#06201c;--disp:Inter,system-ui,sans-serif;--dispw:800}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,100% - 40px);margin:0 auto}
+nav.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.brand img{width:30px;height:30px;border-radius:8px}
+nav.top .links{display:flex;gap:22px;font-size:14px;color:var(--dim)}
+nav.top .links a:hover{color:var(--ink)}
+.eyebrow{font-family:"DM Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+h1{font-family:var(--disp);font-weight:var(--dispw);font-size:clamp(46px,7vw,92px);line-height:.95;letter-spacing:-.035em}
+h2{font-family:var(--disp);font-weight:var(--dispw);font-size:clamp(34px,4.6vw,58px);line-height:1;letter-spacing:-.03em}
+h1 em,h2 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--dim);max-width:560px}
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(40px,6vw,70px);overflow-x:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.hero h1{margin:16px 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 24px;border-radius:99px;font-weight:700;font-size:15.5px;transition:transform .3s cubic-bezier(.2,.9,.25,1.2),opacity .2s}
+.btn:active{transform:scale(.96)}
+.btn.solid{background:var(--acc);color:var(--onacc)}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px var(--line2);color:var(--ink)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:16px;height:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{font-size:13px;padding:7px 12px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
+section{position:relative}
+.sec{padding:clamp(60px,9vw,120px) 0}
+.center{text-align:center}.center .lead{margin:16px auto 0}
+.center h2{margin-top:14px}
+/* phones */
+.phone{position:relative;width:var(--pw,280px);aspect-ratio:1206/2622;border-radius:calc(var(--pw,280px)*.16);padding:calc(var(--pw,280px)*.03);
+  background:linear-gradient(145deg,#4a4744,#1b1a19 22%,#111 60%,#3a3734);box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.16)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:calc(var(--pw,280px)*.13);background:#000}
+.duo{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:560px}
+.duo .phone:nth-child(1){--pw:min(290px,62vw);z-index:2}
+.duo .phone:nth-child(2){--pw:min(250px,52vw);margin-left:-90px;transform:translateY(-40px) rotate(4deg);z-index:1;opacity:.92}
+/* feature rows */
+.rows{display:grid;gap:clamp(70px,10vw,130px)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.row.flip .txt{order:2}
+.row .txt h2{margin:12px 0 16px}
+.row .pic{display:flex;justify-content:center}
+.row .pic .phone{--pw:min(300px,70vw)}
+.ticks{list-style:none;margin-top:22px;display:grid;gap:10px}
+.ticks li{display:flex;gap:11px;color:var(--dim);font-size:15.5px}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.ticks b{color:var(--ink);font-weight:600}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px}
+.card{padding:24px 22px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.card i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);font-style:normal;font-size:20px;margin-bottom:16px}
+.card h3{font-size:18px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+.card p{font-size:14.5px;color:var(--dim)}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:46px;align-items:stretch}
+.plan{position:relative;padding:24px 20px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
+.plan.hi{box-shadow:inset 0 0 0 2px var(--acc)}
+.plan .tag{position:absolute;top:-11px;left:20px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:4px 9px;border-radius:99px}
+.plan small{font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.plan b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;margin:10px 0 2px}
+.plan span{font-size:13.5px;color:var(--dim)}
+.plan ul{list-style:none;margin-top:16px;display:grid;gap:7px;font-size:14px;color:var(--dim)}
+.plan li::before{content:"✓  ";color:var(--acc);font-weight:700}
+.fine{margin-top:18px;font-size:13px;color:var(--faint);text-align:center}
+/* family band */
+.family{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.family a{display:flex;gap:14px;align-items:center;padding:18px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
+.family a:hover{transform:translateY(-3px)}
+.family img{width:54px;height:54px;border-radius:13px}
+.family b{display:block;font-size:17px}
+.family span{font-size:13.5px;color:var(--dim)}
+.family .me{box-shadow:inset 0 0 0 2px var(--acc)}
+/* privacy band */
+.priv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.priv div{padding:20px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.priv b{display:block;font-size:16px;margin-bottom:4px}
+.priv span{font-size:14px;color:var(--dim)}
+/* notify */
+.notify{text-align:center;padding:clamp(70px,10vw,130px) 0}
+.notify .icon{width:108px;height:108px;margin:0 auto 26px;border-radius:24px;box-shadow:0 24px 60px color-mix(in srgb,var(--acc) 35%,transparent)}
+.notify .cta{justify-content:center}
+.soon{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;padding:7px 13px;border-radius:99px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+  nav.top .links a:not(.keep){display:none}
+  .hero .wrap,.row{grid-template-columns:minmax(0,1fr)}
+  .duo .phone:nth-child(1){--pw:min(230px,56vw)}
+  .duo .phone:nth-child(2){--pw:min(196px,46vw);margin-left:-70px;transform:translateY(-26px) rotate(4deg)}
+  .row.flip .txt{order:0}
+  .hero{text-align:center}.hero .lead{margin:0 auto}.cta,.chips{justify-content:center}
+  .grid,.family{grid-template-columns:1fr}
+  .plans,.priv{grid-template-columns:1fr 1fr}
+  .duo{min-height:0;margin-top:10px}
+}
+@media (max-width:560px){.plans,.priv{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+
+body{background:radial-gradient(90% 60% at 70% 0%,rgba(95,227,204,.08),transparent 60%),var(--bg)}
+.hero .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.mac{border-radius:16px;overflow:hidden;background:#15191c;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 100px rgba(0,0,0,.6);font-size:12.5px}
+.mac .bar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;background:#1b2023;border-bottom:1px solid rgba(255,255,255,.06)}
+.mac .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.mac .bar i:nth-child(2){background:#febc2e}.mac .bar i:nth-child(3){background:#28c840}
+.mac .bar b{margin-left:auto;margin-right:auto;font-weight:600;color:var(--dim);font-size:12px;translate:-22px 0}
+.mac .body{display:grid;grid-template-columns:150px 1fr;min-height:400px}
+.mac .side{padding:12px 8px;background:#13171a;border-right:1px solid rgba(255,255,255,.05);display:grid;align-content:start;gap:2px}
+.mac .side span{padding:7px 10px;border-radius:7px;color:var(--dim);cursor:pointer;transition:background .2s,color .2s}
+.mac .side span.on{background:rgba(95,227,204,.14);color:var(--acc);font-weight:600}
+.mac .main{padding:18px;display:grid;gap:12px;align-content:start}
+.pane{display:none;gap:12px}.pane.on{display:grid;animation:fade .45s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.big{padding:18px;border-radius:12px;background:#1a2024;display:flex;align-items:center;gap:16px}
+.big .n{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--acc)}
+.big .l{color:var(--dim)}
+.big button{margin-left:auto;font:inherit;font-weight:700;border:0;border-radius:8px;padding:8px 14px;background:var(--acc);color:var(--onacc)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tiles div{padding:12px;border-radius:10px;background:#1a2024}
+.tiles b{display:block;font-size:17px;margin-top:2px}
+.tiles small{color:var(--faint)}
+.li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#1a2024}
+.li .ic{flex:none;width:26px;height:26px;border-radius:7px;background:#26302f;display:grid;place-items:center;font-size:13px}
+.li span{flex:1;color:var(--dim)}.li span b{color:var(--ink);font-weight:600}
+.li em{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(255,184,77,.16);color:#ffbd5c}
+.li em.ok{background:rgba(95,227,204,.14);color:var(--acc)}
+.meter{height:8px;border-radius:5px;background:#252c30;overflow:hidden}.meter i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--acc),#3fb9ff)}
+.menubar{display:flex;justify-content:flex-end;gap:16px;align-items:center;padding:7px 14px;margin-bottom:12px;border-radius:10px;background:rgba(255,255,255,.04);font-size:12px;color:var(--dim)}
+.menubar .eye{color:var(--acc);font-weight:700}
+@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.mac .body{grid-template-columns:1fr}.mac .side{grid-template-columns:repeat(4,1fr);border-right:0;border-bottom:1px solid rgba(255,255,255,.05)}.mac .side span{text-align:center;padding:6px 4px;font-size:11.5px}.tiles{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="/candor/"><img src="/assets/candor/icon.png" alt="">Candor</a>
+  <div class="links"><a href="#features">Features</a><a href="/">All apps</a><a class="keep" href="/candor/support/">Support</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="rv">
+    <span class="soon">Coming soon · Mac</span>
+    <h1>See what your Mac is <em>really</em> doing.</h1>
+    <p class="lead">Candor cleans up what's safe to clear, watches for things sneaking in, and explains it all in plain English: what's using your internet, what can see your screen, and what's slowing you down.</p>
+    <div class="cta"><a class="btn solid" href="#notify"><svg viewBox="0 0 17 20" fill="currentColor"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 1.9 5.9 1 7.5c-1.9 3.3-.5 8.1 1.3 10.8.9 1.3 2 2.7 3.3 2.7 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.9-4.2M11.6 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5"/></svg>Coming soon to the App Store</a><a class="btn ghost" href="#features">See what it does</a></div>
+    <div class="chips"><span>Plain English</span><span>Nothing deleted without asking</span><span>Everything goes to the Trash first</span></div>
+  </div>
+  <div class="rv">
+    <div class="menubar" aria-hidden="true"><span>Wi-Fi</span><span class="eye">◉ Candor</span><span>Thu 9:41</span></div>
+    <div class="mac" aria-label="The Candor window">
+      <div class="bar"><i></i><i></i><i></i><b>Candor</b></div>
+      <div class="body"><div class="side"><span class="on">Overview</span><span class="">Clean</span><span class="">Protect</span><span class="">AI</span><span class="">Activity</span><span class="">Memory</span><span class="">Space</span></div>
+      <div class="main">
+        <div class="pane on"><div class="big"><div><div class="n">12.4 GB</div><div class="l">ready to clear safely</div></div><button>Clean</button></div>
+          <div class="tiles"><div><small>Free on Macintosh HD</small><b>214 GB</b></div><div><small>Memory in use</small><b>11.2 of 16 GB</b></div><div><small>Live Protection</small><b style="color:var(--acc)">On</b></div></div>
+          <div class="li"><div class="ic">✓</div><span><b>Everything Candor can check is up to date.</b></span></div></div>
+        <div class="pane"><div class="li"><div class="ic">🗂</div><span><b>Caches</b> · 6.1 GB</span><em class="ok">Safe</em></div><div class="li"><div class="ic">⧉</div><span><b>Duplicates</b> · 3.8 GB · keeps the finished file</span><em class="ok">Review</em></div><div class="li"><div class="ic">🧩</div><span><b>Old AI models</b> · 2.5 GB</span><em class="ok">Review</em></div><div class="li"><div class="ic">↩</div><span>You can put anything back from the Trash until you empty it.</span></div></div>
+        <div class="pane"><div class="li"><div class="ic">🛡</div><span><b>Live Protection</b> watches startup items, Applications, Downloads and app permissions.</span><em class="ok">On</em></div><div class="li"><div class="ic">⚑</div><span><b>New startup item</b> added by an installer</span><em>Look</em></div><div class="li"><div class="ic">🔑</div><span><b>No keys found</b> in your settings files or project folders.</span><em class="ok">Clear</em></div></div>
+        <div class="pane"><div class="li"><div class="ic">👁</div><span><b>Screen recording</b> · an AI assistant can see your screen</span><em>Heads-up</em></div><div class="li"><div class="ic">📁</div><span><b>Files and folders</b> · a chat app can read Documents</span><em>Heads-up</em></div><div class="li"><div class="ic">⌨</div><span><b>Accessibility</b> · a launcher can control your Mac</span><em class="ok">Expected</em></div></div>
+        <div class="pane"><div class="li"><div class="ic">⇅</div><span><b>Photo sync</b> · 1.2 GB in · 340 MB out so far</span><em class="ok">Normal</em></div><div class="li"><div class="ic">⚙</div><span><b>Browser helper</b> · 38% of your Mac's power</span><em>Busy</em></div><div class="li"><div class="ic">⤓</div><span>Quickest fix: quit it, or stop it here.</span></div></div>
+        <div class="pane"><div class="big"><div style="flex:1"><div class="l" style="margin-bottom:8px">Memory · 11.2 of 16 GB</div><div class="meter"><i></i></div></div><button>Free Up</button></div><div class="li"><div class="ic">◼</div><span><b>Browser</b> · 3.4 GB</span><em class="ok">Quit</em></div><div class="li"><div class="ic">◼</div><span><b>Video editor</b> · 2.1 GB</span><em class="ok">Quit</em></div></div>
+        <div class="pane"><div class="li"><div class="ic">💽</div><span><b>Macintosh HD</b> · 214 GB free</span><em class="ok">Fine</em></div><div class="li"><div class="ic">📦</div><span><b>Movies</b> · 182 GB</span></div><div class="li"><div class="ic">📦</div><span><b>Library › Caches</b> · 24 GB</span></div><div class="li"><div class="ic">🔌</div><span><b>External drives</b> show here when connected.</span></div></div>
+      </div></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="sec" id="features"><div class="wrap">
+  <div class="center rv"><div class="eyebrow">Seven tabs, no jargon</div><h2>Clean. Protect. <em>Understand.</em></h2>
+  <p class="lead">Every finding comes with a plain-English line and a clear next step. Nothing is deleted without a confirm, and everything goes to the Trash first.</p></div>
+  <div class="grid rv">
+    <div class="card"><i>✦</i><h3>Smart Scan</h3><p>Caches, leftovers, duplicates and old AI models, sorted into what's safe to clear and what needs a look.</p></div>
+    <div class="card"><i>⊘</i><h3>Live Protection</h3><p>Watches startup items, Applications, Downloads and app permissions, and tells you with a Mac notification.</p></div>
+    <div class="card"><i>👁</i><h3>What can see your screen</h3><p>The apps with screen, file, camera and microphone access, explained, with a warning where it matters.</p></div>
+    <div class="card"><i>⇅</i><h3>Activity, explained</h3><p>What's using your internet and processor right now, in words, with Quit and Stop right there.</p></div>
+    <div class="card"><i>⌫</i><h3>Clean uninstall</h3><p>Pick an app and see every file it left around your Mac, then move it all to the Trash together.</p></div>
+    <div class="card"><i>🔑</i><h3>Leaked keys check</h3><p>Finds API keys and passwords sitting in settings files and project folders, so you can tidy them away.</p></div>
+    <div class="card"><i>▤</i><h3>Memory</h3><p>A clear gauge, the biggest apps with Quit, and Free Up Memory with Apple's own tool.</p></div>
+    <div class="card"><i>◔</i><h3>Space</h3><p>Your biggest folders on every drive, external drives included.</p></div>
+    <div class="card"><i>◉</i><h3>Menu bar eye</h3><p>Sits quietly at the top of your screen and fills in when the mic or camera is on.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="center rv"><div class="eyebrow">Honest by name</div><h2>Your Mac's business <em>stays yours.</em></h2></div>
+  <div class="priv rv"><div><b>Runs on your Mac</b><span>Scans happen locally. Your files never leave.</span></div>
+  <div><b>No account</b><span>Nothing to sign up for. Open it and start.</span></div>
+  <div><b>No tracking</b><span>No ads and no analytics.</span></div>
+  <div><b>Careful by default</b><span>A confirm step, and the Trash, before anything goes.</span></div></div>
+</div></section>
+<section class="notify" id="notify"><div class="wrap rv">
+  <img class="icon" src="/assets/candor/icon.png" alt="Candor app icon">
+  <span class="soon">Coming soon to the App Store</span>
+  <h2 style="margin-top:18px">An honest look <em>at your Mac.</em></h2>
+  <p class="lead" style="margin:16px auto 0">Candor is on its way to the Mac App Store. Want a heads-up the day it's out? Send a quick email and I'll let you know.</p>
+  <div class="cta"><a class="btn solid" href="mailto:support@liamwinckel.com?subject=Candor%20launch&body=Let%20me%20know%20when%20Candor%20is%20out!">Tell me when it's out</a>
+  <a class="btn ghost" href="/candor/support/">Questions? Support →</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Liam Winckel · Trifocal Media · Made in Canada</span>
+<span><a href="/candor/support/">Support</a> · <a href="/candor/privacy/">Privacy</a> · <a href="/candor/terms/">Terms</a> · <a href="/">All apps</a></span></div></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+<script>
+(() => { const tabs = [...document.querySelectorAll('.mac .side span')], panes = [...document.querySelectorAll('.mac .pane')];
+  let i = 0, auto = true; const show = n => { i = n; tabs.forEach((t, k) => t.classList.toggle('on', k === n)); panes.forEach((p, k) => p.classList.toggle('on', k === n)); };
+  tabs.forEach((t, k) => t.addEventListener('click', () => { auto = false; show(k); }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (auto) show((i + 1) % panes.length); }, 3600); })();
+</script>
+</body>
+</html>
