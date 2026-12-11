@@ -200,7 +200,7 @@ html{overflow-x:clip}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Inter:wght@400;600;800;900&family=Archivo:wght@800;900&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet">
-</head>
+<style>picture.ic{display:contents}</style></head>
 <body>
 <div class="wrap">
 <nav><a class="home" href="/">Liam Winckel <span>/ Apps</span></a>
@@ -212,9 +212,9 @@ html{overflow-x:clip}
   <div class="dots">
     <a href="/lull/" aria-label="Lull"><img src="/assets/lull-icon.png" alt=""></a>
     <a href="/keepstrip/" aria-label="KeepStrip"><img src="/assets/cinewidge/icon-pixel-180.png" alt=""></a>
-    <a href="/bars/" aria-label="Bars"><img src="/assets/bars/icon.png" alt=""></a>
-    <a href="/ounce/" aria-label="Ounce"><img src="/assets/ounce/icon.png" alt=""></a>
-    <a href="/tempo/" aria-label="Tempo"><img src="/assets/tempo/icon.png" alt=""></a>
+    <a href="/bars/" aria-label="Bars"><picture class="ic"><source srcset="/assets/bars/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/assets/bars/icon.png" alt=""></picture></a>
+    <a href="/ounce/" aria-label="Ounce"><picture class="ic"><source srcset="/assets/ounce/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/assets/ounce/icon.png" alt=""></picture></a>
+    <a href="/tempo/" aria-label="Tempo"><picture class="ic"><source srcset="/assets/tempo/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/assets/tempo/icon.png" alt=""></picture></a>
     <a href="/stamped/" aria-label="Stamped"><img src="/assets/stamped/icon.png" alt=""></a>
     <a href="/starcross/" aria-label="Starcross"><img src="/assets/starcross/icon.png" alt=""></a>
     <a href="/candor/" aria-label="Candor"><img src="/assets/candor/icon.png" alt=""></a>
@@ -245,7 +245,7 @@ html{overflow-x:clip}
 
 <a class="panel bars" href="/bars/">
   <div class="copy">
-    <img class="icon" src="/assets/bars/icon.png" alt="">
+    <picture class="ic"><source srcset="/assets/bars/icon-dark.png" media="(prefers-color-scheme: dark)"><img class="icon" src="/assets/bars/icon.png" alt=""></picture>
     <h2>Bars</h2>
     <p class="tag">Log your lifts, close your five daily bars, and watch every session stack up. Now with widgets, iCloud sync and a progress-photo camera.</p>
     <span class="status live"><i></i>Available on the App Store</span><span class="go">Explore Bars <b>→</b></span>
@@ -257,7 +257,7 @@ html{overflow-x:clip}
 <a class="panel ounce" href="/ounce/">
   <div class="ringz" aria-hidden="true"></div>
   <div class="copy">
-    <img class="icon" src="/assets/ounce/icon.png" alt="">
+    <picture class="ic"><source srcset="/assets/ounce/icon-dark.png" media="(prefers-color-scheme: dark)"><img class="icon" src="/assets/ounce/icon.png" alt=""></picture>
     <h2>Ounce</h2>
     <p class="tag">A calorie and macro tracker fast enough to actually use. Scan it, snap the label or just say it.</p>
     <span class="status"><i></i>Coming soon</span><span class="go">Explore Ounce <b>→</b></span>
@@ -268,7 +268,7 @@ html{overflow-x:clip}
 <a class="panel tempo" href="/tempo/">
   <div class="tline" aria-hidden="true"></div>
   <div class="copy">
-    <img class="icon" src="/assets/tempo/icon.png" alt="">
+    <picture class="ic"><source srcset="/assets/tempo/icon-dark.png" media="(prefers-color-scheme: dark)"><img class="icon" src="/assets/tempo/icon.png" alt=""></picture>
     <h2>Tempo</h2>
     <p class="tag">Your whole day on one line: tasks, calendars and a focus timer, with a live bar riding the current time.</p>
     <span class="status"><i></i>Coming soon</span><span class="go">Explore Tempo <b>→</b></span>

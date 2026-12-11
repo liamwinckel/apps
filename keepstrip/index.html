@@ -560,7 +560,7 @@ footer a:hover{color:var(--ink)}
 .hcopy h1.wmh .wm{display:block;width:min(860px,84vw);height:auto;margin:clamp(10px,1.4vw,6px) auto 0;image-rendering:pixelated;filter:drop-shadow(0 0 40px rgba(255,150,60,.28))}
 @media (max-width:900px){.brand img.wm{height:16px}}
 </style>
-</head>
+<style>picture.ic{display:contents}</style></head>
 <body>
 <div class="grain" id="grain" aria-hidden="true"></div>
 
@@ -643,7 +643,7 @@ footer a:hover{color:var(--ink)}
         <div class="wlab">KeepStrip</div>
         <div id="icons"></div>
         <div class="dots"><i></i><i></i><i></i></div>
-        <div class="dock"><img src="/assets/lull-icon.png" alt="Lull"><img src="/assets/bars/icon.png" alt="Bars"><img src="/assets/stamped/icon.png" alt="Stamped"><img src="/assets/cinewidge/icon-pixel-180.png" alt="KeepStrip"></div>
+        <div class="dock"><img src="/assets/lull-icon.png" alt="Lull"><picture class="ic"><source srcset="/assets/bars/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/assets/bars/icon.png" alt="Bars"></picture><img src="/assets/stamped/icon.png" alt="Stamped"><img src="/assets/cinewidge/icon-pixel-180.png" alt="KeepStrip"></div>
         <div class="hbar"></div>
       </div>
     </div></div></div>

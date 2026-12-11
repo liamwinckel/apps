@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="https://app.liamwinckel.com/assets/bars/og.jpg">
 <meta name="apple-itunes-app" content="app-id=6841139055">
 <meta name="theme-color" content="#060607">
-<link rel="icon" href="/assets/bars/icon.png"><link rel="apple-touch-icon" href="/assets/bars/icon.png">
+<link rel="icon" href="/assets/bars/icon.png"><link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/bars/icon-dark.png"><link rel="apple-touch-icon" href="/assets/bars/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -308,11 +308,11 @@ footer a:hover{color:#fff}
 .edge-scrim.t{top:0;height:calc(84px + env(safe-area-inset-top));background:linear-gradient(180deg,var(--scrim,#000) 0%,var(--scrim,#000) 40%,transparent)}
 .edge-scrim.b{bottom:0;height:calc(110px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--scrim,#000) 0%,var(--scrim,#000) 35%,transparent)}
 </style>
-</head>
+<style>picture.ic{display:contents}</style></head>
 <body>
 <div class="edge-scrim t" aria-hidden="true"></div><div class="edge-scrim b" aria-hidden="true"></div>
 
-<a class="toplink" href="/"><img src="/assets/bars/icon.png" alt="">All apps</a>
+<a class="toplink" href="/"><picture class="ic"><source srcset="/assets/bars/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/assets/bars/icon.png" alt=""></picture>All apps</a>
 
 <!-- 1 · the logo becomes today's bars -->
 <section id="fly"><div class="stage" id="flyStage">
@@ -344,7 +344,7 @@ footer a:hover{color:#fff}
     <p class="lead">Scroll wheels for weight and reps, plates worked out for you, and a rest timer that taps you when it's time, even outside the app. Five sets later, your session is drawn as its own stack.</p>
   </div>
   <div class="setcard reveal" id="setcard">
-    <div class="toast" id="toast"><img src="/assets/bars/icon.png" alt=""><div><b>Rest's over</b><small id="toastTxt"></small></div><span class="ago">now</span></div>
+    <div class="toast" id="toast"><picture class="ic"><source srcset="/assets/bars/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="/assets/bars/icon.png" alt=""></picture><div><b>Rest's over</b><small id="toastTxt"></small></div><span class="ago">now</span></div>
     <div class="sethead">
       <div><b>Barbell Bench Press</b><small>Exercise 1 of 4</small><br><span class="setpill">Set <em id="setN">1</em> of 5</span></div>
       <div class="mstack" id="mstack" aria-label="Session stack"><i></i><i></i><i class="w"></i><i></i><i></i></div>
