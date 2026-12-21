@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Apps by Liam Winckel</title>
-<meta name="description" content="Lull, Bars, Stamped, KeepStrip, Ounce, Tempo, Starcross and Candor: small, crafted iPhone and Mac apps by Liam Winckel.">
+<meta name="description" content="Lull, Bars, Stamped, KeepStrip, Ounce, Tempo, Dart, Starcross and Candor: small, crafted iPhone and Mac apps by Liam Winckel.">
 <meta property="og:title" content="Apps by Liam Winckel">
 <meta property="og:description" content="Small, crafted iPhone and Mac apps by Liam Winckel.">
 <meta property="og:image" content="https://app.liamwinckel.com/assets/lull-icon.png">
@@ -97,6 +97,16 @@ nav .links a:hover{color:var(--text)}
 .tempo h2{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:900}.tempo .status{background:rgba(255,214,10,.14);color:#ffd60a}.tempo .go{color:#ffd60a}
 .tempo .tline{position:absolute;right:0;left:45%;top:50%;height:3px;border-radius:3px;background:#ffd60a;box-shadow:0 0 22px #ffd60a;z-index:1;opacity:.55;transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .2s}
 .tempo.in .tline{transform:none}
+/* Dart */
+.dart{background:linear-gradient(180deg,#FBFBF9,#D9F1ED);color:#141416;box-shadow:inset 0 0 0 1px rgba(20,20,22,.06);font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
+.dart h2{font-family:ui-rounded,"SF Pro Rounded",-apple-system,Inter,sans-serif;font-weight:800}
+.dart .status{background:rgba(15,175,160,.14);color:#0a7d72}.dart .go{color:#0a7d72}
+.dart .icon{box-shadow:0 10px 24px -12px rgba(11,60,56,.45)}
+.dartviz{position:relative;align-self:center;width:100%;max-width:520px;justify-self:center;padding-bottom:12%;transform:translateY(30px);opacity:.6;transition:1s cubic-bezier(.2,.8,.2,1) .2s}
+.dart.in .dartviz{transform:none;opacity:1}
+.dartviz img{display:block;height:auto}
+.dartviz .m{width:90%;margin-left:10%;border-radius:12px;box-shadow:0 40px 70px -34px rgba(11,40,38,.55),0 0 0 1px rgba(0,0,0,.06)}
+.dartviz .p{position:absolute;left:0;bottom:0;width:30%;border-radius:22px;box-shadow:0 30px 60px -26px rgba(11,40,38,.6)}
 /* Starcross */
 .starcross{background:radial-gradient(120% 90% at 70% 0%,#1d2468,#0b1036 55%,#070b22);color:#f4f1ff}
 .starcross h2{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.02em}
@@ -204,17 +214,18 @@ html{overflow-x:clip}
 <body>
 <div class="wrap">
 <nav><a class="home" href="/">Liam Winckel <span>/ Apps</span></a>
-<div class="links"><a href="/lull/">Lull</a><a href="/keepstrip/">KeepStrip</a><a href="/bars/">Bars</a><a href="/ounce/">Ounce</a><a href="/tempo/">Tempo</a><a href="/stamped/">Stamped</a><a href="/starcross/">Starcross</a><a href="/candor/">Candor</a></div></nav>
+<div class="links"><a href="/lull/">Lull</a><a href="/keepstrip/">KeepStrip</a><a href="/bars/">Bars</a><a href="/ounce/">Ounce</a><a href="/tempo/">Tempo</a><a href="/dart/">Dart</a><a href="/stamped/">Stamped</a><a href="/starcross/">Starcross</a><a href="/candor/">Candor</a></div></nav>
 
 <header class="intro">
   <h1>Small apps,<br><em>made with care.</em></h1>
-  <p>Little apps for iPhone and Mac that I designed and built: to slow down, train, eat well and plan your day; to remember where you've been and see those memories; to make time for each other; and to keep your Mac honest.</p>
+  <p>Little apps for iPhone and Mac that I designed and built: to slow down, train, eat well and plan your day; to open everything you need in one tap; to remember where you've been and see those memories; to make time for each other; and to keep your Mac honest.</p>
   <div class="dots">
     <a href="/lull/" aria-label="Lull"><img src="/assets/lull-icon.png" alt=""></a>
     <a href="/keepstrip/" aria-label="KeepStrip"><img src="/assets/cinewidge/icon-pixel-180.png" alt=""></a>
     <a href="/bars/" aria-label="Bars"><img src="/assets/bars/icon.png" alt=""></a>
     <a href="/ounce/" aria-label="Ounce"><img src="/assets/ounce/icon.png" alt=""></a>
     <a href="/tempo/" aria-label="Tempo"><img src="/assets/tempo/icon.png" alt=""></a>
+    <a href="/dart/" aria-label="Dart"><img src="/assets/dart/icon.png" alt=""></a>
     <a href="/stamped/" aria-label="Stamped"><img src="/assets/stamped/icon.png" alt=""></a>
     <a href="/starcross/" aria-label="Starcross"><img src="/assets/starcross/icon.png" alt=""></a>
     <a href="/candor/" aria-label="Candor"><img src="/assets/candor/icon.png" alt=""></a>
@@ -274,6 +285,19 @@ html{overflow-x:clip}
     <span class="status live"><i></i>Available on the App Store</span><span class="go">Explore Tempo <b>→</b></span>
   </div>
   <div class="shot" aria-hidden="true"><img src="/assets/tempo/today.jpg" alt="" loading="lazy"></div>
+</a>
+
+<a class="panel dart" href="/dart/">
+  <div class="copy">
+    <img class="icon" src="/assets/dart/icon.png" alt="">
+    <h2>Dart</h2>
+    <p class="tag">For iPhone and Mac. Everything you open every day, one tap away: big, good-looking buttons for your sites and shortcuts.</p>
+    <span class="status"><i></i>Coming soon</span><span class="go">Explore Dart <b>→</b></span>
+  </div>
+  <div class="dartviz" aria-hidden="true">
+    <img class="m" src="/assets/dart/mac-main.jpg" alt="" loading="lazy" width="1600" height="949">
+    <img class="p" src="/assets/dart/myday.jpg" alt="" loading="lazy" width="660" height="1434">
+  </div>
 </a>
 
 <a class="panel stamped" href="/stamped/" aria-label="Stamped: Travel Journal">
