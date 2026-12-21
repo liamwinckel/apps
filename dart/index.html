@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dart · Custom Buttons &amp; Widgets for iPhone and Mac</title>
+<meta name="description" content="Dart turns the things you open every day into big, good-looking buttons on your iPhone and Mac. Websites, shortcuts, or a whole set of links, one tap away. Coming soon to the App Store.">
+<meta property="og:title" content="Dart · Everything you open every day, one tap away">
+<meta property="og:description" content="Big, good-looking buttons for your websites and shortcuts, on iPhone and Mac. Coming soon.">
+<meta property="og:image" content="https://app.liamwinckel.com/assets/dart/icon-512.png">
+<meta name="theme-color" content="#FBFBF9">
+<link rel="icon" href="/assets/dart/icon.png">
+<link rel="apple-touch-icon" href="/assets/dart/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0FAFA0;--sea2:#2EE6D0;--sea3:#7FE3D6;--ink:#141416;--bg:#FBFBF9;--bg2:#D9F1ED;--muted:#5d6463;--line:rgba(20,20,22,.08);--card:rgba(255,255,255,.72)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.r{font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);background:rgba(251,251,249,.72);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.links{display:flex;gap:22px;font-size:15px}
+.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--ink)}
+/* hero */
+.hero{position:relative;padding:72px 0 90px;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -20% -40% 30%;height:620px;background:radial-gradient(closest-side,rgba(46,230,208,.35),transparent 70%);filter:blur(10px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:rgba(15,175,160,.12);color:#0a7d72;font-size:13px;font-weight:600}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--sea);box-shadow:0 0 0 4px rgba(15,175,160,.18)}
+h1{font-size:clamp(40px,5.6vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:18px 0 18px}
+h1 em,h2 em{font-style:normal;color:var(--sea)}
+.lead{font-size:19px;color:var(--muted);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:16px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.btn svg{width:18px;height:18px}
+.meta{margin-top:18px;font-size:14px;color:var(--muted)}
+/* board mock */
+.board{position:relative;border-radius:34px;padding:22px;background:linear-gradient(135deg,#123c3a,#0b0b0d 70%);box-shadow:0 40px 80px -30px rgba(11,60,56,.55),0 0 0 1px rgba(255,255,255,.08) inset;color:#fff}
+.board .bh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;padding:0 4px}
+.board .bh small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;font-weight:600}
+.board .bh b{display:block;font-size:26px;font-family:ui-rounded,-apple-system,Inter,sans-serif}
+.board .bh span{font-size:12px;opacity:.55}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.key{position:relative;aspect-ratio:1.18;border-radius:20px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;cursor:pointer;
+  background:linear-gradient(150deg,var(--a),var(--b));box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 22px -12px rgba(0,0,0,.6);transition:transform .25s cubic-bezier(.2,.8,.2,1),filter .25s}
+.key::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 46%);pointer-events:none}
+.key:hover{transform:translateY(-2px)}
+.key.press{transform:scale(.94);filter:brightness(1.15)}
+.key .gl{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.95);display:grid;place-items:center}
+.key .gl svg{width:20px;height:20px}
+.key .big{position:absolute;right:-14px;bottom:-16px;width:86px;height:86px;opacity:.22}
+.key b{font-size:15px;font-weight:650;position:relative}
+.key s{text-decoration:none;font-size:11.5px;opacity:.75;position:relative}
+.toast{position:absolute;left:50%;bottom:-18px;transform:translate(-50%,10px);opacity:0;background:#fff;color:var(--ink);font-size:13px;font-weight:600;padding:9px 14px;border-radius:99px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);transition:.35s;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* sections */
+section{padding:96px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sea)}
+h2{font-size:clamp(32px,4vw,46px);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:10px 0 16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.row.flip .txt{order:2}
+.ticks{list-style:none;padding:0;margin-top:20px}
+.ticks li{position:relative;padding-left:30px;margin:10px 0;color:var(--muted)}
+.ticks li b{color:var(--ink);font-weight:600}
+.ticks li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--sea) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.alt{background:linear-gradient(180deg,#fff,var(--bg))}
+.tint{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 60px -40px rgba(20,60,56,.35);backdrop-filter:blur(12px)}
+/* make a button */
+.maker{padding:26px}
+.field{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:17px}
+.field svg{width:18px;height:18px;opacity:.45;flex:none}
+.field .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+.caret{display:inline-block;width:2px;height:20px;background:var(--sea);vertical-align:-4px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.found{display:flex;gap:14px;align-items:center;margin-top:18px}
+.found .key{width:150px;flex:none}
+.found p{font-size:14px;color:var(--muted)}
+.styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.styles div{text-align:center;font-size:12.5px;color:var(--muted)}
+.styles i{display:block;aspect-ratio:1;border-radius:14px;margin-bottom:6px}
+/* combo */
+.combo{position:relative;height:420px;padding:30px;overflow:hidden}
+.combo .key{position:absolute;width:44%;left:28%;top:190px;z-index:3}
+.combo .out{position:absolute;width:38%;top:190px;left:31%;aspect-ratio:1.3;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -20px rgba(0,0,0,.35);padding:12px;opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .4s;font-size:12px;color:var(--muted)}
+.combo .out .bar{height:8px;border-radius:4px;background:#eef1f0;margin:6px 0}
+.combo .out .dots{display:flex;gap:4px;margin-bottom:8px}.combo .out .dots i{width:7px;height:7px;border-radius:50%;background:#e3e6e5}
+.combo .out b{display:block;color:var(--ink);font-size:13px}
+.combo.go .o1{opacity:1;transform:translate(-78%,-62%) rotate(-7deg)}
+.combo.go .o2{opacity:1;transform:translate(0,-92%)}
+.combo.go .o3{opacity:1;transform:translate(78%,-62%) rotate(7deg)}
+.combo .hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:13px;color:var(--muted)}
+/* boards gallery */
+.boards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.bd{position:relative;border-radius:22px;padding:16px;min-height:176px;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 20px 40px -28px rgba(0,0,0,.5)}
+.bd small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;font-weight:700}
+.bd b{font-size:20px;font-family:ui-rounded,-apple-system,Inter,sans-serif;line-height:1.1}
+.bd .mini{position:absolute;top:14px;left:16px;right:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bd .mini i{aspect-ratio:1.7;border-radius:7px;background:rgba(255,255,255,.2)}
+.bd.light{color:var(--ink)}.bd.light .mini i{background:rgba(20,20,22,.08)}
+/* desk clock */
+.desk{aspect-ratio:2.1;border-radius:36px;background:#0b0b0d;color:#fff;display:grid;grid-template-columns:1.25fr 1fr;gap:18px;padding:26px 28px;box-shadow:0 40px 80px -36px rgba(0,0,0,.6),0 0 0 9px #1c1d20,0 0 0 10px #2b2c30}
+.desk .clk{display:flex;flex-direction:column;justify-content:center}
+.desk .clk small{color:var(--sea2);font-weight:600;font-size:13px;letter-spacing:.06em}
+.desk .time{font-family:ui-rounded,-apple-system,Inter,sans-serif;font-weight:700;font-size:clamp(54px,7.6vw,96px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.desk .chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.desk .chips span{font-size:12px;background:rgba(255,255,255,.08);padding:6px 10px;border-radius:99px;color:rgba(255,255,255,.8)}
+.desk .chips span b{color:var(--sea2);font-weight:600}
+.desk .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+.desk .key{aspect-ratio:1.55;padding:11px;border-radius:16px}
+.desk .key b{font-size:13px}.desk .key .gl{width:28px;height:28px;border-radius:8px;top:10px;left:10px}.desk .key .gl svg{width:16px;height:16px}
+/* mac */
+.mac{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 50px 90px -40px rgba(20,40,40,.55),0 0 0 1px rgba(0,0,0,.08)}
+.mac .bar{height:36px;background:#f3f4f3;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line)}
+.mac .bar i{width:12px;height:12px;border-radius:50%}
+.mac .bar span{margin-left:auto;margin-right:auto;font-size:13px;font-weight:600;color:#555;transform:translateX(-22px)}
+.mac .body{padding:20px;background:linear-gradient(160deg,#f6fbfa,#dff3ef)}
+.mac .grid4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mac .key{aspect-ratio:1.2;padding:12px}
+.kbd{display:inline-flex;gap:6px;margin-top:20px}
+.kbd kbd{font:600 15px -apple-system,Inter,sans-serif;min-width:44px;height:44px;padding:0 10px;display:grid;place-items:center;border-radius:11px;background:#fff;border:1px solid var(--line);box-shadow:0 3px 0 rgba(20,20,22,.1)}
+/* real screenshots */
+.ph{display:block;width:100%;height:auto;border-radius:clamp(26px,4.2vw,46px);box-shadow:0 40px 80px -36px rgba(11,40,38,.55),0 0 0 1px rgba(20,20,22,.06)}
+.ls{display:block;width:100%;height:auto;border-radius:clamp(18px,3vw,36px);box-shadow:0 40px 80px -36px rgba(11,40,38,.55),0 0 0 1px rgba(20,20,22,.06)}
+.mw{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 50px 90px -40px rgba(20,40,40,.55),0 0 0 1px rgba(0,0,0,.08)}
+.herovis{position:relative;padding-bottom:10%}
+.herovis .mw{width:92%;margin-left:8%}
+.herovis .ph{position:absolute;left:0;bottom:0;width:30%;border-radius:clamp(20px,2.6vw,34px)}
+.phone1{max-width:330px;margin:0 auto}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.trio figure{margin:0}.trio figcaption{text-align:center;font-size:14px;color:var(--muted);margin-top:14px}.trio figcaption b{color:var(--ink)}
+.duo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:36px;align-items:end}
+.credit{font-size:12.5px;color:var(--muted);margin-top:14px}
+.credit a{color:var(--muted)}
+/* shots */
+.shot{border:2px dashed rgba(15,175,160,.45);border-radius:26px;display:grid;place-items:center;text-align:center;padding:24px;color:#0a7d72;background:repeating-linear-gradient(45deg,rgba(15,175,160,.04) 0 14px,transparent 14px 28px);font-size:14px;font-weight:600}
+.shot small{display:block;font-weight:500;color:var(--muted);margin-top:4px}
+.shot.tall{aspect-ratio:.6;max-width:320px;margin:0 auto}
+.shot.wide{aspect-ratio:2.1}
+.shot.mac{aspect-ratio:1.6;margin-top:16px}
+/* private */
+.priv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.priv .card{padding:24px}
+.priv h3{font-size:19px;margin:12px 0 6px}
+.priv p{color:var(--muted);font-size:15px}
+.ico{width:42px;height:42px;border-radius:12px;background:rgba(15,175,160,.12);display:grid;place-items:center}
+.ico svg{width:22px;height:22px;stroke:var(--sea)}
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.plan{padding:28px;position:relative}
+.plan.hi{background:var(--ink);color:#fff;border-color:transparent}
+.plan.hi .ticks li{color:rgba(255,255,255,.7)}.plan.hi .ticks li b{color:#fff}
+.plan h3{font-size:22px}
+.plan .p{font-family:ui-rounded,-apple-system,Inter,sans-serif;font-size:34px;font-weight:800;letter-spacing:-.02em;margin:10px 0 2px}
+.plan .p small{font-size:15px;font-weight:600;opacity:.6}
+.plan .or{font-size:14px;opacity:.65}
+.plan .tag{position:absolute;top:22px;right:22px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--sea2);color:var(--ink);padding:4px 9px;border-radius:99px}
+.fine{font-size:13.5px;color:var(--muted);margin-top:22px;max-width:760px}
+.reqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.reqs .card{padding:20px}.reqs b{display:block;margin-bottom:4px}.reqs p{font-size:14.5px;color:var(--muted)}
+/* final */
+.final{text-align:center;padding:110px 0;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.final img{width:96px;height:96px;border-radius:22px;box-shadow:0 20px 40px -18px rgba(11,60,56,.5)}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:26px;padding-bottom:40px}
+footer a{color:var(--muted)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.caret{animation:none}}
+@media (max-width:900px){
+  .trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.duo{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.row{grid-template-columns:minmax(0,1fr);gap:40px}
+  .row.flip .txt{order:0}
+  .boards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .priv,.plans,.reqs{grid-template-columns:minmax(0,1fr)}
+  .links a:not(.keep){display:none}
+  section{padding:72px 0}
+  .hero{padding:44px 0 70px}
+  .desk{grid-template-columns:1fr;aspect-ratio:auto}
+  .mac .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.combo{height:380px}.combo .key,.combo .out{top:170px}
+}
+@media (max-width:420px){.board{padding:16px;border-radius:28px}.board .grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.board .key{aspect-ratio:1.45}.grid3{gap:9px}.key{padding:11px;border-radius:16px}.key b{font-size:13px}.key .gl{width:28px;height:28px;top:9px;left:9px}.key .gl svg{width:16px;height:16px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="g-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+    <symbol id="g-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></g></symbol>
+    <symbol id="g-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="g-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></g></symbol>
+    <symbol id="g-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></g></symbol>
+    <symbol id="g-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></g></symbol>
+    <symbol id="g-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></symbol>
+    <symbol id="g-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.5 11h10L20 8H7"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></g></symbol>
+    <symbol id="g-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="g-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></g></symbol>
+    <symbol id="g-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></g></symbol>
+    <symbol id="g-run" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.5" r="1.8"/><path d="M8 21l3-6 3 3v3M6 12l3-4 5 1 2 3 3 1M11 15l1-6"/></g></symbol>
+    <symbol id="g-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></g></symbol>
+    <symbol id="g-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 00.5-8A6 6 0 006 9.5 4.3 4.3 0 007 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="g-noad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></g></symbol>
+  </defs>
+</svg>
+
+<nav class="top"><div class="wrap">
+  <a class="brand" href="/dart/"><img src="/assets/dart/icon.png" alt="">Dart</a>
+  <div class="links"><a href="#features">Features</a><a href="#mac">Mac</a><a href="#plans">Plans</a><a class="keep" href="/dart/support/">Support</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="pill"><i></i>Coming soon · iPhone and Mac</span>
+    <h1>Everything you open every day, <em>one tap away.</em></h1>
+    <p class="lead">Dart turns your favourite websites and shortcuts into big, good-looking buttons. One tap opens a site, runs a shortcut, or opens a whole set of links at once.</p>
+    <div class="cta">
+      <span class="btn dark" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 7 4.5 8 3.7 9.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.9-4.4zM14 5.3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Coming soon to the App Store</span>
+      <a class="btn ghost" href="#features">See what it does</a>
+    </div>
+    <p class="meta">Free to start. One purchase covers iPhone and Mac.</p>
+  </div>
+  <div class="herovis rv">
+    <img class="mw" src="/assets/dart/mac-main.jpg" alt="Dart on a Mac: a board of big glass buttons for Start My Day, Calendar, Email, Notes, Music, Groceries and more" width="1600" height="949">
+    <img class="ph" src="/assets/dart/myday.jpg" alt="Dart on iPhone: the My Day board" width="660" height="1434">
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap row">
+  <div class="txt rv">
+    <div class="eyebrow">Make a button in seconds</div>
+    <h2>Type an address. <em>Dart finds the logo.</em></h2>
+    <p class="lead">Add a website and Dart fetches its logo for you. Prefer your own? Use a photo, or pick a symbol and a colour.</p>
+    <ul class="ticks">
+      <li><b>Websites, shortcuts or both.</b> Run anything from Apple's Shortcuts app with one tap.</li>
+      <li><b>Four button styles:</b> Glass, Big Logo, Colour and Icons.</li>
+      <li><b>On the Mac,</b> buttons can open apps, files and folders too.</li>
+    </ul>
+  </div>
+  <div class="card maker rv">
+    <div class="field"><svg viewBox="0 0 24 24"><use href="#g-globe"/></svg><span class="t" id="typed"></span><span class="caret"></span></div>
+    <div class="found">
+      <div class="key" id="madeKey" style="--a:#7FE3D6;--b:#0FAFA0;opacity:.25;transition:opacity .5s,transform .5s;transform:scale(.92)"><span class="gl" style="color:#0FAFA0"><svg><use href="#g-cart"/></svg></span><svg class="big"><use href="#g-cart"/></svg><b id="madeName">Your Shop</b><s id="madeUrl">yourshop.com</s></div>
+      <p id="madeNote">Logo found. Pick a style and you're done.</p>
+    </div>
+    <div class="styles">
+      <div><i style="background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(127,227,214,.55));border:1px solid var(--line)"></i>Glass</div>
+      <div><i style="background:#fff;border:1px solid var(--line);display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:58%;height:58%;color:#0FAFA0"><use href="#g-cart"/></svg></i>Big Logo</div>
+      <div><i style="background:linear-gradient(150deg,#2EE6D0,#0FAFA0)"></i>Colour</div>
+      <div><i style="background:#141416;display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:44%;height:44%;color:#2EE6D0"><use href="#g-bolt"/></svg></i>Icons</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap row flip">
+  <div class="txt rv">
+    <div class="eyebrow">Put it on your Home Screen</div>
+    <h2>Your buttons, <em>without opening the app.</em></h2>
+    <p class="lead">Add a widget with a whole board, one big button, or a single shortcut. There are Lock Screen widgets too.</p>
+    <ul class="ticks">
+      <li><b>A whole board</b> on your Home Screen.</li>
+      <li><b>One big button</b> for the thing you open most.</li>
+      <li><b>Lock Screen widgets</b> for a shortcut before you even unlock.</li>
+    </ul>
+  </div>
+  <div class="rv phone1"><img class="ph" src="/assets/dart/widgets.jpg" alt="A Dart board widget on an iPhone Home Screen" loading="lazy" width="660" height="1434"></div>
+</div></section>
+
+<section><div class="wrap row">
+  <div class="txt rv">
+    <div class="eyebrow">One tap, several things</div>
+    <h2>Open a whole <em>set of links at once.</em></h2>
+    <p class="lead">Combo buttons open a group of links together. Great for the start of a workday, a study session or movie night.</p>
+  </div>
+  <div class="card combo rv" id="combo">
+    <div class="out o1"><div class="dots"><i></i><i></i><i></i></div><b>Inbox</b><div class="bar"></div><div class="bar" style="width:70%"></div></div>
+    <div class="out o2"><div class="dots"><i></i><i></i><i></i></div><b>Project board</b><div class="bar"></div><div class="bar" style="width:60%"></div></div>
+    <div class="out o3"><div class="dots"><i></i><i></i><i></i></div><b>Team chat</b><div class="bar"></div><div class="bar" style="width:80%"></div></div>
+    <div class="key" style="--a:#2EE6D0;--b:#0FAFA0"><span class="gl" style="color:#0FAFA0"><svg><use href="#g-bolt"/></svg></span><svg class="big"><use href="#g-bolt"/></svg><b>Start Work</b><s>Opens 3 links</s></div>
+    <div class="hint">Tap the button</div>
+  </div>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <div class="rv" style="max-width:720px">
+    <div class="eyebrow">A board for every part of your day</div>
+    <h2>Keep work, home and play <em>apart.</em></h2>
+    <p class="lead">Start from one of 12 ready-made boards, then make it yours with photos, colour blends and glass tiles.</p>
+  </div>
+  <div class="boards rv">
+    <div class="bd" style="background:linear-gradient(135deg,#ff4f8b,#7b3cff)"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Creators</small><b>Studio</b></div>
+    <div class="bd light" style="background:repeating-linear-gradient(180deg,#fdfaf0 0 17px,#e8e4d6 17px 18px)"><div class="mini"><i style="background:#3d7bff"></i><i style="background:#2fa36b"></i><i style="background:#3d7bff"></i><i style="background:#444"></i><i style="background:#3d7bff"></i><i style="background:#2fa36b"></i></div><small>Students</small><b>Campus</b></div>
+    <div class="bd light" style="background:linear-gradient(160deg,#fff,#eef0f0)"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Small business</small><b>Shop</b></div>
+    <div class="bd" style="background:linear-gradient(160deg,#2a2b2f,#0d0d0f)"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Freelancers</small><b>Client Room</b></div>
+    <div class="bd" style="background:linear-gradient(180deg,#1b2a8f,#6a1fd1),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 22px)"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Gamers</small><b>Arcade</b></div>
+    <div class="bd" style="background:repeating-linear-gradient(90deg,#5c0d12 0 14px,#7d1219 14px 28px)"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Couch people</small><b>Movie Night</b></div>
+    <div class="bd" style="background:linear-gradient(150deg,#e9b46a,#1d8c8c 55%,#0d4b5c)"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Travellers</small><b>Getaway</b></div>
+    <div class="bd" style="background:repeating-linear-gradient(135deg,#d6481e 0 18px,#c23d16 18px 36px)"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>People who train</small><b>Gym</b></div>
+    <div class="bd light" style="background:linear-gradient(150deg,#fff6e6,#f5d9b8)"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Families</small><b>Home Base</b></div>
+    <div class="bd light" style="background:linear-gradient(170deg,#fff3c4,#ffc9a8)"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Early birds</small><b>Morning</b></div>
+    <div class="bd" style="background:linear-gradient(160deg,#0f3b2c,#07120e)"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Developers</small><b>Terminal</b></div>
+    <div class="bd light" style="background:linear-gradient(180deg,var(--bg),var(--bg2))"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Anyone</small><b>Simple</b></div>
+  </div>
+  <div class="trio">
+    <figure class="rv"><img class="ph" src="/assets/dart/studio.jpg" alt="The Studio board for creators" loading="lazy" width="660" height="1434"><figcaption><b>Studio</b> for creators</figcaption></figure>
+    <figure class="rv"><img class="ph" src="/assets/dart/campus.jpg" alt="The Campus board for students" loading="lazy" width="660" height="1434"><figcaption><b>Campus</b> for students</figcaption></figure>
+    <figure class="rv"><img class="ph" src="/assets/dart/job.jpg" alt="A job button with a checklist and a timer" loading="lazy" width="660" height="1434"><figcaption><b>Job buttons</b> with a checklist and a timer (Pro)</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="rv" style="max-width:720px">
+    <div class="eyebrow">Turn your phone sideways</div>
+    <h2>Your iPhone becomes <em>a desk clock.</em></h2>
+    <p class="lead">Big buttons beside a big clock. Add your next event, a focus timer, a second time zone, the battery or the weather. Six clock faces to choose from.</p>
+  </div>
+  <div class="duo">
+    <img class="ls rv" src="/assets/dart/desk-myday.jpg" alt="iPhone sideways: a big clock, the weather, the next event and a focus timer beside a board of buttons" loading="lazy" width="1600" height="789">
+    <img class="ls rv" src="/assets/dart/desk-studio.jpg" alt="Another clock face beside the Studio board" loading="lazy" width="1600" height="789">
+  </div>
+  <p class="credit">Weather by Apple Weather. <a href="https://weatherkit.apple.com/legal-attribution.html">Data sources</a>.</p>
+
+</div></section>
+
+<section id="mac" class="alt"><div class="wrap row">
+  <div class="txt rv">
+    <div class="eyebrow">Better with your Mac</div>
+    <h2>Always close by, <em>on your desktop.</em></h2>
+    <p class="lead">Press Control-Option-L to bring Dart up from anywhere, or keep it in the menu bar. Open boards in their own windows to see more than one.</p>
+    <div class="kbd"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>L</kbd></div>
+    <ul class="ticks">
+      <li><b>Choose the browser</b> each website opens in.</li>
+      <li><b>Open apps, files and folders</b> from a button.</li>
+      <li><b>Tap your iPhone to open something on the Mac</b> (Dart Pro, same network).</li>
+      <li><b>iCloud sync</b> keeps your boards the same on both (Dart Plus).</li>
+    </ul>
+  </div>
+  <div class="rv">
+    <img class="mw" src="/assets/dart/mac-customize.jpg" alt="Dart on a Mac: changing the Studio board's look" loading="lazy" width="1600" height="1003">
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="rv" style="max-width:720px">
+    <div class="eyebrow">Private by design</div>
+    <h2>Your boards are <em>yours.</em></h2>
+    <p class="lead">No account and no ads. Your boards stay on your device, and in your own iCloud if you turn on sync.</p>
+  </div>
+  <div class="priv">
+    <div class="card rv"><span class="ico"><svg viewBox="0 0 24 24"><use href="#g-lock"/></svg></span><h3>No account</h3><p>Open the app and start making buttons. Nothing to sign up for.</p></div>
+    <div class="card rv"><span class="ico"><svg viewBox="0 0 24 24"><use href="#g-noad"/></svg></span><h3>No ads, no tracking</h3><p>No analytics or tracking code. Dart doesn't watch what you tap.</p></div>
+    <div class="card rv"><span class="ico"><svg viewBox="0 0 24 24"><use href="#g-cloud"/></svg></span><h3>Your own iCloud</h3><p>With sync on, your boards live in your iCloud, not on anyone's server.</p></div>
+  </div>
+</div></section>
+
+<section id="plans" class="tint"><div class="wrap">
+  <div class="rv" style="max-width:720px">
+    <div class="eyebrow">Plans</div>
+    <h2>Start free. <em>Grow into it.</em></h2>
+    <p class="lead">Pay yearly with a free week for new subscribers, or pay once and keep it. One purchase covers Dart on iPhone and Mac.</p>
+  </div>
+  <div class="plans">
+    <div class="card plan rv"><h3>Free</h3><div class="p">$0</div><div class="or">Forever</div>
+      <ul class="ticks"><li><b>1 board</b> with up to 9 buttons</li><li>Websites, shortcuts and combo buttons</li><li>All four button styles</li></ul></div>
+    <div class="card plan hi rv"><span class="tag">Free week</span><h3>Dart Plus</h3><div class="p">$4.99 <small>CAD / year</small></div><div class="or">or $14.99 once</div>
+      <ul class="ticks"><li><b>Unlimited</b> boards and buttons</li><li><b>Board looks:</b> photos, colour blends, glass tiles</li><li>Ready-made board looks</li><li><b>iCloud sync</b> between iPhone and Mac</li></ul></div>
+    <div class="card plan rv"><h3>Dart Pro</h3><div class="p">$14.99 <small>CAD / year</small></div><div class="or">or $39.99 once</div>
+      <ul class="ticks"><li><b>Everything in Plus</b></li><li><b>iPhone and Mac together:</b> tap your phone to open things on the Mac</li><li><b>Job buttons</b> with a checklist and a timer</li></ul></div>
+  </div>
+  <p class="fine">Prices shown are in Canadian dollars and vary by country. Yearly plans include a free week for new subscribers and renew automatically unless cancelled at least 24 hours before the end of the period. Payment is charged to your Apple Account.</p>
+  <div class="reqs">
+    <div class="card rv"><b>iPhone</b><p>iOS 18 or later. iPhone only.</p></div>
+    <div class="card rv"><b>Mac</b><p>macOS 15 or later.</p></div>
+    <div class="card rv"><b>Languages</b><p>English, French, Spanish, German, Brazilian Portuguese, Japanese and Korean.</p></div>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap rv">
+  <img src="/assets/dart/icon.png" alt="Dart app icon">
+  <h2 style="margin-top:22px">Everything you open, <em>one tap away.</em></h2>
+  <p class="lead" style="margin:0 auto">Dart is coming soon to the App Store for iPhone and Mac.</p>
+  <div class="cta"><span class="btn dark" aria-disabled="true">Coming soon to the App Store</span><a class="btn ghost" href="/dart/support/">Questions? Get in touch</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Liam Winckel · Trifocal Media · Made in Canada</span>
+<span><a href="/dart/support/">Support</a> · <a href="/dart/privacy/">Privacy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a> · <a href="/">All apps</a></span></div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// typing demo
+(()=>{const ex=[["yourshop.com","Your Shop","g-cart","#7FE3D6","#0FAFA0"],["mystudio.ca","My Studio","g-film","#b07cff","#7a45e0"],["classnotes.app","Class Notes","g-note","#ffcf5c","#e0a21c"]];
+ const t=document.getElementById('typed'),k=document.getElementById('madeKey'),n=document.getElementById('madeName'),u=document.getElementById('madeUrl');let i=0;
+ function show(e){k.style.setProperty('--a',e[3]);k.style.setProperty('--b',e[4]);k.querySelectorAll('use').forEach(x=>x.setAttribute('href','#'+e[2]));k.querySelector('.gl').style.color=e[4];n.textContent=e[1];u.textContent=e[0]}
+ if(reduce){t.textContent=ex[0][0];show(ex[0]);k.style.opacity=1;k.style.transform='none';return}
+ function run(){const e=ex[i++%ex.length];let c=0;t.textContent='';k.style.opacity=.25;k.style.transform='scale(.92)';
+  const iv=setInterval(()=>{t.textContent=e[0].slice(0,++c);if(c>=e[0].length){clearInterval(iv);setTimeout(()=>{show(e);k.style.opacity=1;k.style.transform='none'},350);setTimeout(run,3600)}},85)}
+ run()})();
+// combo
+(()=>{const c=document.getElementById('combo');const go=()=>{c.classList.remove('go');void c.offsetWidth;c.classList.add('go')};
+ c.addEventListener('click',go);new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(go,500);o.disconnect()}},{threshold:.5}).observe(c)})();
+</script>
+</body>
+</html>
